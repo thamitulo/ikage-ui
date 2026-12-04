@@ -112,35 +112,8 @@
             </div>
           </div>
 
-          <!-- Phone number (editable via Auth0 Management API) -->
-          <div class="info-card phone-card">
-            <mat-icon>phone</mat-icon>
-            <div class="phone-inner">
-              <span class="info-label">Mobile Number</span>
-              <ng-container *ngIf="!phoneEditing">
-                <span class="info-value">{{ user.phoneNumber || 'Not set' }}</span>
-                <button class="btn-edit-phone" (click)="startPhoneEdit()">
-                  <mat-icon>edit</mat-icon> {{ user.phoneNumber ? 'Edit' : 'Add' }}
-                </button>
-              </ng-container>
-              <form *ngIf="phoneEditing" [formGroup]="phoneForm" (ngSubmit)="savePhone()" class="phone-form">
-                <mat-form-field appearance="outline" class="phone-field">
-                  <mat-label>Mobile Number</mat-label>
-                  <input matInput formControlName="phoneNumber" placeholder="+27821234567">
-                  <mat-hint>International format, e.g. +27821234567</mat-hint>
-                  <mat-error *ngIf="phoneForm.get('phoneNumber')?.hasError('pattern')">Invalid phone format</mat-error>
-                </mat-form-field>
-                <div class="phone-actions">
-                  <button type="submit" class="btn-action" [disabled]="phoneForm.invalid || phoneSaving">
-                    <mat-spinner diameter="16" *ngIf="phoneSaving"></mat-spinner>
-                    <mat-icon *ngIf="!phoneSaving">save</mat-icon>
-                    {{ phoneSaving ? 'Saving…' : 'Save' }}
-                  </button>
-                  <button type="button" class="btn-action secondary" (click)="cancelPhoneEdit()">Cancel</button>
-                </div>
-              </form>
-            </div>
-          </div>
+          <!-- Mobile number, confirmed by SMS code (reminders, payout notices, debit orders) -->
+          <app-phone-settings></app-phone-settings>
 
           <div class="info-card">
             <mat-icon>fingerprint</mat-icon>
@@ -151,7 +124,7 @@
           </div>
           <div class="account-note">
             <mat-icon>info_outline</mat-icon>
-            <span>Name and email are managed by Auth0. Phone number is synced via the Management API.</span>
+            <span>Name and email are managed by Auth0. Your mobile number is confirmed with an SMS code.</span>
           </div>
           <div class="account-actions">
             <button class="btn-action" (click)="navigateTo('/contact-us')">

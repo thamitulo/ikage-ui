@@ -1347,15 +1347,24 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/material/icon */ 3840);
 /* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/material/progress-spinner */ 1134);
 /* harmony import */ var _angular_material_snack_bar__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/material/snack-bar */ 3347);
-/* harmony import */ var _environments_environment__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../environments/environment */ 6052);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs/operators */ 9475);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/core */ 4205);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/core */ 2481);
-/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/common/http */ 3855);
-/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/material/form-field */ 8388);
-/* harmony import */ var _angular_material_select__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/material/select */ 8724);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/button */ 9885);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 819);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 9452);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs/operators */ 1318);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs/operators */ 2575);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! rxjs/operators */ 9475);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! rxjs/operators */ 3037);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! rxjs/operators */ 6647);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! rxjs/operators */ 3900);
+/* harmony import */ var _services_wallet_wallet_service__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../../services/wallet/wallet.service */ 9569);
+/* harmony import */ var _checkout_dialog_checkout_dialog_component__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../checkout-dialog/checkout-dialog.component */ 4249);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/core */ 4205);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @angular/core */ 2481);
+/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @angular/material/form-field */ 8388);
+/* harmony import */ var _angular_material_select__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @angular/material/select */ 8724);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @angular/material/button */ 9885);
 var _staticBlock;
+
+
 
 
 
@@ -1382,240 +1391,332 @@ var _staticBlock;
 
 function ContributionDialogComponent_div_14_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](0, "div", 10)(1, "div", 11)(2, "mat-icon");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](3, "check_circle");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](4, "h3");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](5, "Contribution Recorded!");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](6, "p");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](7, "Your payment has been successfully processed.");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "div", 10)(1, "div", 11)(2, "mat-icon");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](3, "check_circle");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](4, "h3");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](5, "Contribution paid");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](6, "p");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](7, "It's in your stokvel's pool.");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]()();
   }
 }
 function ContributionDialogComponent_ng_container_15_div_1_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](0, "div", 14)(1, "mat-icon");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](2, "groups_off");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](3, "h4");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](4, "No stokvels found");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](5, "p");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](6, "You are not a member of any stokvels yet. Join or create a stokvel first, then come back to contribute.");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "div", 14)(1, "mat-icon");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](2, "groups_off");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](3, "h4");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](4, "No stokvels found");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](5, "p");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](6, "You are not a member of any stokvels yet. Join or create a stokvel first, then come back to contribute.");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]()();
   }
 }
 function ContributionDialogComponent_ng_container_15_form_2_mat_option_5_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](0, "mat-option", 25)(1, "div", 26)(2, "span", 27);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](4, "span", 28);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](5);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵpipe"](6, "number");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]()()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "mat-option", 25)(1, "div", 26)(2, "span", 27);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](3);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](4, "span", 28);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](5);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵpipe"](6, "number");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]()()();
   }
   if (rf & 2) {
     const s_r3 = ctx.$implicit;
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("value", s_r3.id);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtextInterpolate"](s_r3.name);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtextInterpolate1"]("R", _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵpipeBind1"](6, 3, s_r3.monthlyContribution), "/mo");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("value", s_r3.id);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](3);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtextInterpolate"](s_r3.name);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtextInterpolate1"]("R", _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵpipeBind1"](6, 3, s_r3.monthlyContribution), "/mo");
   }
 }
 function ContributionDialogComponent_ng_container_15_form_2_mat_error_8_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](0, "mat-error");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](1, "Please select a stokvel");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "mat-error");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](1, "Please select a stokvel");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
   }
 }
 function ContributionDialogComponent_ng_container_15_form_2_div_9_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](0, "div", 29)(1, "mat-icon");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](2, "info_outline");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](3, "span");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](4, "Monthly contribution: ");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](5, "strong");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](6);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵpipe"](7, "number");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]()()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "div", 29)(1, "mat-icon");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](2, "info_outline");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](3, "span");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](4, "Monthly contribution: ");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](5, "strong");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](6);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵpipe"](7, "number");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]()()();
   }
   if (rf & 2) {
-    const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵnextContext"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"](6);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtextInterpolate1"]("R", _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵpipeBind1"](7, 1, ctx_r1.selectedStokvel.monthlyContribution));
+    const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵnextContext"](3);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](6);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtextInterpolate1"]("R", _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵpipeBind1"](7, 1, ctx_r1.selectedStokvel.monthlyContribution));
   }
 }
 function ContributionDialogComponent_ng_container_15_form_2_mat_error_16_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](0, "mat-error");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](1, "Amount is required");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "mat-error");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](1, "Amount is required");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
   }
 }
 function ContributionDialogComponent_ng_container_15_form_2_mat_error_17_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](0, "mat-error");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](1, "Amount must be greater than R0");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "mat-error");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](1, "Amount must be greater than R0");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+  }
+}
+function ContributionDialogComponent_ng_container_15_form_2_div_18_div_13_Template(rf, ctx) {
+  if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "div", 35)(1, "span");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](2, "Referral credit");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](3, "span");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](4);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵpipe"](5, "number");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]()();
+  }
+  if (rf & 2) {
+    const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵnextContext"](4);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](4);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtextInterpolate1"]("\u2212R", _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵpipeBind2"](5, 1, ctx_r1.quote.referralCreditApplied, "1.2-2"));
+  }
+}
+function ContributionDialogComponent_ng_container_15_form_2_div_18_span_23_Template(rf, ctx) {
+  if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "span");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](1, ": pay by card or EFT, or top up your wallet first");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+  }
+}
+function ContributionDialogComponent_ng_container_15_form_2_div_18_Template(rf, ctx) {
+  if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "div", 30)(1, "div", 31)(2, "span");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](3, "Contribution");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](4, "span");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](5);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵpipe"](6, "number");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](7, "div", 31)(8, "span");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](9, "Platform fee");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](10, "span");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](11);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵpipe"](12, "number");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtemplate"](13, ContributionDialogComponent_ng_container_15_form_2_div_18_div_13_Template, 6, 4, "div", 32);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](14, "div", 33)(15, "span");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](16, "Total");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](17, "span");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](18);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵpipe"](19, "number");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](20, "p", 34);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](21);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵpipe"](22, "number");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtemplate"](23, ContributionDialogComponent_ng_container_15_form_2_div_18_span_23_Template, 2, 0, "span", 7);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](24, ". ");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]()();
+  }
+  if (rf & 2) {
+    const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵnextContext"](3);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](5);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtextInterpolate1"]("R", _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵpipeBind2"](6, 6, ctx_r1.quote.amount, "1.2-2"));
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](6);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtextInterpolate1"]("R", _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵpipeBind2"](12, 9, ctx_r1.quote.grossFee, "1.2-2"));
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", ctx_r1.quote.referralCreditApplied > 0);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](5);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtextInterpolate1"]("R", _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵpipeBind2"](19, 12, ctx_r1.quote.total, "1.2-2"));
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](3);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtextInterpolate1"](" Your wallet holds R", _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵpipeBind2"](22, 15, ctx_r1.quote.walletBalance, "1.2-2"));
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", !ctx_r1.quote.coveredByWallet);
+  }
+}
+function ContributionDialogComponent_ng_container_15_form_2_p_19_Template(rf, ctx) {
+  if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "p", 36);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+  }
+  if (rf & 2) {
+    const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵnextContext"](3);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtextInterpolate"](ctx_r1.quoteError);
   }
 }
 function ContributionDialogComponent_ng_container_15_form_2_Template(rf, ctx) {
   if (rf & 1) {
-    const _r1 = _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵgetCurrentView"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](0, "form", 15);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵlistener"]("ngSubmit", function ContributionDialogComponent_ng_container_15_form_2_Template_form_ngSubmit_0_listener() {
-      _angular_core__WEBPACK_IMPORTED_MODULE_12__["ɵɵrestoreView"](_r1);
-      const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵnextContext"](2);
-      return _angular_core__WEBPACK_IMPORTED_MODULE_12__["ɵɵresetView"](ctx_r1.submit());
+    const _r1 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵgetCurrentView"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "form", 15);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵlistener"]("ngSubmit", function ContributionDialogComponent_ng_container_15_form_2_Template_form_ngSubmit_0_listener() {
+      _angular_core__WEBPACK_IMPORTED_MODULE_20__["ɵɵrestoreView"](_r1);
+      const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵnextContext"](2);
+      return _angular_core__WEBPACK_IMPORTED_MODULE_20__["ɵɵresetView"](ctx_r1.payFromWallet());
     });
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](1, "mat-form-field", 16)(2, "mat-label");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](3, "Select Stokvel");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](4, "mat-select", 17);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtemplate"](5, ContributionDialogComponent_ng_container_15_form_2_mat_option_5_Template, 7, 5, "mat-option", 18);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](6, "mat-icon", 19);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](7, "groups");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtemplate"](8, ContributionDialogComponent_ng_container_15_form_2_mat_error_8_Template, 2, 0, "mat-error", 7);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtemplate"](9, ContributionDialogComponent_ng_container_15_form_2_div_9_Template, 8, 3, "div", 20);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](10, "mat-form-field", 16)(11, "mat-label");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](12, "Amount (ZAR)");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelement"](13, "input", 21);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](14, "span", 22);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](15, "R\u00A0");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtemplate"](16, ContributionDialogComponent_ng_container_15_form_2_mat_error_16_Template, 2, 0, "mat-error", 7)(17, ContributionDialogComponent_ng_container_15_form_2_mat_error_17_Template, 2, 0, "mat-error", 7);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](18, "mat-form-field", 16)(19, "mat-label");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](20, "Payment Reference (optional)");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelement"](21, "input", 23);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](22, "mat-icon", 19);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](23, "receipt");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](24, "mat-form-field", 16)(25, "mat-label");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](26, "Note (optional)");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelement"](27, "input", 24);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](28, "mat-icon", 19);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](29, "notes");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]()()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](1, "mat-form-field", 16)(2, "mat-label");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](3, "Select Stokvel");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](4, "mat-select", 17);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtemplate"](5, ContributionDialogComponent_ng_container_15_form_2_mat_option_5_Template, 7, 5, "mat-option", 18);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](6, "mat-icon", 19);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](7, "groups");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtemplate"](8, ContributionDialogComponent_ng_container_15_form_2_mat_error_8_Template, 2, 0, "mat-error", 7);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtemplate"](9, ContributionDialogComponent_ng_container_15_form_2_div_9_Template, 8, 3, "div", 20);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](10, "mat-form-field", 16)(11, "mat-label");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](12, "Amount (ZAR)");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelement"](13, "input", 21);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](14, "span", 22);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](15, "R\u00A0");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtemplate"](16, ContributionDialogComponent_ng_container_15_form_2_mat_error_16_Template, 2, 0, "mat-error", 7)(17, ContributionDialogComponent_ng_container_15_form_2_mat_error_17_Template, 2, 0, "mat-error", 7);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtemplate"](18, ContributionDialogComponent_ng_container_15_form_2_div_18_Template, 25, 18, "div", 23)(19, ContributionDialogComponent_ng_container_15_form_2_p_19_Template, 2, 1, "p", 24);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
     let tmp_5_0;
     let tmp_7_0;
     let tmp_8_0;
-    const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵnextContext"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("formGroup", ctx_r1.form);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"](4);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("disabled", !!ctx_r1.data.preselectedStokvel);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("ngForOf", ctx_r1.stokvels);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("ngIf", (tmp_5_0 = ctx_r1.form.get("stokvelId")) == null ? null : tmp_5_0.hasError("required"));
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("ngIf", ctx_r1.selectedStokvel);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"](7);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("ngIf", (tmp_7_0 = ctx_r1.form.get("amount")) == null ? null : tmp_7_0.hasError("required"));
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("ngIf", (tmp_8_0 = ctx_r1.form.get("amount")) == null ? null : tmp_8_0.hasError("min"));
+    const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵnextContext"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("formGroup", ctx_r1.form);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](4);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("disabled", !!ctx_r1.data.preselectedStokvel);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngForOf", ctx_r1.stokvels);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](3);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", (tmp_5_0 = ctx_r1.form.get("stokvelId")) == null ? null : tmp_5_0.hasError("required"));
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", ctx_r1.selectedStokvel);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](7);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", (tmp_7_0 = ctx_r1.form.get("amount")) == null ? null : tmp_7_0.hasError("required"));
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", (tmp_8_0 = ctx_r1.form.get("amount")) == null ? null : tmp_8_0.hasError("min"));
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", ctx_r1.quote);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", ctx_r1.quoteError);
   }
 }
 function ContributionDialogComponent_ng_container_15_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementContainerStart"](0);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtemplate"](1, ContributionDialogComponent_ng_container_15_div_1_Template, 7, 0, "div", 12)(2, ContributionDialogComponent_ng_container_15_form_2_Template, 30, 7, "form", 13);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementContainerEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementContainerStart"](0);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtemplate"](1, ContributionDialogComponent_ng_container_15_div_1_Template, 7, 0, "div", 12)(2, ContributionDialogComponent_ng_container_15_form_2_Template, 20, 9, "form", 13);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementContainerEnd"]();
   }
   if (rf & 2) {
-    const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵnextContext"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("ngIf", ctx_r1.stokvels.length === 0);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("ngIf", ctx_r1.stokvels.length > 0);
+    const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵnextContext"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", ctx_r1.stokvels.length === 0);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", ctx_r1.stokvels.length > 0);
   }
 }
-function ContributionDialogComponent_mat_dialog_actions_16_button_3_mat_spinner_1_Template(rf, ctx) {
+function ContributionDialogComponent_mat_dialog_actions_16_ng_container_3_mat_spinner_6_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelement"](0, "mat-spinner", 35);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelement"](0, "mat-spinner", 42);
   }
 }
-function ContributionDialogComponent_mat_dialog_actions_16_button_3_mat_icon_2_Template(rf, ctx) {
+function ContributionDialogComponent_mat_dialog_actions_16_ng_container_3_mat_icon_7_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](0, "mat-icon");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](1, "payments");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "mat-icon");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](1, "account_balance_wallet");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
   }
 }
-function ContributionDialogComponent_mat_dialog_actions_16_button_3_Template(rf, ctx) {
+function ContributionDialogComponent_mat_dialog_actions_16_ng_container_3_Template(rf, ctx) {
   if (rf & 1) {
-    const _r5 = _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵgetCurrentView"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](0, "button", 33);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵlistener"]("click", function ContributionDialogComponent_mat_dialog_actions_16_button_3_Template_button_click_0_listener() {
-      _angular_core__WEBPACK_IMPORTED_MODULE_12__["ɵɵrestoreView"](_r5);
-      const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵnextContext"](2);
-      return _angular_core__WEBPACK_IMPORTED_MODULE_12__["ɵɵresetView"](ctx_r1.submit());
+    const _r5 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵgetCurrentView"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementContainerStart"](0);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](1, "button", 39);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵlistener"]("click", function ContributionDialogComponent_mat_dialog_actions_16_ng_container_3_Template_button_click_1_listener() {
+      _angular_core__WEBPACK_IMPORTED_MODULE_20__["ɵɵrestoreView"](_r5);
+      const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵnextContext"](2);
+      return _angular_core__WEBPACK_IMPORTED_MODULE_20__["ɵɵresetView"](ctx_r1.payByCard());
     });
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtemplate"](1, ContributionDialogComponent_mat_dialog_actions_16_button_3_mat_spinner_1_Template, 1, 0, "mat-spinner", 34)(2, ContributionDialogComponent_mat_dialog_actions_16_button_3_mat_icon_2_Template, 2, 0, "mat-icon", 7);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](2, "mat-icon");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](3, "credit_card");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](4, " Card / EFT ");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](5, "button", 40);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵlistener"]("click", function ContributionDialogComponent_mat_dialog_actions_16_ng_container_3_Template_button_click_5_listener() {
+      _angular_core__WEBPACK_IMPORTED_MODULE_20__["ɵɵrestoreView"](_r5);
+      const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵnextContext"](2);
+      return _angular_core__WEBPACK_IMPORTED_MODULE_20__["ɵɵresetView"](ctx_r1.payFromWallet());
+    });
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtemplate"](6, ContributionDialogComponent_mat_dialog_actions_16_ng_container_3_mat_spinner_6_Template, 1, 0, "mat-spinner", 41)(7, ContributionDialogComponent_mat_dialog_actions_16_ng_container_3_mat_icon_7_Template, 2, 0, "mat-icon", 7);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](8, " Pay from wallet ");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementContainerEnd"]();
   }
   if (rf & 2) {
-    const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵnextContext"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("disabled", ctx_r1.form.invalid || ctx_r1.submitting || ctx_r1.stokvels.length === 0);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("ngIf", ctx_r1.submitting);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("ngIf", !ctx_r1.submitting);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtextInterpolate1"](" ", ctx_r1.submitting ? "Processing\u2026" : "Confirm Contribution", " ");
+    const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵnextContext"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("disabled", ctx_r1.form.invalid || !ctx_r1.quote || ctx_r1.submitting);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](4);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("disabled", !(ctx_r1.quote == null ? null : ctx_r1.quote.coveredByWallet) || ctx_r1.submitting);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", ctx_r1.submitting);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", !ctx_r1.submitting);
   }
 }
 function ContributionDialogComponent_mat_dialog_actions_16_Template(rf, ctx) {
   if (rf & 1) {
-    const _r4 = _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵgetCurrentView"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](0, "mat-dialog-actions", 30)(1, "button", 31);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵlistener"]("click", function ContributionDialogComponent_mat_dialog_actions_16_Template_button_click_1_listener() {
-      _angular_core__WEBPACK_IMPORTED_MODULE_12__["ɵɵrestoreView"](_r4);
-      const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵnextContext"]();
-      return _angular_core__WEBPACK_IMPORTED_MODULE_12__["ɵɵresetView"](ctx_r1.cancel());
+    const _r4 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵgetCurrentView"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "mat-dialog-actions", 37)(1, "button", 38);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵlistener"]("click", function ContributionDialogComponent_mat_dialog_actions_16_Template_button_click_1_listener() {
+      _angular_core__WEBPACK_IMPORTED_MODULE_20__["ɵɵrestoreView"](_r4);
+      const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵnextContext"]();
+      return _angular_core__WEBPACK_IMPORTED_MODULE_20__["ɵɵresetView"](ctx_r1.cancel());
     });
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtemplate"](3, ContributionDialogComponent_mat_dialog_actions_16_button_3_Template, 4, 4, "button", 32);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtemplate"](3, ContributionDialogComponent_mat_dialog_actions_16_ng_container_3_Template, 9, 4, "ng-container", 7);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
-    const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵnextContext"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("disabled", ctx_r1.submitting);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtextInterpolate1"](" ", ctx_r1.stokvels.length === 0 ? "Close" : "Cancel", " ");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("ngIf", ctx_r1.stokvels.length > 0);
+    const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵnextContext"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("disabled", ctx_r1.submitting);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtextInterpolate1"](" ", ctx_r1.stokvels.length === 0 ? "Close" : "Cancel", " ");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", ctx_r1.stokvels.length > 0);
   }
 }
 function ContributionDialogComponent_mat_dialog_actions_17_Template(rf, ctx) {
   if (rf & 1) {
-    const _r6 = _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵgetCurrentView"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](0, "mat-dialog-actions", 36)(1, "button", 37);
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵlistener"]("click", function ContributionDialogComponent_mat_dialog_actions_17_Template_button_click_1_listener() {
-      _angular_core__WEBPACK_IMPORTED_MODULE_12__["ɵɵrestoreView"](_r6);
-      const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵnextContext"]();
-      return _angular_core__WEBPACK_IMPORTED_MODULE_12__["ɵɵresetView"](ctx_r1.cancel());
+    const _r6 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵgetCurrentView"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "mat-dialog-actions", 43)(1, "button", 44);
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵlistener"]("click", function ContributionDialogComponent_mat_dialog_actions_17_Template_button_click_1_listener() {
+      _angular_core__WEBPACK_IMPORTED_MODULE_20__["ɵɵrestoreView"](_r6);
+      const ctx_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵnextContext"]();
+      return _angular_core__WEBPACK_IMPORTED_MODULE_20__["ɵɵresetView"](ctx_r1.cancel());
     });
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](2, "Done");
-    _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](2, "Done");
+    _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]()();
   }
 }
+/**
+ * A contribution to one of the member's stokvels: shows the platform fee, then pays from the wallet
+ * when it holds amount + fee, or by card/EFT through Stitch. Closes with {success: true} once paid.
+ */
 class ContributionDialogComponent {
   get stokvels() {
     return this.data.stokvels ?? [];
@@ -1624,116 +1725,149 @@ class ContributionDialogComponent {
     const id = this.form?.get('stokvelId')?.value;
     return this.stokvels.find(s => s.id === id);
   }
-  constructor(fb, http, snack, dialogRef, data) {
+  constructor(fb, wallet, dialog, snack, dialogRef, data) {
     this.fb = fb;
-    this.http = http;
+    this.wallet = wallet;
+    this.dialog = dialog;
     this.snack = snack;
     this.dialogRef = dialogRef;
     this.data = data;
     this.submitting = false;
     this.success = false;
+    this.quote = null;
+    this.quoteError = null;
+    this.requestId = _services_wallet_wallet_service__WEBPACK_IMPORTED_MODULE_18__.WalletService.newRequestId();
+    this.destroy$ = new rxjs__WEBPACK_IMPORTED_MODULE_10__.Subject();
     this.form = this.fb.group({
       stokvelId: [data.preselectedStokvel?.id ?? null, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.Validators.required],
-      amount: [data.preselectedStokvel?.monthlyContribution ?? '', [_angular_forms__WEBPACK_IMPORTED_MODULE_1__.Validators.required, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.Validators.min(1)]],
-      reference: [''],
-      description: ['']
+      amount: [data.preselectedStokvel?.monthlyContribution ?? '', [_angular_forms__WEBPACK_IMPORTED_MODULE_1__.Validators.required, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.Validators.min(1)]]
     });
   }
   ngOnInit() {
-    // When stokvel selection changes, auto-fill monthly contribution amount
-    this.form.get('stokvelId').valueChanges.subscribe(id => {
+    this.form.get('stokvelId').valueChanges.pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_17__.takeUntil)(this.destroy$)).subscribe(id => {
       const stokvel = this.stokvels.find(s => s.id === id);
       if (stokvel?.monthlyContribution) {
         this.form.get('amount').setValue(stokvel.monthlyContribution);
       }
     });
+    this.form.valueChanges.pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_15__.startWith)(this.form.value), (0,rxjs_operators__WEBPACK_IMPORTED_MODULE_13__.debounceTime)(300), (0,rxjs_operators__WEBPACK_IMPORTED_MODULE_16__.switchMap)(({
+      stokvelId,
+      amount
+    }) => {
+      this.requestId = _services_wallet_wallet_service__WEBPACK_IMPORTED_MODULE_18__.WalletService.newRequestId();
+      this.quoteError = null;
+      if (!stokvelId || !(amount > 0)) return (0,rxjs__WEBPACK_IMPORTED_MODULE_11__.of)(null);
+      return this.wallet.quoteContribution(stokvelId, amount).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_12__.catchError)(e => {
+        this.quoteError = e?.error?.message || 'Could not work out the fee.';
+        return (0,rxjs__WEBPACK_IMPORTED_MODULE_11__.of)(null);
+      }));
+    }), (0,rxjs_operators__WEBPACK_IMPORTED_MODULE_17__.takeUntil)(this.destroy$)).subscribe(q => this.quote = q);
   }
-  submit() {
-    if (this.form.invalid || this.submitting) return;
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+  payFromWallet() {
+    const quote = this.quote;
+    if (!quote?.coveredByWallet || this.submitting) return;
     this.submitting = true;
-    const {
-      stokvelId,
-      amount,
-      reference,
-      description
-    } = this.form.value;
-    const payload = {
-      stokvelId,
-      amount,
-      reference: reference || `contrib-${stokvelId}-${Date.now()}`,
-      description: description || `Contribution to ${this.selectedStokvel?.name}`,
-      currency: 'ZAR'
-    };
-    this.http.post(`${_environments_environment__WEBPACK_IMPORTED_MODULE_10__.environment.apiUrl}transactions/contribute`, payload).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_11__.finalize)(() => this.submitting = false)).subscribe({
+    this.wallet.contributeFromWallet(quote.stokvelId, quote.amount, this.requestId).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_14__.finalize)(() => this.submitting = false)).subscribe({
       next: () => {
         this.success = true;
-        this.snack.open(`✅ Contribution of R${Number(amount).toLocaleString()} recorded successfully!`, 'Close', {
-          duration: 4000,
-          panelClass: 'success-snackbar'
+        this.wallet.changed$.next();
+        this.snack.open(`R${quote.amount.toFixed(2)} contributed to ${quote.stokvelName}.`, 'Close', {
+          duration: 4000
         });
         this.dialogRef.close({
           success: true,
-          stokvelId,
-          amount
+          stokvelId: quote.stokvelId,
+          amount: quote.amount
         });
       },
-      error: err => {
-        const msg = err?.error?.message || 'Failed to record contribution. Please try again.';
-        this.snack.open(`❌ ${msg}`, 'Close', {
-          duration: 5000,
-          panelClass: 'error-snackbar'
+      error: e => this.snack.open(e?.error?.message || 'The contribution failed. Please try again.', 'Close', {
+        duration: 5000
+      })
+    });
+  }
+  payByCard() {
+    const {
+      stokvelId,
+      amount
+    } = this.form.value;
+    if (this.form.invalid || this.submitting) return;
+    this.submitting = true;
+    this.wallet.payContribution(stokvelId, Number(amount)).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_14__.finalize)(() => this.submitting = false)).subscribe({
+      next: checkout => {
+        this.dialog.open(_checkout_dialog_checkout_dialog_component__WEBPACK_IMPORTED_MODULE_19__.CheckoutDialogComponent, {
+          data: {
+            checkout,
+            title: `Contribute to ${this.selectedStokvel?.name ?? 'your stokvel'}`
+          },
+          width: '480px',
+          maxWidth: '95vw'
+        }).afterClosed().subscribe(result => {
+          if (result?.status === 'COMPLETED') {
+            this.dialogRef.close({
+              success: true,
+              stokvelId,
+              amount
+            });
+          }
         });
-      }
+      },
+      error: e => this.snack.open(e?.error?.message || 'Could not start the payment.', 'Close', {
+        duration: 5000
+      })
     });
   }
   cancel() {
     this.dialogRef.close(null);
   }
   static #_ = _staticBlock = () => (this.ɵfac = function ContributionDialogComponent_Factory(__ngFactoryType__) {
-    return new (__ngFactoryType__ || ContributionDialogComponent)(_angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵdirectiveInject"](_angular_forms__WEBPACK_IMPORTED_MODULE_1__.FormBuilder), _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵdirectiveInject"](_angular_common_http__WEBPACK_IMPORTED_MODULE_14__.HttpClient), _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵdirectiveInject"](_angular_material_snack_bar__WEBPACK_IMPORTED_MODULE_9__.MatSnackBar), _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵdirectiveInject"](_angular_material_dialog__WEBPACK_IMPORTED_MODULE_2__.MatDialogRef), _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵdirectiveInject"](_angular_material_dialog__WEBPACK_IMPORTED_MODULE_2__.MAT_DIALOG_DATA));
-  }, this.ɵcmp = /*@__PURE__*/_angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵdefineComponent"]({
+    return new (__ngFactoryType__ || ContributionDialogComponent)(_angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵdirectiveInject"](_angular_forms__WEBPACK_IMPORTED_MODULE_1__.FormBuilder), _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵdirectiveInject"](_services_wallet_wallet_service__WEBPACK_IMPORTED_MODULE_18__.WalletService), _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵdirectiveInject"](_angular_material_dialog__WEBPACK_IMPORTED_MODULE_2__.MatDialog), _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵdirectiveInject"](_angular_material_snack_bar__WEBPACK_IMPORTED_MODULE_9__.MatSnackBar), _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵdirectiveInject"](_angular_material_dialog__WEBPACK_IMPORTED_MODULE_2__.MatDialogRef), _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵdirectiveInject"](_angular_material_dialog__WEBPACK_IMPORTED_MODULE_2__.MAT_DIALOG_DATA));
+  }, this.ɵcmp = /*@__PURE__*/_angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵdefineComponent"]({
     type: ContributionDialogComponent,
     selectors: [["app-contribution-dialog"]],
     decls: 18,
     vars: 4,
-    consts: [[1, "contribution-dialog"], [1, "dialog-header"], [1, "dialog-icon"], ["mat-dialog-title", ""], [1, "dialog-subtitle"], ["mat-icon-button", "", "aria-label", "Close", 1, "close-btn", 3, "click"], ["class", "success-state", 4, "ngIf"], [4, "ngIf"], ["align", "end", 4, "ngIf"], ["align", "center", 4, "ngIf"], [1, "success-state"], [1, "success-icon"], ["class", "no-stokvels", 4, "ngIf"], [3, "formGroup", "ngSubmit", 4, "ngIf"], [1, "no-stokvels"], [3, "ngSubmit", "formGroup"], ["appearance", "outline", 1, "full-width"], ["formControlName", "stokvelId", 3, "disabled"], [3, "value", 4, "ngFor", "ngForOf"], ["matPrefix", ""], ["class", "stokvel-info-chip", 4, "ngIf"], ["matInput", "", "type", "number", "formControlName", "amount", "min", "1", "placeholder", "e.g. 1500"], ["matTextPrefix", ""], ["matInput", "", "formControlName", "reference", "placeholder", "e.g. EFT ref #12345"], ["matInput", "", "formControlName", "description", "placeholder", "e.g. April contribution"], [3, "value"], [1, "stokvel-option"], [1, "option-name"], [1, "option-meta"], [1, "stokvel-info-chip"], ["align", "end"], ["mat-button", "", 3, "click", "disabled"], ["mat-raised-button", "", "color", "primary", "class", "submit-btn", 3, "disabled", "click", 4, "ngIf"], ["mat-raised-button", "", "color", "primary", 1, "submit-btn", 3, "click", "disabled"], ["diameter", "18", 4, "ngIf"], ["diameter", "18"], ["align", "center"], ["mat-raised-button", "", "color", "primary", 3, "click"]],
+    consts: [[1, "contribution-dialog"], [1, "dialog-header"], [1, "dialog-icon"], ["mat-dialog-title", ""], [1, "dialog-subtitle"], ["mat-icon-button", "", "aria-label", "Close", 1, "close-btn", 3, "click"], ["class", "success-state", 4, "ngIf"], [4, "ngIf"], ["align", "end", 4, "ngIf"], ["align", "center", 4, "ngIf"], [1, "success-state"], [1, "success-icon"], ["class", "no-stokvels", 4, "ngIf"], [3, "formGroup", "ngSubmit", 4, "ngIf"], [1, "no-stokvels"], [3, "ngSubmit", "formGroup"], ["appearance", "outline", 1, "full-width"], ["formControlName", "stokvelId", 3, "disabled"], [3, "value", 4, "ngFor", "ngForOf"], ["matPrefix", ""], ["class", "stokvel-info-chip", 4, "ngIf"], ["matInput", "", "type", "number", "formControlName", "amount", "min", "1", "placeholder", "e.g. 1500"], ["matTextPrefix", ""], ["class", "quote", 4, "ngIf"], ["class", "balance-warn", 4, "ngIf"], [3, "value"], [1, "stokvel-option"], [1, "option-name"], [1, "option-meta"], [1, "stokvel-info-chip"], [1, "quote"], [1, "quote-row"], ["class", "quote-row credit", 4, "ngIf"], [1, "quote-row", "total"], [1, "quote-note"], [1, "quote-row", "credit"], [1, "balance-warn"], ["align", "end"], ["mat-button", "", 3, "click", "disabled"], ["mat-stroked-button", "", 3, "click", "disabled"], ["mat-raised-button", "", "color", "primary", 1, "submit-btn", 3, "click", "disabled"], ["diameter", "18", 4, "ngIf"], ["diameter", "18"], ["align", "center"], ["mat-raised-button", "", "color", "primary", 3, "click"]],
     template: function ContributionDialogComponent_Template(rf, ctx) {
       if (rf & 1) {
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](0, "div", 0)(1, "div", 1)(2, "div", 2)(3, "mat-icon");
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](4, "payments");
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]()();
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](5, "div")(6, "h2", 3);
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](7, "Make a Contribution");
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](8, "p", 4);
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](9, "Record your stokvel payment");
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]()();
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](10, "button", 5);
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵlistener"]("click", function ContributionDialogComponent_Template_button_click_10_listener() {
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](0, "div", 0)(1, "div", 1)(2, "div", 2)(3, "mat-icon");
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](4, "payments");
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]()();
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](5, "div")(6, "h2", 3);
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](7, "Make a Contribution");
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](8, "p", 4);
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](9, "From your wallet, or by card or EFT");
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]()();
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](10, "button", 5);
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵlistener"]("click", function ContributionDialogComponent_Template_button_click_10_listener() {
           return ctx.cancel();
         });
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](11, "mat-icon");
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtext"](12, "close");
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]()()();
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementStart"](13, "mat-dialog-content");
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtemplate"](14, ContributionDialogComponent_div_14_Template, 8, 0, "div", 6)(15, ContributionDialogComponent_ng_container_15_Template, 3, 2, "ng-container", 7);
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵtemplate"](16, ContributionDialogComponent_mat_dialog_actions_16_Template, 4, 3, "mat-dialog-actions", 8)(17, ContributionDialogComponent_mat_dialog_actions_17_Template, 3, 0, "mat-dialog-actions", 9);
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵelementEnd"]();
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](11, "mat-icon");
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtext"](12, "close");
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]()()();
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementStart"](13, "mat-dialog-content");
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtemplate"](14, ContributionDialogComponent_div_14_Template, 8, 0, "div", 6)(15, ContributionDialogComponent_ng_container_15_Template, 3, 2, "ng-container", 7);
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵtemplate"](16, ContributionDialogComponent_mat_dialog_actions_16_Template, 4, 3, "mat-dialog-actions", 8)(17, ContributionDialogComponent_mat_dialog_actions_17_Template, 3, 0, "mat-dialog-actions", 9);
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵelementEnd"]();
       }
       if (rf & 2) {
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"](14);
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("ngIf", ctx.success);
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"]();
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("ngIf", !ctx.success);
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"]();
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("ngIf", !ctx.success);
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵadvance"]();
-        _angular_core__WEBPACK_IMPORTED_MODULE_13__["ɵɵproperty"]("ngIf", ctx.success);
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"](14);
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", ctx.success);
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", !ctx.success);
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", !ctx.success);
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵadvance"]();
+        _angular_core__WEBPACK_IMPORTED_MODULE_21__["ɵɵproperty"]("ngIf", ctx.success);
       }
     },
-    dependencies: [_angular_common__WEBPACK_IMPORTED_MODULE_0__.CommonModule, _angular_common__WEBPACK_IMPORTED_MODULE_0__.NgForOf, _angular_common__WEBPACK_IMPORTED_MODULE_0__.NgIf, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.ReactiveFormsModule, _angular_forms__WEBPACK_IMPORTED_MODULE_1__["ɵNgNoValidate"], _angular_forms__WEBPACK_IMPORTED_MODULE_1__.DefaultValueAccessor, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.NumberValueAccessor, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.NgControlStatus, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.NgControlStatusGroup, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.MinValidator, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.FormGroupDirective, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.FormControlName, _angular_material_dialog__WEBPACK_IMPORTED_MODULE_2__.MatDialogModule, _angular_material_dialog__WEBPACK_IMPORTED_MODULE_2__.MatDialogTitle, _angular_material_dialog__WEBPACK_IMPORTED_MODULE_2__.MatDialogActions, _angular_material_dialog__WEBPACK_IMPORTED_MODULE_2__.MatDialogContent, _angular_material_form_field__WEBPACK_IMPORTED_MODULE_3__.MatFormFieldModule, _angular_material_form_field__WEBPACK_IMPORTED_MODULE_15__.MatFormField, _angular_material_form_field__WEBPACK_IMPORTED_MODULE_15__.MatLabel, _angular_material_form_field__WEBPACK_IMPORTED_MODULE_15__.MatError, _angular_material_form_field__WEBPACK_IMPORTED_MODULE_15__.MatPrefix, _angular_material_input__WEBPACK_IMPORTED_MODULE_4__.MatInputModule, _angular_material_input__WEBPACK_IMPORTED_MODULE_4__.MatInput, _angular_material_select__WEBPACK_IMPORTED_MODULE_5__.MatSelectModule, _angular_material_select__WEBPACK_IMPORTED_MODULE_5__.MatSelect, _angular_material_select__WEBPACK_IMPORTED_MODULE_16__.MatOption, _angular_material_button__WEBPACK_IMPORTED_MODULE_6__.MatButtonModule, _angular_material_button__WEBPACK_IMPORTED_MODULE_6__.MatButton, _angular_material_button__WEBPACK_IMPORTED_MODULE_17__.MatIconButton, _angular_material_icon__WEBPACK_IMPORTED_MODULE_7__.MatIconModule, _angular_material_icon__WEBPACK_IMPORTED_MODULE_7__.MatIcon, _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_8__.MatProgressSpinnerModule, _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_8__.MatProgressSpinner, _angular_material_snack_bar__WEBPACK_IMPORTED_MODULE_9__.MatSnackBarModule, _angular_common__WEBPACK_IMPORTED_MODULE_0__.DecimalPipe],
-    styles: [".contribution-dialog[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  min-width: 400px;\n  max-width: 520px;\n}\n\n.dialog-header[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n  padding: 24px 24px 0;\n  border-bottom: 1px solid rgba(0, 0, 0, 0.08);\n  padding-bottom: 16px;\n  margin-bottom: 4px;\n}\n.dialog-header[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  margin: 0;\n  font-size: 20px;\n  font-weight: 700;\n  color: #1a202c;\n}\n\n.dialog-icon[_ngcontent-%COMP%] {\n  width: 48px;\n  height: 48px;\n  border-radius: 12px;\n  background: linear-gradient(135deg, #0d47a1, #1565c0);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-shrink: 0;\n}\n.dialog-icon[_ngcontent-%COMP%]   mat-icon[_ngcontent-%COMP%] {\n  color: white;\n  font-size: 24px;\n  width: 24px;\n  height: 24px;\n}\n\n.dialog-subtitle[_ngcontent-%COMP%] {\n  font-size: 13px;\n  color: #718096;\n  margin: 2px 0 0;\n}\n\n.close-btn[_ngcontent-%COMP%] {\n  margin-left: auto;\n  color: #718096;\n}\n\nmat-dialog-content[_ngcontent-%COMP%] {\n  padding: 16px 24px;\n  max-height: 65vh;\n  overflow-y: auto;\n}\n\n.full-width[_ngcontent-%COMP%] {\n  width: 100%;\n  margin-bottom: 8px;\n}\n\n.stokvel-option[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 8px;\n}\n.stokvel-option[_ngcontent-%COMP%]   .option-name[_ngcontent-%COMP%] {\n  font-weight: 600;\n}\n.stokvel-option[_ngcontent-%COMP%]   .option-meta[_ngcontent-%COMP%] {\n  font-size: 12px;\n  color: #059669;\n  font-weight: 600;\n}\n\n.stokvel-info-chip[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  background: rgba(13, 71, 161, 0.06);\n  border: 1px solid rgba(13, 71, 161, 0.15);\n  border-radius: 8px;\n  padding: 8px 12px;\n  margin-bottom: 16px;\n  font-size: 13px;\n  color: #1565c0;\n}\n.stokvel-info-chip[_ngcontent-%COMP%]   mat-icon[_ngcontent-%COMP%] {\n  font-size: 18px;\n  width: 18px;\n  height: 18px;\n}\n.stokvel-info-chip[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  font-weight: 700;\n}\n\n.submit-btn[_ngcontent-%COMP%] {\n  border-radius: 24px !important;\n  padding: 0 24px !important;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.submit-btn[_ngcontent-%COMP%]   mat-spinner[_ngcontent-%COMP%] {\n  --mdc-circular-progress-active-indicator-color: white;\n}\n\nmat-dialog-actions[_ngcontent-%COMP%] {\n  padding: 8px 24px 20px;\n}\n\n\n\n.success-state[_ngcontent-%COMP%] {\n  text-align: center;\n  padding: 24px 16px;\n}\n.success-state[_ngcontent-%COMP%]   .success-icon[_ngcontent-%COMP%]   mat-icon[_ngcontent-%COMP%] {\n  font-size: 64px;\n  width: 64px;\n  height: 64px;\n  color: #059669;\n}\n.success-state[_ngcontent-%COMP%]   h3[_ngcontent-%COMP%] {\n  font-size: 20px;\n  font-weight: 700;\n  color: #1a202c;\n  margin: 16px 0 8px;\n}\n.success-state[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  color: #718096;\n  margin: 0;\n}\n\n@media (max-width: 480px) {\n  .contribution-dialog[_ngcontent-%COMP%] {\n    min-width: unset;\n    width: 100%;\n  }\n}\n.no-stokvels[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 8px;\n  padding: 24px 16px;\n  text-align: center;\n  color: #718096;\n}\n.no-stokvels[_ngcontent-%COMP%]   mat-icon[_ngcontent-%COMP%] {\n  font-size: 48px;\n  width: 48px;\n  height: 48px;\n  color: #cbd5e0;\n  margin-bottom: 8px;\n}\n.no-stokvels[_ngcontent-%COMP%]   h4[_ngcontent-%COMP%] {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 700;\n  color: #4a5568;\n}\n.no-stokvels[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  margin: 0;\n  font-size: 13px;\n}\n\n.balance-warn[_ngcontent-%COMP%] {\n  color: #dc2626;\n  font-weight: 600;\n  margin-left: 8px;\n}\n/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uL3NyYy9hcHAvY29tcG9uZW50cy9jb250cmlidXRpb24tZGlhbG9nL2NvbnRyaWJ1dGlvbi1kaWFsb2cuY29tcG9uZW50LnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDRSxhQUFBO0VBQ0Esc0JBQUE7RUFDQSxnQkFBQTtFQUNBLGdCQUFBO0FBQ0Y7O0FBRUE7RUFDRSxhQUFBO0VBQ0EsbUJBQUE7RUFDQSxTQUFBO0VBQ0Esb0JBQUE7RUFDQSw0Q0FBQTtFQUNBLG9CQUFBO0VBQ0Esa0JBQUE7QUFDRjtBQUNFO0VBQUssU0FBQTtFQUFXLGVBQUE7RUFBaUIsZ0JBQUE7RUFBa0IsY0FBQTtBQUtyRDs7QUFGQTtFQUNFLFdBQUE7RUFBYSxZQUFBO0VBQWMsbUJBQUE7RUFDM0IscURBQUE7RUFDQSxhQUFBO0VBQWUsbUJBQUE7RUFBcUIsdUJBQUE7RUFDcEMsY0FBQTtBQVNGO0FBUkU7RUFBVyxZQUFBO0VBQWMsZUFBQTtFQUFpQixXQUFBO0VBQWEsWUFBQTtBQWN6RDs7QUFYQTtFQUFtQixlQUFBO0VBQWlCLGNBQUE7RUFBZ0IsZUFBQTtBQWlCcEQ7O0FBZkE7RUFBYSxpQkFBQTtFQUFtQixjQUFBO0FBb0JoQzs7QUFsQkE7RUFDRSxrQkFBQTtFQUNBLGdCQUFBO0VBQ0EsZ0JBQUE7QUFxQkY7O0FBbEJBO0VBQWMsV0FBQTtFQUFhLGtCQUFBO0FBdUIzQjs7QUFyQkE7RUFDRSxhQUFBO0VBQWUsOEJBQUE7RUFBZ0MsbUJBQUE7RUFBcUIsUUFBQTtBQTJCdEU7QUExQkU7RUFBZSxnQkFBQTtBQTZCakI7QUE1QkU7RUFBZSxlQUFBO0VBQWlCLGNBQUE7RUFBZ0IsZ0JBQUE7QUFpQ2xEOztBQTlCQTtFQUNFLGFBQUE7RUFBZSxtQkFBQTtFQUFxQixRQUFBO0VBQ3BDLG1DQUFBO0VBQWlDLHlDQUFBO0VBQ2pDLGtCQUFBO0VBQW9CLGlCQUFBO0VBQW1CLG1CQUFBO0VBQXFCLGVBQUE7RUFBaUIsY0FBQTtBQXdDL0U7QUF2Q0U7RUFBVyxlQUFBO0VBQWlCLFdBQUE7RUFBYSxZQUFBO0FBNEMzQztBQTNDRTtFQUFTLGdCQUFBO0FBOENYOztBQTNDQTtFQUNFLDhCQUFBO0VBQ0EsMEJBQUE7RUFDQSxhQUFBO0VBQWUsbUJBQUE7RUFBcUIsUUFBQTtBQWdEdEM7QUEvQ0U7RUFBYyxxREFBQTtBQWtEaEI7O0FBL0NBO0VBQXFCLHNCQUFBO0FBbURyQjs7QUFqREEsa0JBQUE7QUFDQTtFQUNFLGtCQUFBO0VBQW9CLGtCQUFBO0FBcUR0QjtBQXBERTtFQUNFLGVBQUE7RUFBaUIsV0FBQTtFQUFhLFlBQUE7RUFBYyxjQUFBO0FBeURoRDtBQXZERTtFQUFLLGVBQUE7RUFBaUIsZ0JBQUE7RUFBa0IsY0FBQTtFQUFnQixrQkFBQTtBQTZEMUQ7QUE1REU7RUFBSSxjQUFBO0VBQWdCLFNBQUE7QUFnRXRCOztBQTdEQTtFQUNFO0lBQXVCLGdCQUFBO0lBQWtCLFdBQUE7RUFrRXpDO0FBQ0Y7QUFoRUE7RUFDRSxhQUFBO0VBQWUsc0JBQUE7RUFBd0IsbUJBQUE7RUFBcUIsUUFBQTtFQUM1RCxrQkFBQTtFQUFvQixrQkFBQTtFQUFvQixjQUFBO0FBdUUxQztBQXRFRTtFQUFXLGVBQUE7RUFBaUIsV0FBQTtFQUFhLFlBQUE7RUFBYyxjQUFBO0VBQWdCLGtCQUFBO0FBNkV6RTtBQTVFRTtFQUFLLFNBQUE7RUFBVyxlQUFBO0VBQWlCLGdCQUFBO0VBQWtCLGNBQUE7QUFrRnJEO0FBakZFO0VBQUksU0FBQTtFQUFXLGVBQUE7QUFxRmpCOztBQWxGQTtFQUFnQixjQUFBO0VBQWdCLGdCQUFBO0VBQWtCLGdCQUFBO0FBd0ZsRCIsInNvdXJjZXNDb250ZW50IjpbIi5jb250cmlidXRpb24tZGlhbG9nIHtcclxuICBkaXNwbGF5OiBmbGV4O1xyXG4gIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XHJcbiAgbWluLXdpZHRoOiA0MDBweDtcclxuICBtYXgtd2lkdGg6IDUyMHB4O1xyXG59XHJcblxyXG4uZGlhbG9nLWhlYWRlciB7XHJcbiAgZGlzcGxheTogZmxleDtcclxuICBhbGlnbi1pdGVtczogY2VudGVyO1xyXG4gIGdhcDogMTZweDtcclxuICBwYWRkaW5nOiAyNHB4IDI0cHggMDtcclxuICBib3JkZXItYm90dG9tOiAxcHggc29saWQgcmdiYSgwLDAsMCwuMDgpO1xyXG4gIHBhZGRpbmctYm90dG9tOiAxNnB4O1xyXG4gIG1hcmdpbi1ib3R0b206IDRweDtcclxuXHJcbiAgaDIgeyBtYXJnaW46IDA7IGZvbnQtc2l6ZTogMjBweDsgZm9udC13ZWlnaHQ6IDcwMDsgY29sb3I6ICMxYTIwMmM7IH1cclxufVxyXG5cclxuLmRpYWxvZy1pY29uIHtcclxuICB3aWR0aDogNDhweDsgaGVpZ2h0OiA0OHB4OyBib3JkZXItcmFkaXVzOiAxMnB4O1xyXG4gIGJhY2tncm91bmQ6IGxpbmVhci1ncmFkaWVudCgxMzVkZWcsICMwZDQ3YTEsICMxNTY1YzApO1xyXG4gIGRpc3BsYXk6IGZsZXg7IGFsaWduLWl0ZW1zOiBjZW50ZXI7IGp1c3RpZnktY29udGVudDogY2VudGVyO1xyXG4gIGZsZXgtc2hyaW5rOiAwO1xyXG4gIG1hdC1pY29uIHsgY29sb3I6IHdoaXRlOyBmb250LXNpemU6IDI0cHg7IHdpZHRoOiAyNHB4OyBoZWlnaHQ6IDI0cHg7IH1cclxufVxyXG5cclxuLmRpYWxvZy1zdWJ0aXRsZSB7IGZvbnQtc2l6ZTogMTNweDsgY29sb3I6ICM3MTgwOTY7IG1hcmdpbjogMnB4IDAgMDsgfVxyXG5cclxuLmNsb3NlLWJ0biB7IG1hcmdpbi1sZWZ0OiBhdXRvOyBjb2xvcjogIzcxODA5NjsgfVxyXG5cclxubWF0LWRpYWxvZy1jb250ZW50IHtcclxuICBwYWRkaW5nOiAxNnB4IDI0cHg7XHJcbiAgbWF4LWhlaWdodDogNjV2aDtcclxuICBvdmVyZmxvdy15OiBhdXRvO1xyXG59XHJcblxyXG4uZnVsbC13aWR0aCB7IHdpZHRoOiAxMDAlOyBtYXJnaW4tYm90dG9tOiA4cHg7IH1cclxuXHJcbi5zdG9rdmVsLW9wdGlvbiB7XHJcbiAgZGlzcGxheTogZmxleDsganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOyBhbGlnbi1pdGVtczogY2VudGVyOyBnYXA6IDhweDtcclxuICAub3B0aW9uLW5hbWUgeyBmb250LXdlaWdodDogNjAwOyB9XHJcbiAgLm9wdGlvbi1tZXRhIHsgZm9udC1zaXplOiAxMnB4OyBjb2xvcjogIzA1OTY2OTsgZm9udC13ZWlnaHQ6IDYwMDsgfVxyXG59XHJcblxyXG4uc3Rva3ZlbC1pbmZvLWNoaXAge1xyXG4gIGRpc3BsYXk6IGZsZXg7IGFsaWduLWl0ZW1zOiBjZW50ZXI7IGdhcDogOHB4O1xyXG4gIGJhY2tncm91bmQ6IHJnYmEoMTMsNzEsMTYxLC4wNik7IGJvcmRlcjogMXB4IHNvbGlkIHJnYmEoMTMsNzEsMTYxLC4xNSk7XHJcbiAgYm9yZGVyLXJhZGl1czogOHB4OyBwYWRkaW5nOiA4cHggMTJweDsgbWFyZ2luLWJvdHRvbTogMTZweDsgZm9udC1zaXplOiAxM3B4OyBjb2xvcjogIzE1NjVjMDtcclxuICBtYXQtaWNvbiB7IGZvbnQtc2l6ZTogMThweDsgd2lkdGg6IDE4cHg7IGhlaWdodDogMThweDsgfVxyXG4gIHN0cm9uZyB7IGZvbnQtd2VpZ2h0OiA3MDA7IH1cclxufVxyXG5cclxuLnN1Ym1pdC1idG4ge1xyXG4gIGJvcmRlci1yYWRpdXM6IDI0cHggIWltcG9ydGFudDtcclxuICBwYWRkaW5nOiAwIDI0cHggIWltcG9ydGFudDtcclxuICBkaXNwbGF5OiBmbGV4OyBhbGlnbi1pdGVtczogY2VudGVyOyBnYXA6IDhweDtcclxuICBtYXQtc3Bpbm5lciB7IC0tbWRjLWNpcmN1bGFyLXByb2dyZXNzLWFjdGl2ZS1pbmRpY2F0b3ItY29sb3I6IHdoaXRlOyB9XHJcbn1cclxuXHJcbm1hdC1kaWFsb2ctYWN0aW9ucyB7IHBhZGRpbmc6IDhweCAyNHB4IDIwcHg7IH1cclxuXHJcbi8qIFN1Y2Nlc3Mgc3RhdGUgKi9cclxuLnN1Y2Nlc3Mtc3RhdGUge1xyXG4gIHRleHQtYWxpZ246IGNlbnRlcjsgcGFkZGluZzogMjRweCAxNnB4O1xyXG4gIC5zdWNjZXNzLWljb24gbWF0LWljb24ge1xyXG4gICAgZm9udC1zaXplOiA2NHB4OyB3aWR0aDogNjRweDsgaGVpZ2h0OiA2NHB4OyBjb2xvcjogIzA1OTY2OTtcclxuICB9XHJcbiAgaDMgeyBmb250LXNpemU6IDIwcHg7IGZvbnQtd2VpZ2h0OiA3MDA7IGNvbG9yOiAjMWEyMDJjOyBtYXJnaW46IDE2cHggMCA4cHg7IH1cclxuICBwIHsgY29sb3I6ICM3MTgwOTY7IG1hcmdpbjogMDsgfVxyXG59XHJcblxyXG5AbWVkaWEgKG1heC13aWR0aDogNDgwcHgpIHtcclxuICAuY29udHJpYnV0aW9uLWRpYWxvZyB7IG1pbi13aWR0aDogdW5zZXQ7IHdpZHRoOiAxMDAlOyB9XHJcbn1cclxuXHJcbi5uby1zdG9rdmVscyB7XHJcbiAgZGlzcGxheTogZmxleDsgZmxleC1kaXJlY3Rpb246IGNvbHVtbjsgYWxpZ24taXRlbXM6IGNlbnRlcjsgZ2FwOiA4cHg7XHJcbiAgcGFkZGluZzogMjRweCAxNnB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7IGNvbG9yOiAjNzE4MDk2O1xyXG4gIG1hdC1pY29uIHsgZm9udC1zaXplOiA0OHB4OyB3aWR0aDogNDhweDsgaGVpZ2h0OiA0OHB4OyBjb2xvcjogI2NiZDVlMDsgbWFyZ2luLWJvdHRvbTogOHB4OyB9XHJcbiAgaDQgeyBtYXJnaW46IDA7IGZvbnQtc2l6ZTogMTZweDsgZm9udC13ZWlnaHQ6IDcwMDsgY29sb3I6ICM0YTU1Njg7IH1cclxuICBwIHsgbWFyZ2luOiAwOyBmb250LXNpemU6IDEzcHg7IH1cclxufVxyXG5cclxuLmJhbGFuY2Utd2FybiB7IGNvbG9yOiAjZGMyNjI2OyBmb250LXdlaWdodDogNjAwOyBtYXJnaW4tbGVmdDogOHB4OyB9XHJcblxyXG4iXSwic291cmNlUm9vdCI6IiJ9 */"]
+    dependencies: [_angular_common__WEBPACK_IMPORTED_MODULE_0__.CommonModule, _angular_common__WEBPACK_IMPORTED_MODULE_0__.NgForOf, _angular_common__WEBPACK_IMPORTED_MODULE_0__.NgIf, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.ReactiveFormsModule, _angular_forms__WEBPACK_IMPORTED_MODULE_1__["ɵNgNoValidate"], _angular_forms__WEBPACK_IMPORTED_MODULE_1__.DefaultValueAccessor, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.NumberValueAccessor, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.NgControlStatus, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.NgControlStatusGroup, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.MinValidator, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.FormGroupDirective, _angular_forms__WEBPACK_IMPORTED_MODULE_1__.FormControlName, _angular_material_dialog__WEBPACK_IMPORTED_MODULE_2__.MatDialogModule, _angular_material_dialog__WEBPACK_IMPORTED_MODULE_2__.MatDialogTitle, _angular_material_dialog__WEBPACK_IMPORTED_MODULE_2__.MatDialogActions, _angular_material_dialog__WEBPACK_IMPORTED_MODULE_2__.MatDialogContent, _angular_material_form_field__WEBPACK_IMPORTED_MODULE_3__.MatFormFieldModule, _angular_material_form_field__WEBPACK_IMPORTED_MODULE_22__.MatFormField, _angular_material_form_field__WEBPACK_IMPORTED_MODULE_22__.MatLabel, _angular_material_form_field__WEBPACK_IMPORTED_MODULE_22__.MatError, _angular_material_form_field__WEBPACK_IMPORTED_MODULE_22__.MatPrefix, _angular_material_input__WEBPACK_IMPORTED_MODULE_4__.MatInputModule, _angular_material_input__WEBPACK_IMPORTED_MODULE_4__.MatInput, _angular_material_select__WEBPACK_IMPORTED_MODULE_5__.MatSelectModule, _angular_material_select__WEBPACK_IMPORTED_MODULE_5__.MatSelect, _angular_material_select__WEBPACK_IMPORTED_MODULE_23__.MatOption, _angular_material_button__WEBPACK_IMPORTED_MODULE_6__.MatButtonModule, _angular_material_button__WEBPACK_IMPORTED_MODULE_6__.MatButton, _angular_material_button__WEBPACK_IMPORTED_MODULE_24__.MatIconButton, _angular_material_icon__WEBPACK_IMPORTED_MODULE_7__.MatIconModule, _angular_material_icon__WEBPACK_IMPORTED_MODULE_7__.MatIcon, _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_8__.MatProgressSpinnerModule, _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_8__.MatProgressSpinner, _angular_material_snack_bar__WEBPACK_IMPORTED_MODULE_9__.MatSnackBarModule, _angular_common__WEBPACK_IMPORTED_MODULE_0__.DecimalPipe],
+    styles: [".contribution-dialog[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  min-width: 400px;\n  max-width: 520px;\n}\n\n.dialog-header[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n  padding: 24px 24px 0;\n  border-bottom: 1px solid rgba(0, 0, 0, 0.08);\n  padding-bottom: 16px;\n  margin-bottom: 4px;\n}\n.dialog-header[_ngcontent-%COMP%]   h2[_ngcontent-%COMP%] {\n  margin: 0;\n  font-size: 20px;\n  font-weight: 700;\n  color: #1a202c;\n}\n\n.dialog-icon[_ngcontent-%COMP%] {\n  width: 48px;\n  height: 48px;\n  border-radius: 12px;\n  background: linear-gradient(135deg, #0d47a1, #1565c0);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-shrink: 0;\n}\n.dialog-icon[_ngcontent-%COMP%]   mat-icon[_ngcontent-%COMP%] {\n  color: white;\n  font-size: 24px;\n  width: 24px;\n  height: 24px;\n}\n\n.dialog-subtitle[_ngcontent-%COMP%] {\n  font-size: 13px;\n  color: #718096;\n  margin: 2px 0 0;\n}\n\n.close-btn[_ngcontent-%COMP%] {\n  margin-left: auto;\n  color: #718096;\n}\n\nmat-dialog-content[_ngcontent-%COMP%] {\n  padding: 16px 24px;\n  max-height: 65vh;\n  overflow-y: auto;\n}\n\n.full-width[_ngcontent-%COMP%] {\n  width: 100%;\n  margin-bottom: 8px;\n}\n\n.stokvel-option[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 8px;\n}\n.stokvel-option[_ngcontent-%COMP%]   .option-name[_ngcontent-%COMP%] {\n  font-weight: 600;\n}\n.stokvel-option[_ngcontent-%COMP%]   .option-meta[_ngcontent-%COMP%] {\n  font-size: 12px;\n  color: #059669;\n  font-weight: 600;\n}\n\n.stokvel-info-chip[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  background: rgba(13, 71, 161, 0.06);\n  border: 1px solid rgba(13, 71, 161, 0.15);\n  border-radius: 8px;\n  padding: 8px 12px;\n  margin-bottom: 16px;\n  font-size: 13px;\n  color: #1565c0;\n}\n.stokvel-info-chip[_ngcontent-%COMP%]   mat-icon[_ngcontent-%COMP%] {\n  font-size: 18px;\n  width: 18px;\n  height: 18px;\n}\n.stokvel-info-chip[_ngcontent-%COMP%]   strong[_ngcontent-%COMP%] {\n  font-weight: 700;\n}\n\n.submit-btn[_ngcontent-%COMP%] {\n  border-radius: 24px !important;\n  padding: 0 24px !important;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.submit-btn[_ngcontent-%COMP%]   mat-spinner[_ngcontent-%COMP%] {\n  --mdc-circular-progress-active-indicator-color: white;\n}\n\nmat-dialog-actions[_ngcontent-%COMP%] {\n  padding: 8px 24px 20px;\n}\n\n\n\n.success-state[_ngcontent-%COMP%] {\n  text-align: center;\n  padding: 24px 16px;\n}\n.success-state[_ngcontent-%COMP%]   .success-icon[_ngcontent-%COMP%]   mat-icon[_ngcontent-%COMP%] {\n  font-size: 64px;\n  width: 64px;\n  height: 64px;\n  color: #059669;\n}\n.success-state[_ngcontent-%COMP%]   h3[_ngcontent-%COMP%] {\n  font-size: 20px;\n  font-weight: 700;\n  color: #1a202c;\n  margin: 16px 0 8px;\n}\n.success-state[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  color: #718096;\n  margin: 0;\n}\n\n@media (max-width: 480px) {\n  .contribution-dialog[_ngcontent-%COMP%] {\n    min-width: unset;\n    width: 100%;\n  }\n}\n.no-stokvels[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 8px;\n  padding: 24px 16px;\n  text-align: center;\n  color: #718096;\n}\n.no-stokvels[_ngcontent-%COMP%]   mat-icon[_ngcontent-%COMP%] {\n  font-size: 48px;\n  width: 48px;\n  height: 48px;\n  color: #cbd5e0;\n  margin-bottom: 8px;\n}\n.no-stokvels[_ngcontent-%COMP%]   h4[_ngcontent-%COMP%] {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 700;\n  color: #4a5568;\n}\n.no-stokvels[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  margin: 0;\n  font-size: 13px;\n}\n\n.balance-warn[_ngcontent-%COMP%] {\n  color: #dc2626;\n  font-weight: 600;\n  margin-left: 8px;\n}\n\n\n\n.quote[_ngcontent-%COMP%] {\n  border: 1px solid rgba(0, 0, 0, 0.08);\n  border-radius: 10px;\n  padding: 10px 14px;\n  margin-bottom: 8px;\n}\n.quote[_ngcontent-%COMP%]   .quote-row[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  padding: 3px 0;\n  color: #4a5568;\n  font-variant-numeric: tabular-nums;\n}\n.quote[_ngcontent-%COMP%]   .quote-row.credit[_ngcontent-%COMP%] {\n  color: #059669;\n}\n.quote[_ngcontent-%COMP%]   .quote-row.total[_ngcontent-%COMP%] {\n  color: #1a202c;\n  font-weight: 700;\n  border-top: 1px solid rgba(0, 0, 0, 0.08);\n  margin-top: 6px;\n  padding-top: 8px;\n}\n.quote[_ngcontent-%COMP%]   .quote-note[_ngcontent-%COMP%] {\n  margin: 8px 0 0;\n  font-size: 13px;\n  color: #718096;\n}\n/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uL3NyYy9hcHAvY29tcG9uZW50cy9jb250cmlidXRpb24tZGlhbG9nL2NvbnRyaWJ1dGlvbi1kaWFsb2cuY29tcG9uZW50LnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDRSxhQUFBO0VBQ0Esc0JBQUE7RUFDQSxnQkFBQTtFQUNBLGdCQUFBO0FBQ0Y7O0FBRUE7RUFDRSxhQUFBO0VBQ0EsbUJBQUE7RUFDQSxTQUFBO0VBQ0Esb0JBQUE7RUFDQSw0Q0FBQTtFQUNBLG9CQUFBO0VBQ0Esa0JBQUE7QUFDRjtBQUNFO0VBQUssU0FBQTtFQUFXLGVBQUE7RUFBaUIsZ0JBQUE7RUFBa0IsY0FBQTtBQUtyRDs7QUFGQTtFQUNFLFdBQUE7RUFBYSxZQUFBO0VBQWMsbUJBQUE7RUFDM0IscURBQUE7RUFDQSxhQUFBO0VBQWUsbUJBQUE7RUFBcUIsdUJBQUE7RUFDcEMsY0FBQTtBQVNGO0FBUkU7RUFBVyxZQUFBO0VBQWMsZUFBQTtFQUFpQixXQUFBO0VBQWEsWUFBQTtBQWN6RDs7QUFYQTtFQUFtQixlQUFBO0VBQWlCLGNBQUE7RUFBZ0IsZUFBQTtBQWlCcEQ7O0FBZkE7RUFBYSxpQkFBQTtFQUFtQixjQUFBO0FBb0JoQzs7QUFsQkE7RUFDRSxrQkFBQTtFQUNBLGdCQUFBO0VBQ0EsZ0JBQUE7QUFxQkY7O0FBbEJBO0VBQWMsV0FBQTtFQUFhLGtCQUFBO0FBdUIzQjs7QUFyQkE7RUFDRSxhQUFBO0VBQWUsOEJBQUE7RUFBZ0MsbUJBQUE7RUFBcUIsUUFBQTtBQTJCdEU7QUExQkU7RUFBZSxnQkFBQTtBQTZCakI7QUE1QkU7RUFBZSxlQUFBO0VBQWlCLGNBQUE7RUFBZ0IsZ0JBQUE7QUFpQ2xEOztBQTlCQTtFQUNFLGFBQUE7RUFBZSxtQkFBQTtFQUFxQixRQUFBO0VBQ3BDLG1DQUFBO0VBQWlDLHlDQUFBO0VBQ2pDLGtCQUFBO0VBQW9CLGlCQUFBO0VBQW1CLG1CQUFBO0VBQXFCLGVBQUE7RUFBaUIsY0FBQTtBQXdDL0U7QUF2Q0U7RUFBVyxlQUFBO0VBQWlCLFdBQUE7RUFBYSxZQUFBO0FBNEMzQztBQTNDRTtFQUFTLGdCQUFBO0FBOENYOztBQTNDQTtFQUNFLDhCQUFBO0VBQ0EsMEJBQUE7RUFDQSxhQUFBO0VBQWUsbUJBQUE7RUFBcUIsUUFBQTtBQWdEdEM7QUEvQ0U7RUFBYyxxREFBQTtBQWtEaEI7O0FBL0NBO0VBQXFCLHNCQUFBO0FBbURyQjs7QUFqREEsa0JBQUE7QUFDQTtFQUNFLGtCQUFBO0VBQW9CLGtCQUFBO0FBcUR0QjtBQXBERTtFQUNFLGVBQUE7RUFBaUIsV0FBQTtFQUFhLFlBQUE7RUFBYyxjQUFBO0FBeURoRDtBQXZERTtFQUFLLGVBQUE7RUFBaUIsZ0JBQUE7RUFBa0IsY0FBQTtFQUFnQixrQkFBQTtBQTZEMUQ7QUE1REU7RUFBSSxjQUFBO0VBQWdCLFNBQUE7QUFnRXRCOztBQTdEQTtFQUNFO0lBQXVCLGdCQUFBO0lBQWtCLFdBQUE7RUFrRXpDO0FBQ0Y7QUFoRUE7RUFDRSxhQUFBO0VBQWUsc0JBQUE7RUFBd0IsbUJBQUE7RUFBcUIsUUFBQTtFQUM1RCxrQkFBQTtFQUFvQixrQkFBQTtFQUFvQixjQUFBO0FBdUUxQztBQXRFRTtFQUFXLGVBQUE7RUFBaUIsV0FBQTtFQUFhLFlBQUE7RUFBYyxjQUFBO0VBQWdCLGtCQUFBO0FBNkV6RTtBQTVFRTtFQUFLLFNBQUE7RUFBVyxlQUFBO0VBQWlCLGdCQUFBO0VBQWtCLGNBQUE7QUFrRnJEO0FBakZFO0VBQUksU0FBQTtFQUFXLGVBQUE7QUFxRmpCOztBQWxGQTtFQUFnQixjQUFBO0VBQWdCLGdCQUFBO0VBQWtCLGdCQUFBO0FBd0ZsRDs7QUFyRkEsZ0NBQUE7QUFDQTtFQUNFLHFDQUFBO0VBQXNDLG1CQUFBO0VBQXFCLGtCQUFBO0VBQW9CLGtCQUFBO0FBMkZqRjtBQTFGRTtFQUNFLGFBQUE7RUFBZSw4QkFBQTtFQUFnQyxjQUFBO0VBQWdCLGNBQUE7RUFBZ0Isa0NBQUE7QUFnR25GO0FBL0ZJO0VBQVcsY0FBQTtBQWtHZjtBQWpHSTtFQUFVLGNBQUE7RUFBZ0IsZ0JBQUE7RUFBa0IseUNBQUE7RUFBMEMsZUFBQTtFQUFpQixnQkFBQTtBQXdHM0c7QUF0R0U7RUFBYyxlQUFBO0VBQWlCLGVBQUE7RUFBaUIsY0FBQTtBQTJHbEQiLCJzb3VyY2VzQ29udGVudCI6WyIuY29udHJpYnV0aW9uLWRpYWxvZyB7XHJcbiAgZGlzcGxheTogZmxleDtcclxuICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xyXG4gIG1pbi13aWR0aDogNDAwcHg7XHJcbiAgbWF4LXdpZHRoOiA1MjBweDtcclxufVxyXG5cclxuLmRpYWxvZy1oZWFkZXIge1xyXG4gIGRpc3BsYXk6IGZsZXg7XHJcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcclxuICBnYXA6IDE2cHg7XHJcbiAgcGFkZGluZzogMjRweCAyNHB4IDA7XHJcbiAgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkIHJnYmEoMCwwLDAsLjA4KTtcclxuICBwYWRkaW5nLWJvdHRvbTogMTZweDtcclxuICBtYXJnaW4tYm90dG9tOiA0cHg7XHJcblxyXG4gIGgyIHsgbWFyZ2luOiAwOyBmb250LXNpemU6IDIwcHg7IGZvbnQtd2VpZ2h0OiA3MDA7IGNvbG9yOiAjMWEyMDJjOyB9XHJcbn1cclxuXHJcbi5kaWFsb2ctaWNvbiB7XHJcbiAgd2lkdGg6IDQ4cHg7IGhlaWdodDogNDhweDsgYm9yZGVyLXJhZGl1czogMTJweDtcclxuICBiYWNrZ3JvdW5kOiBsaW5lYXItZ3JhZGllbnQoMTM1ZGVnLCAjMGQ0N2ExLCAjMTU2NWMwKTtcclxuICBkaXNwbGF5OiBmbGV4OyBhbGlnbi1pdGVtczogY2VudGVyOyBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcclxuICBmbGV4LXNocmluazogMDtcclxuICBtYXQtaWNvbiB7IGNvbG9yOiB3aGl0ZTsgZm9udC1zaXplOiAyNHB4OyB3aWR0aDogMjRweDsgaGVpZ2h0OiAyNHB4OyB9XHJcbn1cclxuXHJcbi5kaWFsb2ctc3VidGl0bGUgeyBmb250LXNpemU6IDEzcHg7IGNvbG9yOiAjNzE4MDk2OyBtYXJnaW46IDJweCAwIDA7IH1cclxuXHJcbi5jbG9zZS1idG4geyBtYXJnaW4tbGVmdDogYXV0bzsgY29sb3I6ICM3MTgwOTY7IH1cclxuXHJcbm1hdC1kaWFsb2ctY29udGVudCB7XHJcbiAgcGFkZGluZzogMTZweCAyNHB4O1xyXG4gIG1heC1oZWlnaHQ6IDY1dmg7XHJcbiAgb3ZlcmZsb3cteTogYXV0bztcclxufVxyXG5cclxuLmZ1bGwtd2lkdGggeyB3aWR0aDogMTAwJTsgbWFyZ2luLWJvdHRvbTogOHB4OyB9XHJcblxyXG4uc3Rva3ZlbC1vcHRpb24ge1xyXG4gIGRpc3BsYXk6IGZsZXg7IGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjsgYWxpZ24taXRlbXM6IGNlbnRlcjsgZ2FwOiA4cHg7XHJcbiAgLm9wdGlvbi1uYW1lIHsgZm9udC13ZWlnaHQ6IDYwMDsgfVxyXG4gIC5vcHRpb24tbWV0YSB7IGZvbnQtc2l6ZTogMTJweDsgY29sb3I6ICMwNTk2Njk7IGZvbnQtd2VpZ2h0OiA2MDA7IH1cclxufVxyXG5cclxuLnN0b2t2ZWwtaW5mby1jaGlwIHtcclxuICBkaXNwbGF5OiBmbGV4OyBhbGlnbi1pdGVtczogY2VudGVyOyBnYXA6IDhweDtcclxuICBiYWNrZ3JvdW5kOiByZ2JhKDEzLDcxLDE2MSwuMDYpOyBib3JkZXI6IDFweCBzb2xpZCByZ2JhKDEzLDcxLDE2MSwuMTUpO1xyXG4gIGJvcmRlci1yYWRpdXM6IDhweDsgcGFkZGluZzogOHB4IDEycHg7IG1hcmdpbi1ib3R0b206IDE2cHg7IGZvbnQtc2l6ZTogMTNweDsgY29sb3I6ICMxNTY1YzA7XHJcbiAgbWF0LWljb24geyBmb250LXNpemU6IDE4cHg7IHdpZHRoOiAxOHB4OyBoZWlnaHQ6IDE4cHg7IH1cclxuICBzdHJvbmcgeyBmb250LXdlaWdodDogNzAwOyB9XHJcbn1cclxuXHJcbi5zdWJtaXQtYnRuIHtcclxuICBib3JkZXItcmFkaXVzOiAyNHB4ICFpbXBvcnRhbnQ7XHJcbiAgcGFkZGluZzogMCAyNHB4ICFpbXBvcnRhbnQ7XHJcbiAgZGlzcGxheTogZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsgZ2FwOiA4cHg7XHJcbiAgbWF0LXNwaW5uZXIgeyAtLW1kYy1jaXJjdWxhci1wcm9ncmVzcy1hY3RpdmUtaW5kaWNhdG9yLWNvbG9yOiB3aGl0ZTsgfVxyXG59XHJcblxyXG5tYXQtZGlhbG9nLWFjdGlvbnMgeyBwYWRkaW5nOiA4cHggMjRweCAyMHB4OyB9XHJcblxyXG4vKiBTdWNjZXNzIHN0YXRlICovXHJcbi5zdWNjZXNzLXN0YXRlIHtcclxuICB0ZXh0LWFsaWduOiBjZW50ZXI7IHBhZGRpbmc6IDI0cHggMTZweDtcclxuICAuc3VjY2Vzcy1pY29uIG1hdC1pY29uIHtcclxuICAgIGZvbnQtc2l6ZTogNjRweDsgd2lkdGg6IDY0cHg7IGhlaWdodDogNjRweDsgY29sb3I6ICMwNTk2Njk7XHJcbiAgfVxyXG4gIGgzIHsgZm9udC1zaXplOiAyMHB4OyBmb250LXdlaWdodDogNzAwOyBjb2xvcjogIzFhMjAyYzsgbWFyZ2luOiAxNnB4IDAgOHB4OyB9XHJcbiAgcCB7IGNvbG9yOiAjNzE4MDk2OyBtYXJnaW46IDA7IH1cclxufVxyXG5cclxuQG1lZGlhIChtYXgtd2lkdGg6IDQ4MHB4KSB7XHJcbiAgLmNvbnRyaWJ1dGlvbi1kaWFsb2cgeyBtaW4td2lkdGg6IHVuc2V0OyB3aWR0aDogMTAwJTsgfVxyXG59XHJcblxyXG4ubm8tc3Rva3ZlbHMge1xyXG4gIGRpc3BsYXk6IGZsZXg7IGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47IGFsaWduLWl0ZW1zOiBjZW50ZXI7IGdhcDogOHB4O1xyXG4gIHBhZGRpbmc6IDI0cHggMTZweDsgdGV4dC1hbGlnbjogY2VudGVyOyBjb2xvcjogIzcxODA5NjtcclxuICBtYXQtaWNvbiB7IGZvbnQtc2l6ZTogNDhweDsgd2lkdGg6IDQ4cHg7IGhlaWdodDogNDhweDsgY29sb3I6ICNjYmQ1ZTA7IG1hcmdpbi1ib3R0b206IDhweDsgfVxyXG4gIGg0IHsgbWFyZ2luOiAwOyBmb250LXNpemU6IDE2cHg7IGZvbnQtd2VpZ2h0OiA3MDA7IGNvbG9yOiAjNGE1NTY4OyB9XHJcbiAgcCB7IG1hcmdpbjogMDsgZm9udC1zaXplOiAxM3B4OyB9XHJcbn1cclxuXHJcbi5iYWxhbmNlLXdhcm4geyBjb2xvcjogI2RjMjYyNjsgZm9udC13ZWlnaHQ6IDYwMDsgbWFyZ2luLWxlZnQ6IDhweDsgfVxyXG5cclxuXG4vKiBXaGF0IHRoZSBjb250cmlidXRpb24gY29zdHMgKi9cbi5xdW90ZSB7XG4gIGJvcmRlcjogMXB4IHNvbGlkIHJnYmEoMCwgMCwgMCwgLjA4KTsgYm9yZGVyLXJhZGl1czogMTBweDsgcGFkZGluZzogMTBweCAxNHB4OyBtYXJnaW4tYm90dG9tOiA4cHg7XG4gIC5xdW90ZS1yb3cge1xuICAgIGRpc3BsYXk6IGZsZXg7IGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjsgcGFkZGluZzogM3B4IDA7IGNvbG9yOiAjNGE1NTY4OyBmb250LXZhcmlhbnQtbnVtZXJpYzogdGFidWxhci1udW1zO1xuICAgICYuY3JlZGl0IHsgY29sb3I6ICMwNTk2Njk7IH1cbiAgICAmLnRvdGFsIHsgY29sb3I6ICMxYTIwMmM7IGZvbnQtd2VpZ2h0OiA3MDA7IGJvcmRlci10b3A6IDFweCBzb2xpZCByZ2JhKDAsIDAsIDAsIC4wOCk7IG1hcmdpbi10b3A6IDZweDsgcGFkZGluZy10b3A6IDhweDsgfVxuICB9XG4gIC5xdW90ZS1ub3RlIHsgbWFyZ2luOiA4cHggMCAwOyBmb250LXNpemU6IDEzcHg7IGNvbG9yOiAjNzE4MDk2OyB9XG59XG4iXSwic291cmNlUm9vdCI6IiJ9 */"]
   }));
 }
 _staticBlock();

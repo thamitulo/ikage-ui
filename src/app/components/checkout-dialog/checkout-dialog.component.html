@@ -1,0 +1,68 @@
+<div class="checkout-dialog">
+  <div class="dialog-header">
+    <div class="dialog-icon"><mat-icon>lock</mat-icon></div>
+    <div>
+      <h2 mat-dialog-title>{{ data.title }}</h2>
+      <p class="dialog-subtitle">Secure payment through Stitch</p>
+    </div>
+  </div>
+
+  <mat-dialog-content>
+    <dl class="amounts">
+      <ng-container *ngIf="checkout.fee > 0">
+        <dt>Amount</dt><dd>R{{ checkout.amount | number:'1.2-2' }}</dd>
+        <dt>Platform fee</dt><dd>R{{ checkout.fee | number:'1.2-2' }}</dd>
+      </ng-container>
+      <dt class="total">You pay</dt><dd class="total">R{{ checkout.total | number:'1.2-2' }}</dd>
+    </dl>
+
+    <!-- Waiting to be paid -->
+    <ng-container *ngIf="awaiting">
+      <p class="hint" *ngIf="!following">
+        You'll pay on Stitch's secure page (card, Instant EFT or your banking app), then come back here.
+        <span *ngIf="checkout.expiresAt">This payment link works until {{ checkout.expiresAt | date:'d MMM, HH:mm' }}.</span>
+      </p>
+      <div class="waiting" *ngIf="following">
+        <mat-spinner diameter="28"></mat-spinner>
+        <div>
+          <strong>Waiting for your payment…</strong>
+          <p>Finish paying on the Stitch page. This updates by itself once Stitch confirms it.</p>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Finished -->
+    <div class="outcome success" *ngIf="checkout.status === 'COMPLETED'">
+      <mat-icon>check_circle</mat-icon>
+      <div><strong>Payment received</strong><p>{{ checkout.message }}</p></div>
+    </div>
+    <div class="outcome info" *ngIf="checkout.status === 'PAID'">
+      <mat-icon>account_balance_wallet</mat-icon>
+      <div><strong>Payment received and kept in your wallet</strong><p>{{ checkout.message }}</p></div>
+    </div>
+    <div class="outcome neutral" *ngIf="checkout.status === 'CANCELLED' || checkout.status === 'EXPIRED'">
+      <mat-icon>block</mat-icon>
+      <div>
+        <strong>{{ checkout.status === 'CANCELLED' ? 'Payment cancelled' : 'Payment link expired' }}</strong>
+        <p>Nothing was charged. If you did pay, the money will appear in your iKage wallet.</p>
+      </div>
+    </div>
+
+    <p class="error" *ngIf="error"><mat-icon>error_outline</mat-icon> {{ error }}</p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <ng-container *ngIf="awaiting">
+      <button mat-button type="button" (click)="cancelPayment()" [disabled]="busy">Cancel payment</button>
+      <button mat-stroked-button type="button" *ngIf="following" (click)="checkNow()" [disabled]="busy">
+        I've paid, check now
+      </button>
+      <button mat-flat-button color="primary" type="button" (click)="pay()" [disabled]="busy">
+        <mat-icon>open_in_new</mat-icon>
+        {{ following ? 'Open payment page again' : 'Pay R' + (checkout.total | number:'1.2-2') }}
+      </button>
+    </ng-container>
+    <button mat-flat-button color="primary" type="button" *ngIf="!awaiting" (click)="close()">Done</button>
+    <button mat-button type="button" *ngIf="awaiting" (click)="close()" [disabled]="busy">Pay later</button>
+  </mat-dialog-actions>
+</div>

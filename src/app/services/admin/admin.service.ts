@@ -7,6 +7,15 @@ import {
   PlatformStats, AdminStokvel, AdminUser, PagedResponse
 } from '../../models/admin';
 
+export interface BankReview {
+  userAuth0Id: string;
+  accountHolder: string;
+  bankName: string;
+  last4: string;
+  orderId: string;
+  since: string;
+}
+
 const ADMIN_TOKEN_KEY = 'admin_jwt';
 const ADMIN_USER_KEY  = 'admin_user';
 
@@ -97,6 +106,35 @@ export class AdminService {
     return this.http.get<AdminUser>(
       `${this.api}/users/${encodeURIComponent(auth0Id)}/mirror`,
       { headers: this.authHeaders() });
+  }
+
+  // ── Referrals (status changes award credits that pay real fees) ──────────
+
+  getReferrals(page = 0, size = 20): Observable<PagedResponse<any>> {
+    const params = new HttpParams().set('page', page).set('size', size);
+    return this.http.get<PagedResponse<any>>(`${this.api}/referrals`, { params, headers: this.authHeaders() });
+  }
+
+  updateReferralStatus(id: number, status: string): Observable<any> {
+    const params = new HttpParams().set('status', status);
+    return this.http.patch(`${this.api}/referrals/${id}/status`, null, { params, headers: this.authHeaders() });
+  }
+
+  expireOldReferrals(): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${this.api}/referrals/expire-old`, {}, { headers: this.authHeaders() });
+  }
+
+  // ── Verifications VerifyNow sent to review ────────────────────────────────
+
+  getBankReviews(): Observable<BankReview[]> {
+    return this.http.get<BankReview[]>(`${this.api}/kyc/bank-reviews`, { headers: this.authHeaders() });
+  }
+
+  /** Decides an identity or bank account check in review. */
+  decideReview(orderId: string, approve: boolean): Observable<unknown> {
+    const params = new HttpParams().set('approve', approve);
+    return this.http.post(`${this.api}/kyc/${encodeURIComponent(orderId)}/review`, null,
+      { params, headers: this.authHeaders() });
   }
 
   // ────────────────────────────────────────────────────────────────────────────

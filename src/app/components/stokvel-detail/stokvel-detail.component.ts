@@ -57,6 +57,21 @@ export class StokvelDetailComponent implements OnInit {
     );
   }
 
+  /** Admins choose whether members must verify their identity before joining. */
+  setKycRequired(stokvel: StokvelResponse, required: boolean): void {
+    this.stokvelService.setKycRequired(stokvel.id, required).subscribe({
+      next: updated => {
+        this.stokvel$ = of(updated);
+        this.snackBar.open(required ? 'New members must now verify their identity.' : 'New members no longer need to verify their identity to join.',
+          'Close', { duration: 4000 });
+      },
+      error: e => {
+        this.snackBar.open(e?.error?.message || 'Could not change this setting.', 'Close', { duration: 5000 });
+        this.stokvel$ = this.stokvelService.getStokvelById(stokvel.id);
+      }
+    });
+  }
+
   // ── Membership helpers ──────────────────────────────────────────────────
   isAdmin(s: StokvelResponse): boolean         { return s.currentUserRole === 'ADMIN' || s.isOwner === true; }
   isMember(s: StokvelResponse): boolean        { return s.isMember === true; }

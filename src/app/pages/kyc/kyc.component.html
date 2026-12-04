@@ -1,66 +1,86 @@
 <div class="kyc-page">
   <div class="kyc-card">
     <div class="kyc-icon"><mat-icon>verified_user</mat-icon></div>
-    <h1>Identity Verification (KYC)</h1>
+    <h1>Verify your identity</h1>
     <p class="kyc-subtitle">
-      To comply with FICA and protect all members, we require identity verification before you can
-      join or create stokvels and make financial contributions.
+      FICA requires us to know who you are before you join stokvels that ask for it or withdraw money.
+      You'll need your South African ID number and a selfie.
     </p>
 
-    <!-- Status: pending or rejected -->
-    <ng-container *ngIf="status$ | async as status">
-      <div class="status-banner pending" *ngIf="status.kycStatus === 'PENDING'">
+    <ng-container [ngSwitch]="step">
+      <!-- 1. Start: pay the fee -->
+      <div *ngSwitchCase="'start'" class="kyc-step">
+        <div class="status-banner rejected" *ngIf="status?.kycStatus === 'REJECTED'">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ status?.rejectionReason || 'We couldn\'t verify your identity.' }} You can try again.</span>
+        </div>
+        <ol class="how">
+          <li>Pay R{{ price | number:'1.2-2' }} for the check through Stitch (card or Instant EFT).</li>
+          <li>Enter your ID number and take a selfie.</li>
+          <li>We check the selfie against your Home Affairs photo, usually within a minute.</li>
+        </ol>
+        <button class="btn-submit" (click)="start()" [disabled]="busy">
+          <mat-spinner diameter="18" *ngIf="busy"></mat-spinner>
+          <mat-icon *ngIf="!busy">lock</mat-icon>
+          Pay R{{ price | number:'1.2-2' }} and start
+        </button>
+      </div>
+
+      <!-- 2. Waiting for payment -->
+      <div *ngSwitchCase="'pay'" class="kyc-step">
+        <div class="status-banner pending">
+          <mat-spinner diameter="20"></mat-spinner>
+          <span>Waiting for your R{{ price | number:'1.2-2' }} payment. This page updates once Stitch confirms it.</span>
+        </div>
+        <div class="actions">
+          <button mat-stroked-button (click)="checkNow()" [disabled]="busy">I've paid, check now</button>
+          <button class="btn-submit" (click)="pay()"><mat-icon>open_in_new</mat-icon> Open payment page</button>
+        </div>
+      </div>
+
+      <!-- 3. Paid: ID number and selfie -->
+      <form *ngSwitchCase="'details'" [formGroup]="form" (ngSubmit)="submit()" class="kyc-form">
+        <div class="status-banner info" *ngIf="status?.result === 'RETRY' || status?.result === 'UNAVAILABLE'">
+          <mat-icon>info_outline</mat-icon>
+          <span>{{ status?.message }} <span *ngIf="status?.attemptsLeft">({{ status?.attemptsLeft }} attempt(s) left on this payment)</span></span>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>South African ID number</mat-label>
+          <input matInput formControlName="idNumber" inputmode="numeric" maxlength="13" autocomplete="off">
+          <mat-icon matPrefix>badge</mat-icon>
+          <mat-error>Enter your 13-digit ID number</mat-error>
+        </mat-form-field>
+
+        <label class="selfie">
+          <input type="file" accept="image/jpeg,image/png,image/webp" capture="user" (change)="onSelfie($event)">
+          <img *ngIf="selfiePreview" [src]="selfiePreview" alt="Your selfie">
+          <span *ngIf="!selfiePreview"><mat-icon>photo_camera</mat-icon> Take a selfie</span>
+        </label>
+        <p class="hint">Face the camera in good light, without glasses or a hat. The photo is sent to VerifyNow for the check and isn't stored by iKage.</p>
+        <p class="error" *ngIf="selfieError">{{ selfieError }}</p>
+
+        <button type="submit" class="btn-submit" [disabled]="form.invalid || !selfie || busy">
+          <mat-spinner diameter="18" *ngIf="busy"></mat-spinner>
+          <mat-icon *ngIf="!busy">send</mat-icon>
+          {{ busy ? 'Checking…' : 'Verify me' }}
+        </button>
+      </form>
+
+      <!-- 4. A person is checking -->
+      <div *ngSwitchCase="'review'" class="status-banner pending">
         <mat-icon>hourglass_top</mat-icon>
-        <span>Your KYC is under review. We'll notify you by email once the review is complete.</span>
+        <span>We're checking your verification and will let you know. This usually takes a working day.</span>
+      </div>
+
+      <!-- Done -->
+      <div *ngSwitchCase="'verified'" class="kyc-step">
+        <div class="status-banner verified">
+          <mat-icon>check_circle</mat-icon>
+          <span>Your identity is verified.</span>
+        </div>
+        <button class="btn-submit" (click)="continue()">Continue</button>
       </div>
     </ng-container>
-
-    <form [formGroup]="kycForm" (ngSubmit)="submit()" class="kyc-form">
-
-      <mat-form-field appearance="outline">
-        <mat-label>ID Type</mat-label>
-        <mat-select formControlName="idType">
-          <mat-option value="RSA_ID">South African ID</mat-option>
-          <mat-option value="PASSPORT">Passport</mat-option>
-        </mat-select>
-        <mat-icon matPrefix>badge</mat-icon>
-      </mat-form-field>
-
-      <mat-form-field appearance="outline">
-        <mat-label>ID / Passport Number</mat-label>
-        <input matInput formControlName="idNumber" placeholder="e.g. 9001015800086">
-        <mat-icon matPrefix>fingerprint</mat-icon>
-        <mat-error *ngIf="kycForm.get('idNumber')?.hasError('required')">ID number is required</mat-error>
-        <mat-error *ngIf="kycForm.get('idNumber')?.hasError('minlength')">Too short</mat-error>
-      </mat-form-field>
-
-      <mat-form-field appearance="outline">
-        <mat-label>Date of Birth</mat-label>
-        <input matInput type="date" formControlName="dateOfBirth">
-        <mat-icon matPrefix>cake</mat-icon>
-        <mat-error *ngIf="kycForm.get('dateOfBirth')?.hasError('required')">Date of birth is required</mat-error>
-      </mat-form-field>
-
-      <mat-form-field appearance="outline">
-        <mat-label>Mobile Number</mat-label>
-        <input matInput formControlName="phoneNumber" placeholder="+27 82 000 0000">
-        <mat-icon matPrefix>phone</mat-icon>
-        <mat-hint>International format, e.g. +27821234567</mat-hint>
-        <mat-error *ngIf="kycForm.get('phoneNumber')?.hasError('required')">Phone number is required</mat-error>
-        <mat-error *ngIf="kycForm.get('phoneNumber')?.hasError('pattern')">Invalid phone format</mat-error>
-      </mat-form-field>
-
-      <div class="kyc-disclaimer">
-        <mat-icon>lock_outline</mat-icon>
-        <span>Your information is encrypted and used solely for FICA compliance. We never share it with third parties.</span>
-      </div>
-
-      <button type="submit" class="btn-submit" [disabled]="kycForm.invalid || submitting">
-        <mat-spinner diameter="18" *ngIf="submitting"></mat-spinner>
-        <mat-icon *ngIf="!submitting">send</mat-icon>
-        {{ submitting ? 'Submitting…' : 'Submit for Verification' }}
-      </button>
-    </form>
   </div>
 </div>
-

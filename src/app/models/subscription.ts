@@ -29,6 +29,9 @@ export interface UserSubscriptionDto {
   maxStokvels: number;
   maxMembersPerStokvel: number;
   availableTiers: SubscriptionTierInfo[];
+  /** Set when a paid plan was chosen: the plan starts once this checkout is paid. */
+  paymentRef?: string | null;
+  paymentUrl?: string | null;
 }
 
 export interface UpgradeRequest {

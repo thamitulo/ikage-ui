@@ -59,6 +59,12 @@ export interface StokvelResponse {
   monthlyContribution: number;
   targetAmount: number;
   collectedAmount?: number;   // total amount collected so far (sum of all contributions)
+  /** Money actually in the pool (members only). Contributions recorded before 2 Dec 2026 aren't in it. */
+  poolBalance?: number | null;
+  /** Members must verify their identity before joining. */
+  kycRequired?: boolean;
+  /** Whether admins may turn the identity requirement off (not from R2 000 a month). */
+  kycOptional?: boolean | null;
 
   // size + membership
   maxMembers: number;
@@ -193,6 +199,8 @@ export interface CreateStokvelRequest {
   maxMembers: number;
   rotationOrder?: string;
   rules?: StokvelRuleDto[];
+  /** Members must verify their identity (R33) to join. Always on from R2 000 a month. */
+  kycRequired?: boolean;
 }
 
 export interface JoinRequestDTO {

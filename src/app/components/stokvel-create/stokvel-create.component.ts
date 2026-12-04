@@ -44,6 +44,7 @@ export class StokvelCreateComponent implements OnInit {
   ) {
     this.basicInfoForm = this.createBasicInfoForm();
     this.financialForm = this.createFinancialForm();
+    this.lockKycWhenMandatory();
     this.rulesForm = this.createRulesForm();
   }
 
@@ -93,6 +94,26 @@ export class StokvelCreateComponent implements OnInit {
     });
   }
 
+  /** Stokvels of R2 000 a month or more always require members to verify their identity (backend policy). */
+  readonly kycThreshold = 2000;
+
+  get kycMandatory(): boolean {
+    return Number(this.financialForm?.get('monthlyContribution')?.value) >= this.kycThreshold;
+  }
+
+  /** Ticks and locks the identity requirement while the contribution is at or above the threshold. */
+  private lockKycWhenMandatory(): void {
+    this.financialForm.get('monthlyContribution')!.valueChanges.subscribe(() => {
+      const kyc = this.financialForm.get('kycRequired')!;
+      if (this.kycMandatory) {
+        kyc.setValue(true, { emitEvent: false });
+        kyc.disable({ emitEvent: false });
+      } else if (kyc.disabled) {
+        kyc.enable({ emitEvent: false });
+      }
+    });
+  }
+
   createFinancialForm(): FormGroup {
     return this.fb.group({
       monthlyContribution: [500, [Validators.required, Validators.min(50)]],
@@ -100,7 +121,8 @@ export class StokvelCreateComponent implements OnInit {
       savingsTermId: [null],
       payoutCycle: ['monthly', Validators.required],
       maxMembers: [10, [Validators.required, Validators.min(3), Validators.max(50)]],
-      rotationOrder: ['alphabetical']
+      rotationOrder: ['alphabetical'],
+      kycRequired: [false]
     });
   }
 
@@ -162,6 +184,7 @@ export class StokvelCreateComponent implements OnInit {
         payoutCycle: this.financialForm.value.payoutCycle,
         maxMembers: this.financialForm.value.maxMembers,
         rotationOrder: this.financialForm.value.rotationOrder ?? undefined,
+        kycRequired: this.kycMandatory || !!this.financialForm.value.kycRequired,
         rules: [
           ...this.defaultRules.filter(rule => rule.enabled),
           ...this.customRules.value

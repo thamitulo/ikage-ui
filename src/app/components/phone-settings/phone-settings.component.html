@@ -1,0 +1,44 @@
+<div class="info-card phone-card">
+  <mat-icon>phone_iphone</mat-icon>
+  <div class="phone-inner">
+    <span class="info-label">Mobile number</span>
+
+    <ng-container *ngIf="!editing">
+      <span class="info-value">
+        {{ status?.number || 'Not set' }}
+        <span class="tag" *ngIf="status?.verified">Confirmed</span>
+      </span>
+      <mat-slide-toggle *ngIf="status?.verified" [checked]="status?.smsOptIn" (change)="toggleSms($event.checked)" [disabled]="busy">
+        SMS contribution reminders and payout notices
+      </mat-slide-toggle>
+      <div class="actions">
+        <button mat-stroked-button color="primary" (click)="edit()">{{ status?.number ? 'Change' : 'Add' }}</button>
+        <button mat-button *ngIf="status?.number" (click)="remove()" [disabled]="busy">Remove</button>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="editing">
+      <form *ngIf="!codeSentTo" [formGroup]="numberForm" (ngSubmit)="sendCode()" class="inline">
+        <mat-form-field appearance="outline">
+          <mat-label>South African mobile number</mat-label>
+          <input matInput formControlName="number" inputmode="tel" placeholder="082 123 4567" autocomplete="tel">
+          <mat-error>Enter a South African mobile number</mat-error>
+        </mat-form-field>
+        <button mat-flat-button color="primary" type="submit" [disabled]="numberForm.invalid || busy">Send code</button>
+        <button mat-button type="button" (click)="editing = false">Cancel</button>
+      </form>
+
+      <form *ngIf="codeSentTo" [formGroup]="codeForm" (ngSubmit)="confirm()" class="inline">
+        <mat-form-field appearance="outline">
+          <mat-label>Code sent to {{ codeSentTo }}</mat-label>
+          <input matInput formControlName="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+        </mat-form-field>
+        <button mat-flat-button color="primary" type="submit" [disabled]="codeForm.invalid || busy">Confirm</button>
+        <button mat-button type="button" (click)="resend()" [disabled]="resendIn > 0 || busy">
+          {{ resendIn > 0 ? 'Send again in ' + resendIn + 's' : 'Send again' }}
+        </button>
+        <button mat-button type="button" (click)="codeSentTo = null">Use another number</button>
+      </form>
+    </ng-container>
+  </div>
+</div>

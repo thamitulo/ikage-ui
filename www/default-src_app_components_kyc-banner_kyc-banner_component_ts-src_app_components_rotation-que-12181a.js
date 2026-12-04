@@ -49,9 +49,16 @@ class KycService {
   isVerified$() {
     return this.status$.pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_3__.map)(s => s?.kycStatus === 'VERIFIED'));
   }
-  /** Submit KYC documents/data for review. */
-  submitKyc(payload) {
-    return this.http.post(`${_environments_environment__WEBPACK_IMPORTED_MODULE_5__.environment.apiUrl}kyc/submit`, payload).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_4__.tap)(res => this._status$.next(res)));
+  /** Starts (or resumes) a verification: pay at paymentUrl while orderStatus is AWAITING_PAYMENT. */
+  start() {
+    return this.http.post(`${_environments_environment__WEBPACK_IMPORTED_MODULE_5__.environment.apiUrl}kyc/identity`, {}).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_4__.tap)(res => this._status$.next(res)));
+  }
+  /** Sends the ID number and a selfie for a paid verification. The selfie isn't stored. */
+  submit(orderId, idNumber, selfie) {
+    const form = new FormData();
+    form.append('idNumber', idNumber);
+    form.append('selfie', selfie, selfie.name || 'selfie.jpg');
+    return this.http.post(`${_environments_environment__WEBPACK_IMPORTED_MODULE_5__.environment.apiUrl}kyc/identity/${encodeURIComponent(orderId)}`, form).pipe((0,rxjs_operators__WEBPACK_IMPORTED_MODULE_4__.tap)(res => this._status$.next(res)));
   }
   static #_ = _staticBlock = () => (this.ɵfac = function KycService_Factory(__ngFactoryType__) {
     return new (__ngFactoryType__ || KycService)(_angular_core__WEBPACK_IMPORTED_MODULE_6__["ɵɵinject"](_angular_common_http__WEBPACK_IMPORTED_MODULE_7__.HttpClient));

@@ -1,0 +1,90 @@
+<mat-card class="glass-card debit-orders">
+  <mat-card-header>
+    <mat-card-title>Debit orders</mat-card-title>
+    <mat-card-subtitle>Pay your monthly contribution automatically from your bank account (DebiCheck)</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <div class="order" *ngFor="let o of open">
+      <div class="order-head">
+        <div>
+          <strong>{{ o.stokvelName }}</strong>
+          <div class="muted">
+            R{{ o.instalment | number:'1.2-2' }} on day {{ o.collectionDay }} of each month from {{ o.bankAccount }}
+            <span *ngIf="o.nextCollectionDate"> · next {{ o.nextCollectionDate | date:'d MMM' }}</span>
+          </div>
+          <div class="muted small">
+            R{{ o.contribution | number:'1.2-2' }} contribution + R{{ (o.instalment - o.contribution) | number:'1.2-2' }} fee ·
+            shows on your statement as {{ o.contractReference }}
+          </div>
+        </div>
+        <span class="chip" [class.ok]="o.status === 'GRANTED'">{{ statusText(o) }}</span>
+      </div>
+      <div class="row-actions">
+        <ng-container *ngIf="o.status === 'PENDING' || o.status === 'PROCESSING'">
+          <button mat-flat-button color="primary" *ngIf="o.approvalUrl" (click)="approve(o)">Approve with my bank</button>
+          <button mat-button (click)="check(o)" [disabled]="busy['check-' + o.id]">I've approved it</button>
+        </ng-container>
+        <button mat-button color="warn" (click)="cancel(o)" [disabled]="busy['cancel-' + o.id]">Stop</button>
+      </div>
+      <div class="collections" *ngIf="o.collections.length > 0">
+        <div class="collection" *ngFor="let c of o.collections">
+          <span>{{ c.collectionDate | date:'d MMM y' }}</span>
+          <span>R{{ c.amount | number:'1.2-2' }}</span>
+          <span class="chip" [class.ok]="c.status === 'SUCCESS'" [class.bad]="c.status === 'FAILED' || c.status === 'DISPUTED'">
+            {{ c.status === 'SUCCESS' ? (c.contributed ? 'Contributed' : 'In your wallet') : c.status === 'SUBMITTED' ? 'Collecting' : c.status | titlecase }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <p class="muted" *ngIf="open.length === 0 && !settingUp">
+      No debit orders yet. Set one up and your contribution is collected on the day you choose each month.
+    </p>
+
+    <button mat-stroked-button color="primary" *ngIf="!settingUp && stokvels.length > 0" (click)="settingUp = true">
+      <mat-icon>add</mat-icon> Set up a debit order
+    </button>
+
+    <form *ngIf="settingUp" [formGroup]="form" (ngSubmit)="setUp()" class="setup">
+      <mat-form-field appearance="outline">
+        <mat-label>Stokvel</mat-label>
+        <mat-select formControlName="stokvelId">
+          <mat-option *ngFor="let s of stokvels" [value]="s.id">{{ s.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Collection day</mat-label>
+        <mat-select formControlName="collectionDay">
+          <mat-option *ngFor="let d of days" [value]="d">{{ d }}</mat-option>
+        </mat-select>
+        <mat-hint>Day of the month, e.g. the day after payday</mat-hint>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>SA ID number</mat-label>
+        <input matInput formControlName="idNumber" inputmode="numeric" maxlength="13" autocomplete="off">
+        <mat-hint>The one you verified your identity with</mat-hint>
+      </mat-form-field>
+
+      <div class="quote" *ngIf="quote">
+        <div class="quote-row"><span>Monthly contribution</span><span>R{{ quote.contribution | number:'1.2-2' }}</span></div>
+        <div class="quote-row"><span>Platform fee</span><span>R{{ quote.fee | number:'1.2-2' }}</span></div>
+        <div class="quote-row total"><span>Collected each month</span><span>R{{ quote.instalment | number:'1.2-2' }}</span></div>
+        <div class="muted small" *ngIf="quote.bankAccount">From {{ quote.bankAccount }}. Referral credit you have left over stays in your wallet.</div>
+        <p class="error-text" *ngFor="let b of quote.blockers">{{ blockerText(b) }}</p>
+      </div>
+
+      <div class="form-actions">
+        <button mat-button type="button" (click)="settingUp = false">Cancel</button>
+        <button mat-raised-button color="primary" type="submit"
+                [disabled]="form.invalid || busy['setUp'] || (quote?.blockers?.length ?? 0) > 0">
+          <mat-spinner diameter="18" *ngIf="busy['setUp']"></mat-spinner> Set up and approve
+        </button>
+      </div>
+    </form>
+
+    <details *ngIf="past.length > 0" class="past">
+      <summary>Earlier debit orders</summary>
+      <div class="muted small" *ngFor="let o of past">{{ o.stokvelName }} · {{ statusText(o) }} · {{ o.createdAt | date:'d MMM y' }}</div>
+    </details>
+  </mat-card-content>
+</mat-card>

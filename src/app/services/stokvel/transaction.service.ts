@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { Checkout } from '../../models/wallet';
 
 export interface TransactionRequest {
   stokvelId: number;
@@ -24,10 +25,6 @@ export interface Transaction {
   processedAt?: string;
   balanceAfterTransaction?: number;
   reasonCode?: string;
-  /** Smart deposit fields */
-  routedToStokvel?: boolean;
-  linkedStokvelName?: string;
-  routingMessage?: string;
 }
 
 @Injectable({
@@ -39,17 +36,11 @@ export class TransactionService {
   constructor(private http: HttpClient) {}
 
   /**
-   * Record a contribution to a stokvel
+   * Contribute to a stokvel from the wallet (amount + platform fee must be in it). Payouts are made by the
+   * rotation, never requested by members.
    */
   contribute(request: TransactionRequest): Observable<Transaction> {
     return this.http.post<Transaction>(`${this.apiUrl}/contribute`, request);
-  }
-
-  /**
-   * Record a payout from a stokvel
-   */
-  payout(request: TransactionRequest): Observable<Transaction> {
-    return this.http.post<Transaction>(`${this.apiUrl}/payout`, request);
   }
 
   /**
@@ -75,14 +66,11 @@ export class TransactionService {
   }
 
   /**
-   * Deposit funds into user's wallet
+   * Starts a wallet top-up through Stitch: nothing is credited until it is paid at the checkout's
+   * paymentUrl. Prefer WalletService.topUp.
    */
-  depositToWallet(amount: number, reference?: string): Observable<Transaction> {
-    return this.http.post<Transaction>(`${this.apiUrl}/wallet/deposit`, {
-      amount,
-      reference: reference || `deposit-${Date.now()}`,
-      currency: 'ZAR'
-    });
+  depositToWallet(amount: number): Observable<Checkout> {
+    return this.http.post<Checkout>(`${this.apiUrl}/wallet/deposit`, { amount, currency: 'ZAR' });
   }
 
   /**

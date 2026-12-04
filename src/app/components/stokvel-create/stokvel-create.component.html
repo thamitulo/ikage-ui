@@ -202,6 +202,19 @@
                   </mat-form-field>
                 </div>
               }
+
+              <div class="form-row kyc-choice">
+                <mat-checkbox formControlName="kycRequired">
+                  Members must verify their identity before joining
+                </mat-checkbox>
+                <p class="kyc-hint">
+                  @if (kycMandatory) {
+                    Required for stokvels of R{{ kycThreshold }} a month or more.
+                  } @else {
+                    Each member pays R33 once for an ID and selfie check. Everyone must verify before withdrawing to a bank account anyway.
+                  }
+                </p>
+              </div>
             </div>
 
             <div class="step-actions">

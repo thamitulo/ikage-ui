@@ -1,0 +1,19 @@
+.info-card {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 18px; background: #f8fafc;
+  border: 1px solid #e2e8f0; border-radius: 10px;
+  > mat-icon { color: #2563eb; margin-top: 2px; }
+}
+.phone-inner { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.info-label { display: block; font-size: 0.78rem; color: #94a3b8; }
+.info-value { font-weight: 600; color: #1e293b; }
+.tag {
+  margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+  background: #ecfdf5; color: #047857;
+}
+.actions { display: flex; gap: 8px; }
+.inline {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px;
+  mat-form-field { flex: 1 1 240px; }
+  button { margin-top: 8px; }
+}
