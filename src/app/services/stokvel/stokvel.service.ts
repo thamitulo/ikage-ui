@@ -133,6 +133,13 @@ export class StokvelService {
     );
   }
 
+  /** Admins: whether members must verify their identity before joining. */
+  setKycRequired(id: number, kycRequired: boolean): Observable<StokvelResponse> {
+    return this.http.put<StokvelResponse>(`${this.apiUrl}/${id}/kyc`, { kycRequired }).pipe(
+      map(s => this.normalizeStokvelResponse(s))
+    );
+  }
+
   /** Fetches a PUBLIC stokvel detail without requiring authentication */
   getPublicStokvelById(id: number): Observable<StokvelResponse> {
     return this.httpWithoutInterceptor.get<StokvelResponse>(

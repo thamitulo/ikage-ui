@@ -6,7 +6,7 @@
     </div>
     <div>
       <h2 mat-dialog-title>Make a Contribution</h2>
-      <p class="dialog-subtitle">Record your stokvel payment</p>
+      <p class="dialog-subtitle">From your wallet, or by card or EFT</p>
     </div>
     <button mat-icon-button class="close-btn" (click)="cancel()" aria-label="Close">
       <mat-icon>close</mat-icon>
@@ -19,8 +19,8 @@
       <div class="success-icon">
         <mat-icon>check_circle</mat-icon>
       </div>
-      <h3>Contribution Recorded!</h3>
-      <p>Your payment has been successfully processed.</p>
+      <h3>Contribution paid</h3>
+      <p>It's in your stokvel's pool.</p>
     </div>
 
     <!-- Form -->
@@ -32,7 +32,7 @@
         <p>You are not a member of any stokvels yet. Join or create a stokvel first, then come back to contribute.</p>
       </div>
 
-      <form [formGroup]="form" (ngSubmit)="submit()" *ngIf="stokvels.length > 0">
+      <form [formGroup]="form" (ngSubmit)="payFromWallet()" *ngIf="stokvels.length > 0">
         <!-- Stokvel selector -->
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>Select Stokvel</mat-label>
@@ -63,19 +63,20 @@
           <mat-error *ngIf="form.get('amount')?.hasError('min')">Amount must be greater than R0</mat-error>
         </mat-form-field>
 
-        <!-- Reference (optional) -->
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Payment Reference (optional)</mat-label>
-          <input matInput formControlName="reference" placeholder="e.g. EFT ref #12345">
-          <mat-icon matPrefix>receipt</mat-icon>
-        </mat-form-field>
-
-        <!-- Note (optional) -->
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Note (optional)</mat-label>
-          <input matInput formControlName="description" placeholder="e.g. April contribution">
-          <mat-icon matPrefix>notes</mat-icon>
-        </mat-form-field>
+        <!-- What it costs -->
+        <div class="quote" *ngIf="quote">
+          <div class="quote-row"><span>Contribution</span><span>R{{ quote.amount | number:'1.2-2' }}</span></div>
+          <div class="quote-row"><span>Platform fee</span><span>R{{ quote.grossFee | number:'1.2-2' }}</span></div>
+          <div class="quote-row credit" *ngIf="quote.referralCreditApplied > 0">
+            <span>Referral credit</span><span>−R{{ quote.referralCreditApplied | number:'1.2-2' }}</span>
+          </div>
+          <div class="quote-row total"><span>Total</span><span>R{{ quote.total | number:'1.2-2' }}</span></div>
+          <p class="quote-note">
+            Your wallet holds R{{ quote.walletBalance | number:'1.2-2' }}<span *ngIf="!quote.coveredByWallet">:
+            pay by card or EFT, or top up your wallet first</span>.
+          </p>
+        </div>
+        <p class="balance-warn" *ngIf="quoteError">{{ quoteError }}</p>
       </form>
     </ng-container>
   </mat-dialog-content>
@@ -84,18 +85,17 @@
     <button mat-button (click)="cancel()" [disabled]="submitting">
       {{ stokvels.length === 0 ? 'Close' : 'Cancel' }}
     </button>
-    <button
-      mat-raised-button
-      color="primary"
-      (click)="submit()"
-      [disabled]="form.invalid || submitting || stokvels.length === 0"
-      class="submit-btn"
-      *ngIf="stokvels.length > 0"
-    >
-      <mat-spinner diameter="18" *ngIf="submitting"></mat-spinner>
-      <mat-icon *ngIf="!submitting">payments</mat-icon>
-      {{ submitting ? 'Processing…' : 'Confirm Contribution' }}
-    </button>
+    <ng-container *ngIf="stokvels.length > 0">
+      <button mat-stroked-button (click)="payByCard()" [disabled]="form.invalid || !quote || submitting">
+        <mat-icon>credit_card</mat-icon> Card / EFT
+      </button>
+      <button mat-raised-button color="primary" (click)="payFromWallet()" class="submit-btn"
+              [disabled]="!quote?.coveredByWallet || submitting">
+        <mat-spinner diameter="18" *ngIf="submitting"></mat-spinner>
+        <mat-icon *ngIf="!submitting">account_balance_wallet</mat-icon>
+        Pay from wallet
+      </button>
+    </ng-container>
   </mat-dialog-actions>
 
   <mat-dialog-actions align="center" *ngIf="success">

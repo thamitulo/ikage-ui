@@ -2,10 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatDialog } from '@angular/material/dialog';
 import { AuthService } from '@auth0/auth0-angular';
 import { MaterialModule } from '../../material.module';
 import { SubscriptionService } from '../../services/subscription/subscription.service';
 import { UserSubscriptionDto, SubscriptionTierInfo, TierCode } from '../../models/subscription';
+import { Checkout } from '../../models/wallet';
+import { WalletService } from '../../services/wallet/wallet.service';
+import { CheckoutDialogComponent, CheckoutDialogData } from '../../components/checkout-dialog/checkout-dialog.component';
 
 @Component({
   selector: 'app-pricing',
@@ -84,7 +88,9 @@ export class PricingComponent implements OnInit {
     private authService: AuthService,
     private subscriptionService: SubscriptionService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
+    private wallet: WalletService,
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -125,15 +131,32 @@ export class PricingComponent implements OnInit {
     this.upgradeLoading = tier.code;
     this.subscriptionService.changeTier(tier.code).subscribe({
       next: sub => {
+        this.upgradeLoading = null;
+        if (sub.paymentRef) {
+          // A paid plan starts once it's paid: show the checkout, then reload the subscription.
+          this.payForPlan(sub.paymentRef, tier.name);
+          return;
+        }
         this.subscription = sub;
         this.tiers = sub.availableTiers ?? this.tiers;
-        this.upgradeLoading = null;
         this.snackBar.open(`Switched to ${tier.name} plan ✓`, 'OK', { duration: 3000 });
       },
-      error: () => {
+      error: e => {
         this.upgradeLoading = null;
-        this.snackBar.open('Failed to change plan. Please try again.', 'Close', { duration: 3000 });
+        this.snackBar.open(e?.error?.message || 'Failed to change plan. Please try again.', 'Close', { duration: 4000 });
       }
+    });
+  }
+
+  private payForPlan(paymentRef: string, planName: string): void {
+    this.wallet.checkout(paymentRef).subscribe({
+      next: checkout => this.dialog.open<CheckoutDialogComponent, CheckoutDialogData, Checkout>(CheckoutDialogComponent, {
+        data: { checkout, title: `${planName} plan` }, width: '480px', maxWidth: '95vw'
+      }).afterClosed().subscribe(() => this.subscriptionService.load().subscribe(sub => {
+        this.subscription = sub;
+        this.tiers = sub.availableTiers ?? this.tiers;
+      })),
+      error: () => this.snackBar.open('Could not open the payment. Please try again.', 'Close', { duration: 4000 })
     });
   }
 

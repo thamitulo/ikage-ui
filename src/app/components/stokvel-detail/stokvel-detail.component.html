@@ -104,6 +104,15 @@
             <span class="rl">Payout Cycle</span>
           </div>
         </div>
+        <div class="ribbon-divider" *ngIf="stokvel.poolBalance != null"></div>
+        <div class="ribbon-stat" *ngIf="stokvel.poolBalance != null"
+             title="Money paid into the pool. Contributions recorded before 2 December 2026 were never paid in and aren't in it.">
+          <mat-icon>savings</mat-icon>
+          <div>
+            <span class="rv">R{{ stokvel.poolBalance | number:'1.2-2' }}</span>
+            <span class="rl">In the pool</span>
+          </div>
+        </div>
         <div class="ribbon-divider" *ngIf="stokvel.targetAmount"></div>
         <div class="ribbon-stat" *ngIf="stokvel.targetAmount">
           <mat-icon>flag</mat-icon>
@@ -121,6 +130,20 @@
 
     <!-- LEFT COLUMN -->
     <div class="col-main">
+
+      <!-- Who may join (admins) -->
+      <div class="detail-card" *ngIf="isAdmin(stokvel)">
+        <div class="card-head">
+          <mat-icon>verified_user</mat-icon>
+          <h3>Who may join</h3>
+        </div>
+        <mat-slide-toggle [checked]="!!stokvel.kycRequired" [disabled]="stokvel.kycOptional === false"
+                          (change)="setKycRequired(stokvel, $event.checked)">
+          Members must verify their identity before joining
+        </mat-slide-toggle>
+        <p class="kyc-note" *ngIf="stokvel.kycOptional === false">Always required for stokvels of R2 000 a month or more.</p>
+        <p class="kyc-note" *ngIf="stokvel.kycOptional !== false">An ID and selfie check that each member pays R33 for once. Everyone verifies before withdrawing anyway.</p>
+      </div>
 
       <!-- Progress card -->
       <div class="detail-card" *ngIf="stokvel.targetAmount">

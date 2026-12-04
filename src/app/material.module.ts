@@ -25,6 +25,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatChipsModule } from '@angular/material/chips';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @NgModule({
   exports: [
@@ -33,7 +34,7 @@ import { MatChipsModule } from '@angular/material/chips';
     MatListModule, MatTableModule, MatMenuModule, MatProgressBarModule, MatDialogModule,
     MatSnackBarModule, MatPaginatorModule, MatRadioModule, MatTooltipModule,
     MatExpansionModule, MatOptionModule, MatDatepickerModule, MatStepperModule,
-    MatProgressSpinnerModule, MatTabsModule, MatChipsModule
+    MatProgressSpinnerModule, MatTabsModule, MatChipsModule, MatSlideToggleModule
   ]
 })
 export class MaterialModule {}

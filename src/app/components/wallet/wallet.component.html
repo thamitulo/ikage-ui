@@ -13,17 +13,31 @@
             <mat-icon>account_balance_wallet</mat-icon>
             My Wallet
           </h1>
-          <p class="wallet-subtitle">Manage your funds and contribute to stokvels</p>
+          <p class="wallet-subtitle">Top up, contribute to your stokvels, and withdraw to your bank account</p>
         </div>
         <div class="wallet-balance-card">
-          <span class="balance-label">Available Balance</span>
-          <h2 class="balance-amount">R{{ (balance$ | async) | number:'1.2-2' }}</h2>
+          <span class="balance-label">Available balance</span>
+          <h2 class="balance-amount">
+            <ng-container *ngIf="summary; else balanceLoading">R{{ summary.balance | number:'1.2-2' }}</ng-container>
+            <ng-template #balanceLoading>…</ng-template>
+          </h2>
+          <div class="balance-extra" *ngIf="summary">
+            <span *ngIf="summary.withdrawalsInProgress > 0">
+              <mat-icon>schedule_send</mat-icon> R{{ summary.withdrawalsInProgress | number:'1.2-2' }} on its way to your bank
+            </span>
+            <span *ngIf="summary.awaitingPayment > 0">
+              <mat-icon>hourglass_top</mat-icon> R{{ summary.awaitingPayment | number:'1.2-2' }} waiting to be paid
+            </span>
+          </div>
           <div class="balance-actions">
-            <button mat-raised-button color="primary" (click)="setTab('deposit')">
-              <mat-icon>add</mat-icon> Deposit
+            <button mat-raised-button color="primary" (click)="setTab('top-up')">
+              <mat-icon>add</mat-icon> Top up
             </button>
-            <button mat-raised-button color="accent" (click)="setTab('transfer')">
-              <mat-icon>send</mat-icon> Transfer to Stokvel
+            <button mat-raised-button color="accent" (click)="setTab('contribute')">
+              <mat-icon>savings</mat-icon> Contribute
+            </button>
+            <button mat-stroked-button class="light-btn" (click)="setTab('withdraw')">
+              <mat-icon>account_balance</mat-icon> Withdraw
             </button>
           </div>
         </div>
@@ -36,181 +50,161 @@
     <button class="wallet-tab" [class.active]="activeTab === 'overview'" (click)="setTab('overview')">
       <mat-icon>dashboard</mat-icon> Overview
     </button>
-    <button class="wallet-tab" [class.active]="activeTab === 'deposit'" (click)="setTab('deposit')">
-      <mat-icon>add_circle</mat-icon> Deposit Funds
+    <button class="wallet-tab" [class.active]="activeTab === 'top-up'" (click)="setTab('top-up')">
+      <mat-icon>add_circle</mat-icon> Top up
     </button>
-    <button class="wallet-tab" [class.active]="activeTab === 'transfer'" (click)="setTab('transfer')">
-      <mat-icon>swap_horiz</mat-icon> Transfer to Stokvel
+    <button class="wallet-tab" [class.active]="activeTab === 'contribute'" (click)="setTab('contribute')">
+      <mat-icon>savings</mat-icon> Contribute
+    </button>
+    <button class="wallet-tab" [class.active]="activeTab === 'withdraw'" (click)="setTab('withdraw')">
+      <mat-icon>account_balance</mat-icon> Withdraw
     </button>
     <button class="wallet-tab" [class.active]="activeTab === 'history'" (click)="setTab('history')">
-      <mat-icon>history</mat-icon> Transaction History
+      <mat-icon>history</mat-icon> Statement
     </button>
   </div>
 
   <!-- TAB: Overview -->
   <div class="wallet-content" *ngIf="activeTab === 'overview'">
-    <div class="overview-grid">
-      <!-- Quick stats -->
+    <!-- Payments started but not finished -->
+    <mat-card class="glass-card open-payments" *ngIf="openPayments.length > 0">
+      <mat-card-header>
+        <mat-card-title>Unfinished payments</mat-card-title>
+        <mat-card-subtitle>Not charged yet. Finish paying or cancel them.</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="tx-item" *ngFor="let c of openPayments">
+          <div class="tx-icon pending"><mat-icon>hourglass_top</mat-icon></div>
+          <div class="tx-details">
+            <div class="tx-desc">
+              {{ c.purpose === 'WALLET_TOP_UP' ? 'Wallet top-up' : c.purpose === 'CONTRIBUTION' ? 'Contribution' : 'Plan payment' }}
+              · R{{ c.total | number:'1.2-2' }}
+            </div>
+            <div class="tx-date" *ngIf="c.expiresAt">Link works until {{ c.expiresAt | date:'d MMM, HH:mm' }}</div>
+          </div>
+          <div class="row-actions">
+            <button mat-button (click)="cancelPayment(c)" [disabled]="busy['cancel-' + c.paymentRef]">Cancel</button>
+            <button mat-flat-button color="primary" (click)="resume(c)">Pay now</button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="overview-grid" *ngIf="summary">
       <mat-card class="stat-card glass-card">
         <mat-card-content>
           <div class="stat-icon-wrap green"><mat-icon>account_balance_wallet</mat-icon></div>
-          <h3>Available Balance</h3>
-          <p class="stat-val">R{{ (balance$ | async) | number:'1.2-2' }}</p>
-          <p class="stat-sub">Funds available for transfer</p>
+          <h3>Available</h3>
+          <p class="stat-val">R{{ summary.balance | number:'1.2-2' }}</p>
+          <p class="stat-sub">To contribute or withdraw</p>
         </mat-card-content>
       </mat-card>
 
       <mat-card class="stat-card glass-card">
         <mat-card-content>
-          <div class="stat-icon-wrap blue"><mat-icon>groups</mat-icon></div>
-          <h3>My Stokvels</h3>
-          <p class="stat-val">{{ (userStokvels$ | async)?.length || 0 }}</p>
-          <p class="stat-sub">Active memberships</p>
+          <div class="stat-icon-wrap blue"><mat-icon>workspace_premium</mat-icon></div>
+          <h3>{{ summary.plan.name }} plan</h3>
+          <p class="stat-val">{{ summary.plan.feeRatePercent }}%</p>
+          <p class="stat-sub">
+            Fee on contributions<span *ngIf="summary.plan.feeCap"> (max R{{ summary.plan.feeCap | number:'1.0-2' }})</span>
+            · <a routerLink="/pricing">Change plan</a>
+          </p>
         </mat-card-content>
       </mat-card>
 
-      <mat-card class="stat-card glass-card action-card" (click)="setTab('deposit')">
+      <mat-card class="stat-card glass-card" *ngIf="summary.referralCredit > 0">
         <mat-card-content>
-          <div class="stat-icon-wrap purple"><mat-icon>add_circle_outline</mat-icon></div>
-          <h3>Add Funds</h3>
-          <p class="stat-sub">Deposit money into your wallet to make contributions</p>
-          <button mat-stroked-button color="primary" class="mt-8">Deposit Now</button>
+          <div class="stat-icon-wrap purple"><mat-icon>card_giftcard</mat-icon></div>
+          <h3>Referral credit</h3>
+          <p class="stat-val">R{{ summary.referralCredit | number:'1.2-2' }}</p>
+          <p class="stat-sub">Pays your contribution fees first</p>
         </mat-card-content>
       </mat-card>
 
-      <mat-card class="stat-card glass-card action-card" (click)="setTab('transfer')">
+      <mat-card class="stat-card glass-card action-card" (click)="setTab('withdraw')">
         <mat-card-content>
-          <div class="stat-icon-wrap orange"><mat-icon>send</mat-icon></div>
-          <h3>Contribute to Stokvel</h3>
-          <p class="stat-sub">Transfer from your wallet directly to a stokvel account</p>
-          <button mat-stroked-button color="accent" class="mt-8">Transfer Now</button>
+          <div class="stat-icon-wrap orange"><mat-icon>account_balance</mat-icon></div>
+          <h3>Withdrawals</h3>
+          <p class="stat-sub" *ngIf="summary.withdrawals.ready">
+            Ready: withdraw to {{ bankAccount?.bankName }} ****{{ bankAccount?.last4 }}
+          </p>
+          <p class="stat-sub" *ngIf="!summary.withdrawals.ready">
+            {{ has('KYC_REQUIRED') ? 'Verify your identity to withdraw'
+              : has('NO_BANK_ACCOUNT') ? 'Add your bank account to withdraw'
+              : has('BANK_ACCOUNT_NOT_VERIFIED') ? 'Verify your bank account to withdraw'
+              : has('BANK_ACCOUNT_COOLING_OFF') ? 'Your new bank account opens soon'
+              : 'Withdraw from R' + summary.limits.withdrawalMinimum }}
+          </p>
+          <button mat-stroked-button color="primary" class="mt-8">{{ summary.withdrawals.ready ? 'Withdraw' : 'Set up' }}</button>
         </mat-card-content>
       </mat-card>
     </div>
 
-    <!-- Recent transactions -->
     <mat-card class="recent-tx-card glass-card">
       <mat-card-header>
-        <mat-card-title>Recent Transactions</mat-card-title>
-        <button mat-button color="primary" (click)="setTab('history')">View All</button>
+        <mat-card-title>Recent activity</mat-card-title>
+        <button mat-button color="primary" (click)="setTab('history')">Full statement</button>
       </mat-card-header>
       <mat-card-content>
-        <ng-container *ngIf="transactions$ | async as txs">
-          <div class="tx-list" *ngIf="txs.length > 0; else noTx">
-            <div class="tx-item" *ngFor="let tx of txs | slice:0:5">
-              <div class="tx-icon" [style.color]="getTransactionColor(tx.type)">
-                <mat-icon>{{ getTransactionIcon(tx.type) }}</mat-icon>
-              </div>
-              <div class="tx-details">
-                <div class="tx-desc">{{ tx.description || tx.reference }}</div>
-                <div class="tx-date">{{ tx.createdAt | date:'mediumDate' }}</div>
-              </div>
-              <div class="tx-amount" [style.color]="getTransactionColor(tx.type)">
-                {{ tx.type === 'CREDIT' ? '+' : '-' }}R{{ tx.amount | number:'1.2-2' }}
-              </div>
-              <div class="tx-status" [style.color]="getStatusColor(tx.status)">
-                <mat-chip [style.background]="getStatusColor(tx.status) + '22'">{{ tx.status }}</mat-chip>
-              </div>
+        <div class="tx-list" *ngIf="recent.length > 0; else noTx">
+          <div class="tx-item" *ngFor="let e of recent">
+            <div class="tx-icon" [class.credit]="isCredit(e)" [class.debit]="!isCredit(e)">
+              <mat-icon>{{ isCredit(e) ? 'south_west' : 'north_east' }}</mat-icon>
+            </div>
+            <div class="tx-details">
+              <div class="tx-desc">{{ e.description || e.reference }}</div>
+              <div class="tx-date">{{ e.createdAt | date:'d MMM y, HH:mm' }}</div>
+            </div>
+            <div class="tx-amount" [class.credit]="isCredit(e)" [class.debit]="!isCredit(e)">
+              {{ isCredit(e) ? '+' : '−' }}R{{ e.amount | number:'1.2-2' }}
             </div>
           </div>
-          <ng-template #noTx>
-            <div class="no-tx">
-              <mat-icon>history</mat-icon>
-              <p>No transactions yet. Deposit funds or contribute to a stokvel to get started.</p>
-            </div>
-          </ng-template>
-        </ng-container>
+        </div>
+        <ng-template #noTx>
+          <div class="no-tx">
+            <mat-icon>history</mat-icon>
+            <p>Nothing yet. Top up your wallet or contribute to a stokvel to get started.</p>
+          </div>
+        </ng-template>
       </mat-card-content>
     </mat-card>
   </div>
 
-  <!-- TAB: Deposit -->
-  <div class="wallet-content" *ngIf="activeTab === 'deposit'">
+  <!-- TAB: Top up -->
+  <div class="wallet-content" *ngIf="activeTab === 'top-up'">
     <mat-card class="form-card glass-card">
       <mat-card-header>
         <div class="form-header-icon green"><mat-icon>add_circle</mat-icon></div>
-        <mat-card-title>Deposit Funds</mat-card-title>
-        <mat-card-subtitle>Add money directly to a stokvel or your wallet</mat-card-subtitle>
+        <mat-card-title>Top up your wallet</mat-card-title>
+        <mat-card-subtitle>Pay by card, Instant EFT or your banking app through Stitch</mat-card-subtitle>
       </mat-card-header>
       <mat-card-content>
-
-        <!-- Routing result banner (shown after submission) -->
-        <div *ngIf="lastDepositResult" class="routing-result"
-             [class.routed-stokvel]="lastDepositResult.routedToStokvel"
-             [class.routed-wallet]="!lastDepositResult.routedToStokvel">
-          <mat-icon>{{ lastDepositResult.routedToStokvel ? 'check_circle' : 'account_balance_wallet' }}</mat-icon>
-          <div>
-            <strong>{{ lastDepositResult.routedToStokvel ? 'Contribution recorded' : 'Credited to your wallet' }}</strong>
-            <p>{{ lastDepositResult.routingMessage }}</p>
+        <form [formGroup]="topUpForm" (ngSubmit)="topUp()" class="wallet-form">
+          <div class="quick-amounts">
+            <button mat-stroked-button type="button" *ngFor="let a of quickAmounts"
+                    (click)="topUpForm.get('amount')!.setValue(a)">R{{ a }}</button>
           </div>
-        </div>
-
-        <form [formGroup]="depositForm" (ngSubmit)="deposit()" class="wallet-form">
-
-          <!-- Stokvel destination selector -->
           <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Destination</mat-label>
-            <mat-select formControlName="stokvelId">
-              <!-- Wallet-only option -->
-              <mat-option [value]="null">
-                <div class="stokvel-option">
-                  <mat-icon class="option-icon wallet-icon">account_balance_wallet</mat-icon>
-                  <div class="option-text">
-                    <span class="option-name">My Wallet</span>
-                    <span class="option-meta">Funds held in your personal wallet</span>
-                  </div>
-                </div>
-              </mat-option>
-
-              <!-- Stokvel options -->
-              <mat-option *ngFor="let s of stokvels" [value]="s.id">
-                <div class="stokvel-option">
-                  <mat-icon class="option-icon stokvel-icon">groups</mat-icon>
-                  <div class="option-text">
-                    <span class="option-name">{{ s.name }}</span>
-                    <span class="option-meta">
-                      R{{ s.monthlyContribution | number }}/mo
-                      &bull; {{ s.isOwner ? '⭐ Admin' : '👤 Member' }}
-                    </span>
-                  </div>
-                </div>
-              </mat-option>
-            </mat-select>
-            <mat-icon matPrefix>route</mat-icon>
-          </mat-form-field>
-
-          <!-- Selected stokvel info chip -->
-          <div class="stokvel-info-chip" *ngIf="selectedDepositStokvel as s">
-            <mat-icon>info_outline</mat-icon>
-            <span>
-              Monthly contribution: <strong>R{{ s.monthlyContribution | number }}</strong>
-              &bull; {{ (s.memberCount ?? 0) + (s.adminCount ?? 0) }}/{{ s.maxMembers }} members
-            </span>
-          </div>
-
-          <!-- Wallet info chip when no stokvel chosen -->
-          <div class="wallet-info-chip" *ngIf="!selectedDepositStokvel">
-            <mat-icon>info_outline</mat-icon>
-            <span>Funds will be held in your personal wallet. You can transfer to a stokvel anytime.</span>
-          </div>
-
-          <!-- Amount -->
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Amount (ZAR)</mat-label>
-            <input matInput type="number" formControlName="amount" min="1" placeholder="e.g. 1500">
+            <mat-label>Amount</mat-label>
             <span matTextPrefix>R&nbsp;</span>
-            <mat-icon matSuffix>payments</mat-icon>
-            <mat-error *ngIf="depositForm.get('amount')?.hasError('required')">Amount is required</mat-error>
-            <mat-error *ngIf="depositForm.get('amount')?.hasError('min')">Amount must be greater than R0</mat-error>
+            <input matInput type="number" inputmode="decimal" formControlName="amount" placeholder="e.g. 500">
+            <mat-hint *ngIf="summary">
+              R{{ summary.limits.topUpMinimum | number:'1.0-0' }} to R{{ summary.limits.topUpMaximum | number:'1.0-0' }} at a time
+            </mat-hint>
+            <mat-error>Enter between R{{ summary?.limits?.topUpMinimum ?? 10 }} and R{{ summary?.limits?.topUpMaximum ?? 50000 }}</mat-error>
           </mat-form-field>
+
+          <div class="wallet-info-chip">
+            <mat-icon>info_outline</mat-icon>
+            <span>Your wallet is credited as soon as Stitch confirms the payment. There's no fee to top up.</span>
+          </div>
 
           <div class="form-actions">
-            <button mat-button type="button" (click)="setTab('overview')" [disabled]="depositSubmitting">Cancel</button>
-            <button mat-raised-button color="primary" type="submit"
-                    [disabled]="depositForm.invalid || depositSubmitting">
-              <mat-spinner diameter="18" *ngIf="depositSubmitting"></mat-spinner>
-              <mat-icon *ngIf="!depositSubmitting">{{ selectedDepositStokvel ? 'savings' : 'add_circle' }}</mat-icon>
-              {{ depositSubmitting ? 'Processing…' : (selectedDepositStokvel ? 'Contribute to Stokvel' : 'Deposit to Wallet') }}
+            <button mat-button type="button" (click)="setTab('overview')">Back</button>
+            <button mat-raised-button color="primary" type="submit" [disabled]="topUpForm.invalid || busy['topUp']">
+              <mat-spinner diameter="18" *ngIf="busy['topUp']"></mat-spinner>
+              <mat-icon *ngIf="!busy['topUp']">lock</mat-icon>
+              Continue to payment
             </button>
           </div>
         </form>
@@ -218,145 +212,277 @@
     </mat-card>
   </div>
 
-  <!-- TAB: Transfer -->
-  <div class="wallet-content" *ngIf="activeTab === 'transfer'">
+  <!-- TAB: Contribute -->
+  <div class="wallet-content" *ngIf="activeTab === 'contribute'">
     <mat-card class="form-card glass-card">
       <mat-card-header>
-        <div class="form-header-icon orange"><mat-icon>send</mat-icon></div>
-        <mat-card-title>Transfer to Stokvel</mat-card-title>
-        <mat-card-subtitle>Move funds from your wallet to a stokvel account</mat-card-subtitle>
+        <div class="form-header-icon orange"><mat-icon>savings</mat-icon></div>
+        <mat-card-title>Contribute to a stokvel</mat-card-title>
+        <mat-card-subtitle>Pay from your wallet, or by card or EFT</mat-card-subtitle>
       </mat-card-header>
       <mat-card-content>
-        <div class="balance-display">
-          <mat-icon>account_balance_wallet</mat-icon>
-          <span>Available: <strong>R{{ (balance$ | async) | number:'1.2-2' }}</strong></span>
-          <span class="balance-warn" *ngIf="(balance$ | async) === 0">
-            ⚠️ Your wallet is empty. Please deposit funds first.
-          </span>
+        <div class="no-stokvels-warn" *ngIf="stokvels.length === 0">
+          <mat-icon>warning</mat-icon>
+          <span>You're not a member of any stokvel yet. <a routerLink="/stokvels">Browse stokvels</a> to join one.</span>
         </div>
 
-        <ng-container *ngIf="userStokvels$ | async as stokvels">
-          <div class="no-stokvels-warn" *ngIf="stokvels.length === 0">
-            <mat-icon>warning</mat-icon>
-            <span>You are not a member of any stokvels yet.
-              <a routerLink="/stokvels">Browse stokvels</a> to join one first.
-            </span>
-          </div>
+        <form [formGroup]="contributeForm" class="wallet-form" *ngIf="stokvels.length > 0">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Stokvel</mat-label>
+            <mat-select formControlName="stokvelId">
+              <mat-option *ngFor="let s of stokvels" [value]="s.id">
+                {{ s.name }} · R{{ s.monthlyContribution | number }}/month
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>groups</mat-icon>
+          </mat-form-field>
 
-          <form [formGroup]="transferForm" (ngSubmit)="transfer()" class="wallet-form" *ngIf="stokvels.length > 0">
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Select Stokvel</mat-label>
-              <mat-select formControlName="stokvelId">
-                <mat-option *ngFor="let s of stokvels" [value]="s.id">
-                  <div class="stokvel-option">
-                    <mat-icon class="option-icon stokvel-icon">groups</mat-icon>
-                    <div class="option-text">
-                      <span class="option-name">{{ s.name }}</span>
-                      <span class="option-meta">R{{ s.monthlyContribution | number }}/mo &bull; {{ s.isOwner ? '⭐ Admin' : '👤 Member' }}</span>
-                    </div>
-                  </div>
-                </mat-option>
-              </mat-select>
-              <mat-icon matPrefix>groups</mat-icon>
-              <mat-error *ngIf="transferForm.get('stokvelId')?.hasError('required')">Please select a stokvel</mat-error>
-            </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Contribution</mat-label>
+            <span matTextPrefix>R&nbsp;</span>
+            <input matInput type="number" inputmode="decimal" formControlName="amount">
+          </mat-form-field>
 
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Amount (ZAR)</mat-label>
-              <input matInput type="number" formControlName="amount" min="1" placeholder="e.g. 1500">
-              <span matTextPrefix>R&nbsp;</span>
-              <mat-icon matSuffix>payments</mat-icon>
-              <mat-error *ngIf="transferForm.get('amount')?.hasError('required')">Amount is required</mat-error>
-              <mat-error *ngIf="transferForm.get('amount')?.hasError('min')">Amount must be greater than R0</mat-error>
-            </mat-form-field>
-
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Description (optional)</mat-label>
-              <input matInput formControlName="description" placeholder="e.g. April contribution">
-              <mat-icon matPrefix>notes</mat-icon>
-            </mat-form-field>
-
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Reference (optional)</mat-label>
-              <input matInput formControlName="reference" placeholder="e.g. ref-001">
-              <mat-icon matPrefix>receipt</mat-icon>
-            </mat-form-field>
-
-            <div class="form-actions">
-              <button mat-button type="button" (click)="setTab('overview')" [disabled]="transferSubmitting">Cancel</button>
-              <button mat-raised-button color="accent" type="submit"
-                      [disabled]="transferForm.invalid || transferSubmitting">
-                <mat-spinner diameter="18" *ngIf="transferSubmitting"></mat-spinner>
-                <mat-icon *ngIf="!transferSubmitting">send</mat-icon>
-                {{ transferSubmitting ? 'Processing…' : 'Transfer Funds' }}
-              </button>
+          <!-- What it costs -->
+          <div class="quote" *ngIf="quote">
+            <div class="quote-row"><span>Contribution</span><span>R{{ quote.amount | number:'1.2-2' }}</span></div>
+            <div class="quote-row"><span>Platform fee</span><span>R{{ quote.grossFee | number:'1.2-2' }}</span></div>
+            <div class="quote-row credit" *ngIf="quote.referralCreditApplied > 0">
+              <span>Referral credit</span><span>−R{{ quote.referralCreditApplied | number:'1.2-2' }}</span>
             </div>
-          </form>
-        </ng-container>
+            <div class="quote-row total"><span>Total</span><span>R{{ quote.total | number:'1.2-2' }}</span></div>
+            <div class="quote-note" *ngIf="!quote.coveredByWallet">
+              Your wallet holds R{{ quote.walletBalance | number:'1.2-2' }}: R{{ quote.shortfall | number:'1.2-2' }} short.
+              Pay by card or EFT, or <a class="link" (click)="setTab('top-up')">top up</a> first.
+            </div>
+          </div>
+          <p class="error-text" *ngIf="quoteError"><mat-icon>error_outline</mat-icon> {{ quoteError }}</p>
+
+          <div class="form-actions">
+            <button mat-stroked-button type="button" (click)="contributeByCard()"
+                    [disabled]="contributeForm.invalid || !quote || busy['contributeCard']">
+              <mat-icon>credit_card</mat-icon>
+              Pay {{ quote ? 'R' + (quote.total | number:'1.2-2') : '' }} by card / EFT
+            </button>
+            <button mat-raised-button color="primary" type="button" (click)="contributeFromWallet()"
+                    [disabled]="!quote?.coveredByWallet || busy['contribute']">
+              <mat-spinner diameter="18" *ngIf="busy['contribute']"></mat-spinner>
+              <mat-icon *ngIf="!busy['contribute']">account_balance_wallet</mat-icon>
+              Pay from wallet
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <app-debit-orders [stokvels]="stokvels"></app-debit-orders>
+  </div>
+
+  <!-- TAB: Withdraw -->
+  <div class="wallet-content" *ngIf="activeTab === 'withdraw' && summary">
+    <mat-card class="form-card glass-card">
+      <mat-card-header>
+        <div class="form-header-icon blue"><mat-icon>account_balance</mat-icon></div>
+        <mat-card-title>Withdraw to your bank account</mat-card-title>
+        <mat-card-subtitle>Your bank confirms the account is yours before anything is paid into it</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <ol class="steps">
+          <!-- 1. Identity -->
+          <li [class.done]="!has('KYC_REQUIRED')">
+            <div class="step-head">
+              <mat-icon>{{ has('KYC_REQUIRED') ? 'radio_button_unchecked' : 'check_circle' }}</mat-icon>
+              <strong>Verify your identity</strong>
+            </div>
+            <div class="step-body" *ngIf="has('KYC_REQUIRED')">
+              <p>Your ID number and a selfie, checked with Home Affairs.</p>
+              <a mat-flat-button color="primary" routerLink="/kyc">
+                {{ summary.withdrawals.kycStatus === 'PENDING' ? 'Continue verification' : 'Verify identity' }}
+              </a>
+            </div>
+          </li>
+
+          <!-- 2. Bank account -->
+          <li [class.done]="!!bankAccount && !editingBank">
+            <div class="step-head">
+              <mat-icon>{{ bankAccount && !editingBank ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+              <strong>Your bank account</strong>
+            </div>
+            <div class="step-body">
+              <div class="bank-summary" *ngIf="bankAccount && !editingBank">
+                <span>{{ bankAccount.bankName }} ****{{ bankAccount.last4 }} · {{ bankAccount.accountHolder }}</span>
+                <span class="chip" [class.ok]="bankAccount.verification === 'VERIFIED'"
+                      *ngIf="bankAccount.verificationRequired">{{ verificationLabel(bankAccount.verification) }}</span>
+                <button mat-button color="primary" (click)="editBank()">Change</button>
+              </div>
+              <button mat-flat-button color="primary" *ngIf="!bankAccount && !editingBank" (click)="editBank()">
+                Add bank account
+              </button>
+
+              <form [formGroup]="bankForm" (ngSubmit)="saveBank()" class="wallet-form" *ngIf="editingBank">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Account holder (as at your bank)</mat-label>
+                  <input matInput formControlName="accountHolder" autocomplete="name">
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Bank</mat-label>
+                  <mat-select formControlName="bankName">
+                    <mat-option *ngFor="let b of banks" [value]="b.name">{{ b.name }}</mat-option>
+                  </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Account type</mat-label>
+                  <mat-select formControlName="accountType">
+                    <mat-option value="SAVINGS">Savings</mat-option>
+                    <mat-option value="CHEQUE">Cheque / current</mat-option>
+                    <mat-option value="TRANSMISSION">Transmission</mat-option>
+                  </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Account number</mat-label>
+                  <input matInput formControlName="accountNumber" inputmode="numeric" autocomplete="off">
+                  <mat-hint *ngIf="bankAccount">A new account must be verified again before payouts go to it.</mat-hint>
+                </mat-form-field>
+                <div class="form-actions">
+                  <button mat-button type="button" (click)="editingBank = false">Cancel</button>
+                  <button mat-raised-button color="primary" type="submit" [disabled]="bankForm.invalid || busy['bank']">Save</button>
+                </div>
+              </form>
+            </div>
+          </li>
+
+          <!-- 3. The bank confirms the account is the member's -->
+          <li *ngIf="bankAccount?.verificationRequired" [class.done]="bankAccount?.verification === 'VERIFIED'">
+            <div class="step-head">
+              <mat-icon>{{ bankAccount?.verification === 'VERIFIED' ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+              <strong>Your bank confirms the account is yours</strong>
+            </div>
+            <div class="step-body" *ngIf="bankAccount && bankAccount.verification !== 'VERIFIED' && !editingBank">
+              <ng-container [ngSwitch]="bankCheck?.orderStatus">
+                <ng-container *ngSwitchCase="'AWAITING_PAYMENT'">
+                  <p>Pay R{{ bankCheck?.price | number:'1.2-2' }} for the check, then come back here.</p>
+                  <button mat-flat-button color="primary" (click)="payBankCheck()">Pay R{{ bankCheck?.price | number:'1.2-2' }}</button>
+                  <button mat-button (click)="checkBankCheckPayment()" [disabled]="busy['bankCheckStatus']">I've paid</button>
+                </ng-container>
+                <ng-container *ngSwitchCase="'PAID'">
+                  <p>Enter the ID number you verified your identity with. Your bank checks the account is open and in that ID number.</p>
+                  <form [formGroup]="idForm" (ngSubmit)="submitBankCheck()" class="inline-form">
+                    <mat-form-field appearance="outline">
+                      <mat-label>SA ID number</mat-label>
+                      <input matInput formControlName="idNumber" inputmode="numeric" maxlength="13" autocomplete="off">
+                    </mat-form-field>
+                    <button mat-flat-button color="primary" type="submit" [disabled]="idForm.invalid || busy['bankSubmit']">
+                      <mat-spinner diameter="18" *ngIf="busy['bankSubmit']"></mat-spinner> Check my account
+                    </button>
+                  </form>
+                  <p class="muted" *ngIf="bankCheck?.message">{{ bankCheck?.message }}</p>
+                </ng-container>
+                <ng-container *ngSwitchCase="'REVIEW'">
+                  <p>Your bank couldn't decide automatically. iKage is reviewing it and will let you know.</p>
+                </ng-container>
+                <ng-container *ngSwitchDefault>
+                  <p *ngIf="bankAccount.verification === 'FAILED'" class="error-text">
+                    Your bank couldn't confirm this account is open and in your name. Check the details, or add an account in your own name.
+                  </p>
+                  <p>A one-off R{{ (bankCheck?.price ?? 21) | number:'1.2-2' }} check, paid through Stitch, so that payouts only go to your own account.</p>
+                  <button mat-flat-button color="primary" (click)="startBankCheck()"
+                          [disabled]="has('KYC_REQUIRED') || busy['bankCheck']">Verify bank account</button>
+                  <span class="muted" *ngIf="has('KYC_REQUIRED')"> Verify your identity first.</span>
+                </ng-container>
+              </ng-container>
+            </div>
+          </li>
+
+          <!-- 4. Withdraw -->
+          <li>
+            <div class="step-head">
+              <mat-icon>payments</mat-icon>
+              <strong>Withdraw</strong>
+            </div>
+            <div class="step-body">
+              <p class="muted" *ngIf="has('BANK_ACCOUNT_COOLING_OFF')">
+                Your new bank account can be paid from {{ bankAccount?.usableFrom | date:'d MMM, HH:mm' }}.
+              </p>
+              <form [formGroup]="withdrawForm" (ngSubmit)="withdraw()" class="inline-form">
+                <mat-form-field appearance="outline">
+                  <mat-label>Amount</mat-label>
+                  <span matTextPrefix>R&nbsp;</span>
+                  <input matInput type="number" inputmode="decimal" formControlName="amount">
+                  <mat-hint>From R{{ summary.limits.withdrawalMinimum | number:'1.0-0' }}; you have R{{ summary.balance | number:'1.2-2' }}</mat-hint>
+                </mat-form-field>
+                <button mat-stroked-button type="button" (click)="withdrawForm.get('amount')!.setValue(summary.balance)"
+                        [disabled]="summary.balance < summary.limits.withdrawalMinimum">All</button>
+                <button mat-raised-button color="primary" type="submit"
+                        [disabled]="!canWithdraw || withdrawForm.invalid || busy['withdraw']">
+                  <mat-spinner diameter="18" *ngIf="busy['withdraw']"></mat-spinner> Withdraw
+                </button>
+              </form>
+            </div>
+          </li>
+        </ol>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="glass-card history-card" *ngIf="withdrawalList.length > 0">
+      <mat-card-header><mat-card-title>Withdrawals</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <div class="tx-item" *ngFor="let w of withdrawalList">
+          <div class="tx-icon" [class.debit]="w.status !== 'FAILED'"><mat-icon>account_balance</mat-icon></div>
+          <div class="tx-details">
+            <div class="tx-desc">
+              R{{ w.amount | number:'1.2-2' }} to {{ w.destination }}
+              <span class="muted" *ngIf="w.source === 'ROTATION'">· stokvel payout</span>
+            </div>
+            <div class="tx-date">{{ w.createdAt | date:'d MMM y, HH:mm' }}<span *ngIf="w.failureReason"> · {{ w.failureReason }}</span></div>
+          </div>
+          <span class="chip" [class.ok]="w.status === 'PAID'" [class.bad]="w.status === 'FAILED'">{{ withdrawalStatusLabel(w) }}</span>
+        </div>
       </mat-card-content>
     </mat-card>
   </div>
 
-  <!-- TAB: History -->
+  <!-- TAB: Statement -->
   <div class="wallet-content" *ngIf="activeTab === 'history'">
     <mat-card class="history-card glass-card">
       <mat-card-header>
-        <mat-card-title>Transaction History</mat-card-title>
-        <mat-card-subtitle>Your last 20 wallet transactions</mat-card-subtitle>
+        <mat-card-title>Statement</mat-card-title>
+        <mat-card-subtitle>Everything in and out of your wallet</mat-card-subtitle>
       </mat-card-header>
       <mat-card-content>
-        <ng-container *ngIf="transactions$ | async as txs">
-          <div class="tx-table-wrap" *ngIf="txs.length > 0; else emptyHistory">
-            <table mat-table [dataSource]="txs" class="tx-table">
-              <ng-container matColumnDef="type">
-                <th mat-header-cell *matHeaderCellDef>Type</th>
-                <td mat-cell *matCellDef="let tx">
-                  <mat-icon [style.color]="getTransactionColor(tx.type)">{{ getTransactionIcon(tx.type) }}</mat-icon>
-                  {{ tx.type }}
-                </td>
-              </ng-container>
-
-              <ng-container matColumnDef="description">
-                <th mat-header-cell *matHeaderCellDef>Description</th>
-                <td mat-cell *matCellDef="let tx">{{ tx.description || tx.reference }}</td>
-              </ng-container>
-
-              <ng-container matColumnDef="amount">
-                <th mat-header-cell *matHeaderCellDef>Amount</th>
-                <td mat-cell *matCellDef="let tx" [style.color]="getTransactionColor(tx.type)">
-                  {{ tx.type === 'CREDIT' ? '+' : '-' }}R{{ tx.amount | number:'1.2-2' }}
-                </td>
-              </ng-container>
-
-              <ng-container matColumnDef="balance">
-                <th mat-header-cell *matHeaderCellDef>Balance After</th>
-                <td mat-cell *matCellDef="let tx">
-                  {{ tx.balanceAfterTransaction != null ? 'R' + (tx.balanceAfterTransaction | number:'1.2-2') : '—' }}
-                </td>
-              </ng-container>
-
-              <ng-container matColumnDef="status">
-                <th mat-header-cell *matHeaderCellDef>Status</th>
-                <td mat-cell *matCellDef="let tx">
-                  <span class="status-chip" [style.color]="getStatusColor(tx.status)">{{ tx.status }}</span>
-                </td>
-              </ng-container>
-
+        <ng-container *ngIf="history as h">
+          <div class="tx-table-wrap" *ngIf="h.content.length > 0; else emptyHistory">
+            <table mat-table [dataSource]="h.content" class="tx-table">
               <ng-container matColumnDef="date">
                 <th mat-header-cell *matHeaderCellDef>Date</th>
-                <td mat-cell *matCellDef="let tx">{{ tx.createdAt | date:'medium' }}</td>
+                <td mat-cell *matCellDef="let e">{{ e.createdAt | date:'d MMM y, HH:mm' }}</td>
               </ng-container>
-
-              <tr mat-header-row *matHeaderRowDef="['type','description','amount','balance','status','date']"></tr>
-              <tr mat-row *matRowDef="let row; columns: ['type','description','amount','balance','status','date'];"></tr>
+              <ng-container matColumnDef="description">
+                <th mat-header-cell *matHeaderCellDef>Description</th>
+                <td mat-cell *matCellDef="let e">{{ e.description || e.reference }}</td>
+              </ng-container>
+              <ng-container matColumnDef="amount">
+                <th mat-header-cell *matHeaderCellDef class="num">Amount</th>
+                <td mat-cell *matCellDef="let e" class="num" [class.credit]="isCredit(e)" [class.debit]="!isCredit(e)">
+                  {{ isCredit(e) ? '+' : '−' }}R{{ e.amount | number:'1.2-2' }}
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="balance">
+                <th mat-header-cell *matHeaderCellDef class="num">Balance</th>
+                <td mat-cell *matCellDef="let e" class="num">
+                  {{ e.balanceAfterTransaction != null ? 'R' + (e.balanceAfterTransaction | number:'1.2-2') : '—' }}
+                </td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="['date','description','amount','balance']"></tr>
+              <tr mat-row *matRowDef="let row; columns: ['date','description','amount','balance'];"></tr>
             </table>
+            <mat-paginator [length]="h.totalElements" [pageIndex]="h.page" [pageSize]="h.size"
+                           [pageSizeOptions]="[10, 20, 50]" (page)="onPage($event)"></mat-paginator>
           </div>
-
           <ng-template #emptyHistory>
             <div class="no-tx">
               <mat-icon>history</mat-icon>
-              <p>No transactions found. Start by depositing funds into your wallet.</p>
-              <button mat-raised-button color="primary" (click)="setTab('deposit')">Deposit Funds</button>
+              <p>No transactions yet.</p>
+              <button mat-raised-button color="primary" (click)="setTab('top-up')">Top up</button>
             </div>
           </ng-template>
         </ng-container>
@@ -364,4 +490,3 @@
     </mat-card>
   </div>
 </section>
-
