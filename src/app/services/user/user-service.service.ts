@@ -4,6 +4,7 @@ import { map, tap, filter, take, switchMap, catchError } from 'rxjs/operators';
 import { AuthService } from '@auth0/auth0-angular';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
+import { PhoneStatus } from '../../models/wallet';
 
 export interface AppUser {
   id?: string;
@@ -36,12 +37,12 @@ export class UserService {
             phoneNumber: (auth0User as any)['phone_number'] ?? undefined
           };
           this._userSubject.next(appUser);
-          // Enrich with backend user profile (includes phone_number from Auth0 mgmt)
-          this.http.get<any>(`${environment.apiUrl}users/me`)
+          // The mobile number iKage holds (verified by SMS, see PhoneSettingsComponent) wins over Auth0's.
+          this.http.get<PhoneStatus>(`${environment.apiUrl}profile/phone`)
             .pipe(catchError(() => of(null)))
-            .subscribe(profile => {
-              if (profile) {
-                this._userSubject.next({ ...this._userSubject.value, phoneNumber: profile.phoneNumber });
+            .subscribe(phone => {
+              if (phone?.number) {
+                this._userSubject.next({ ...this._userSubject.value, phoneNumber: phone.number });
               }
             });
         } else {
@@ -69,8 +70,8 @@ export class UserService {
     this._userSubject.next(user);
   }
 
-  /** Update the cached phone number after a successful Management API call. */
-  updateCachedPhone(phoneNumber: string): void {
+  /** Update the cached phone number after it is confirmed. */
+  updateCachedPhone(phoneNumber: string | undefined): void {
     const current = this._userSubject.value;
     if (current) this._userSubject.next({ ...current, phoneNumber });
   }

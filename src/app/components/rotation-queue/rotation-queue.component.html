@@ -71,11 +71,25 @@
           <span class="stat-lbl">Payout Cycle</span>
         </div>
       </div>
+      <div class="rqs-stat" *ngIf="poolBalance !== null">
+        <mat-icon>savings</mat-icon>
+        <div>
+          <span class="stat-val">R{{ poolBalance | number:'1.2-2' }}</span>
+          <span class="stat-lbl">In the Pool</span>
+        </div>
+      </div>
     </div>
 
     <!-- Admin controls -->
     <div class="rq-admin-actions" *ngIf="isAdmin">
-      <button class="btn-advance" (click)="advance()" [disabled]="advancing">
+      <button class="btn-advance" (click)="payCurrent()" [disabled]="paying || advancing"
+              title="Pay the current member from the pool now and advance">
+        <mat-spinner diameter="16" *ngIf="paying"></mat-spinner>
+        <mat-icon *ngIf="!paying">payments</mat-icon>
+        {{ paying ? 'Paying…' : 'Pay Out Now' }}
+      </button>
+      <button class="btn-reset" (click)="advance()" [disabled]="advancing || paying"
+              title="Move to the next slot without paying (e.g. paid outside iKage)">
         <mat-spinner diameter="16" *ngIf="advancing"></mat-spinner>
         <mat-icon *ngIf="!advancing">skip_next</mat-icon>
         {{ advancing ? 'Advancing…' : 'Advance Rotation' }}

@@ -7,6 +7,7 @@ import { finalize } from 'rxjs/operators';
 import { MaterialModule } from '../../material.module';
 import { PhoneStatus } from '../../models/wallet';
 import { WalletService } from '../../services/wallet/wallet.service';
+import { UserService } from '../../services/user/user-service.service';
 
 /**
  * The member's mobile number, confirmed with an SMS code. Used for contribution reminders, payout notices and
@@ -30,7 +31,8 @@ export class PhoneSettingsComponent implements OnInit, OnDestroy {
   private countdown?: Subscription;
   codeForm: FormGroup;
 
-  constructor(private fb: FormBuilder, private wallet: WalletService, private snack: MatSnackBar) {
+  constructor(private fb: FormBuilder, private wallet: WalletService, private user: UserService,
+              private snack: MatSnackBar) {
     this.numberForm = this.fb.group({
       number: ['', [Validators.required, Validators.pattern(/^(\+?27|0)[6-8]\d[\s-]?\d{3}[\s-]?\d{4}$/)]]
     });
@@ -82,6 +84,7 @@ export class PhoneSettingsComponent implements OnInit, OnDestroy {
       this.status = s;
       this.editing = false;
       this.codeSentTo = null;
+      if (s.number) this.user.updateCachedPhone(s.number);
       this.snack.open('Mobile number confirmed.', 'Close', { duration: 4000 });
     });
   }
@@ -91,7 +94,10 @@ export class PhoneSettingsComponent implements OnInit, OnDestroy {
   }
 
   remove(): void {
-    this.call(this.wallet.removePhone(), () => this.status = { number: null, verified: false, smsOptIn: false, resendInSeconds: 0 });
+    this.call(this.wallet.removePhone(), () => {
+      this.status = { number: null, verified: false, smsOptIn: false, resendInSeconds: 0 };
+      this.user.updateCachedPhone(undefined);
+    });
   }
 
   private call<T>(obs: Observable<T>, next: (v: T) => void): void {

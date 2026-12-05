@@ -189,8 +189,9 @@
                 <input matInput type="email" [(ngModel)]="newsletterEmail" name="newsletterEmail" required>
                 <mat-icon matSuffix>email</mat-icon>
               </mat-form-field>
-              <button mat-raised-button color="primary" type="submit" class="full-width">
-                Subscribe
+              <button mat-raised-button color="primary" type="submit" class="full-width"
+                      [disabled]="newsletterSubmitting">
+                {{ newsletterSubmitting ? 'Subscribing…' : 'Subscribe' }}
               </button>
             </form>
           </mat-card-content>

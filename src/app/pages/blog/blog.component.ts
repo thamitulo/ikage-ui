@@ -6,6 +6,9 @@ import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {MaterialModule} from "../../material.module";
+import { HttpErrorResponse } from '@angular/common/http';
+import { finalize } from 'rxjs/operators';
+import { EnquiryService } from '../../services/enquiries/enquiry.service';
 
 interface BlogPost {
   id: string;
@@ -189,7 +192,9 @@ export class BlogComponent {
   // Newsletter
   newsletterEmail: string = '';
 
-  constructor(private snackBar: MatSnackBar) {}
+  newsletterSubmitting = false;
+
+  constructor(private snackBar: MatSnackBar, private enquiries: EnquiryService) {}
 
   // Filter posts by category
   filterPosts(category: string): void {
@@ -221,22 +226,32 @@ export class BlogComponent {
     post.views++;
   }
 
-  // Subscribe to newsletter
+  // Subscribe to newsletter: the backend passes the address on to the team
   subscribeNewsletter(): void {
-    if (this.newsletterEmail) {
-      // In a real app, this would call a newsletter subscription service
-      this.snackBar.open('Thank you for subscribing to our newsletter!', 'Close', {
-        duration: 5000,
-        panelClass: ['success-snackbar']
-      });
-
-      this.newsletterEmail = '';
-    } else {
+    const email = this.newsletterEmail.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       this.snackBar.open('Please enter a valid email address', 'Close', {
         duration: 3000,
         panelClass: ['error-snackbar']
       });
+      return;
     }
+    if (this.newsletterSubmitting) return;
+    this.newsletterSubmitting = true;
+    this.enquiries.send({ kind: 'NEWSLETTER', email })
+      .pipe(finalize(() => this.newsletterSubmitting = false))
+      .subscribe({
+        next: () => {
+          this.snackBar.open('Thank you for subscribing to our newsletter!', 'Close', {
+            duration: 5000,
+            panelClass: ['success-snackbar']
+          });
+          this.newsletterEmail = '';
+        },
+        error: (err: HttpErrorResponse) => this.snackBar.open(
+          EnquiryService.errorText(err, 'We could not subscribe you just now. Please try again.'),
+          'Close', { duration: 5000, panelClass: ['error-snackbar'] })
+      });
   }
 
   // Get total number of posts
