@@ -65,6 +65,11 @@ export class TransactionService {
     return this.http.get<Transaction[]>(`${this.apiUrl}/stokvels/${stokvelId}`);
   }
 
+  /** What a stokvel's pool holds now (members only). */
+  getPoolBalance(stokvelId: number): Observable<{ balance: number }> {
+    return this.http.get<{ balance: number }>(`${this.apiUrl}/stokvels/${stokvelId}/pool`);
+  }
+
   /**
    * Starts a wallet top-up through Stitch: nothing is credited until it is paid at the checkout's
    * paymentUrl. Prefer WalletService.topUp.

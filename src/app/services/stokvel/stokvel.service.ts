@@ -283,7 +283,17 @@ export class StokvelService {
     return this.http.get<RotationQueueDto>(`${this.apiUrl}/${stokvelId}/rotation`);
   }
 
-  /** Admin: manually advance the rotation to the next slot. */
+  /**
+   * Admin: pay the current rotation member from the pool now and advance. The backend's scheduler does
+   * the same on the payout date; this is for when everyone has already contributed.
+   */
+  payCurrentRotation(stokvelId: number): Observable<{ message: string; slot: number; paid: number }> {
+    return this.http.post<{ message: string; slot: number; paid: number }>(
+      `${this.apiUrl}/${stokvelId}/rotation/pay-current`, {}
+    );
+  }
+
+  /** Admin: manually advance the rotation to the next slot (no money moves). */
   advanceRotation(stokvelId: number): Observable<{ message: string; currentSlot: number; totalSlots: number }> {
     return this.http.post<{ message: string; currentSlot: number; totalSlots: number }>(
       `${this.apiUrl}/${stokvelId}/rotation/advance`, {}

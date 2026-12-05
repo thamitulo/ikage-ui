@@ -101,8 +101,8 @@
                 <h4>Team Photos</h4>
                 <p>High-resolution photos of our team</p>
                 <button mat-button color="primary" (click)="downloadAsset('photos')">
-                  <mat-icon>download</mat-icon>
-                  Download
+                  <mat-icon>mail</mat-icon>
+                  Request
                 </button>
               </mat-card-content>
             </mat-card>
@@ -115,8 +115,8 @@
                 <h4>Press Kit</h4>
                 <p>Complete company information pack</p>
                 <button mat-button color="primary" (click)="downloadAsset('presskit')">
-                  <mat-icon>download</mat-icon>
-                  Download
+                  <mat-icon>mail</mat-icon>
+                  Request
                 </button>
               </mat-card-content>
             </mat-card>
@@ -179,7 +179,7 @@
             <h3>Stay Updated</h3>
             <p>Subscribe to receive press releases and company updates</p>
 
-            <form [formGroup]="newsletterForm" class="newsletter-form">
+            <form [formGroup]="newsletterForm" class="newsletter-form" (ngSubmit)="onSubmitNewsletter()">
               <mat-form-field appearance="outline" class="full-width">
                 <mat-label>Your Email</mat-label>
                 <input matInput formControlName="email" type="email" placeholder="Enter your email">

@@ -10,6 +10,9 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Clipboard } from '@angular/cdk/clipboard';
+import { HttpErrorResponse } from '@angular/common/http';
+import { finalize } from 'rxjs/operators';
+import { EnquiryService } from '../../services/enquiries/enquiry.service';
 
 @Component({
   selector: 'app-press',
@@ -36,7 +39,8 @@ export class PressComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private snackBar: MatSnackBar,
-    private clipboard: Clipboard
+    private clipboard: Clipboard,
+    private enquiries: EnquiryService
   ) {
     this.newsletterForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -73,36 +77,19 @@ export class PressComponent implements OnInit {
     });
   }
 
+  /** The logo is in the app; photos and the press kit are sent on request by the press team. */
   downloadAsset(assetType: string): void {
-    // use to trigger actual downloads
-    // For now, show a snackbar message
-
-    let message = '';
-    switch(assetType) {
-      case 'logos':
-        message = 'Downloading brand logos...';
-        break;
-      case 'photos':
-        message = 'Downloading team photos...';
-        break;
-      case 'presskit':
-        message = 'Downloading press kit...';
-        break;
-      default:
-        message = 'Downloading media asset...';
+    if (assetType === 'logos') {
+      const a = document.createElement('a');
+      a.href = 'assets/brand/ikage-mark.svg';
+      a.download = 'ikage-logo.svg';
+      a.click();
+      return;
     }
-
-    this.snackBar.open(message, 'Close', {
-      duration: 3000,
-      panelClass: ['info-snackbar']
-    });
-
-    // Simulate download
-    setTimeout(() => {
-      this.snackBar.open('Download complete!', 'Close', {
-        duration: 2000
-      });
-    }, 1000);
+    const what = assetType === 'photos' ? 'team photos' : 'press kit';
+    const subject = `Request: iKage ${what}`;
+    const body = `Dear iKage Press Team,\n\nPlease send me the iKage ${what}.\n\nBest regards,\n[Your Name]\n[Your Media Outlet]`;
+    window.open(`mailto:press@ikage.co.za?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank');
   }
 
   openContactForm(): void {
@@ -115,19 +102,21 @@ export class PressComponent implements OnInit {
   }
 
   onSubmitNewsletter(): void {
-    if (this.newsletterForm.valid) {
-      this.isSubmitting = true;
-
-      // Simulate API call
-      setTimeout(() => {
-        this.isSubmitting = false;
-        this.newsletterForm.reset();
-
-        this.snackBar.open('Thank you for subscribing to our press updates!', 'Close', {
-          duration: 4000,
-          panelClass: ['success-snackbar']
-        });
-      }, 1500);
-    }
+    if (this.newsletterForm.invalid || this.isSubmitting) return;
+    this.isSubmitting = true;
+    this.enquiries.send({ kind: 'PRESS_UPDATES', email: this.newsletterForm.value.email })
+      .pipe(finalize(() => this.isSubmitting = false))
+      .subscribe({
+        next: () => {
+          this.newsletterForm.reset({ email: '', consent: false });
+          this.snackBar.open('Thank you for subscribing to our press updates!', 'Close', {
+            duration: 4000,
+            panelClass: ['success-snackbar']
+          });
+        },
+        error: (err: HttpErrorResponse) => this.snackBar.open(
+          EnquiryService.errorText(err, 'We could not subscribe you just now. Please try again.'),
+          'Close', { duration: 5000, panelClass: ['error-snackbar'] })
+      });
   }
 }

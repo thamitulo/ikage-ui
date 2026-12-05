@@ -178,6 +178,9 @@
             <p class="section-description">Prefer to fill out a form? We'll get back to you within 24 hours.</p>
 
             <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+              <!-- Honeypot: hidden from people, so only bots fill it in -->
+              <input type="text" formControlName="website" tabindex="-1" autocomplete="off" aria-hidden="true"
+                     style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
               <div class="form-row">
                 <mat-form-field appearance="outline" class="half-width">
                   <mat-label>First Name</mat-label>
@@ -219,12 +222,12 @@
               <mat-form-field appearance="outline" class="full-width">
                 <mat-label>Subject</mat-label>
                 <mat-select formControlName="subject" required>
-                  <mat-option value="general">General Inquiry</mat-option>
-                  <mat-option value="technical">Technical Support</mat-option>
-                  <mat-option value="billing">Billing Issue</mat-option>
-                  <mat-option value="feature">Feature Request</mat-option>
-                  <mat-option value="partnership">Partnership</mat-option>
-                  <mat-option value="other">Other</mat-option>
+                  <mat-option value="General Inquiry">General Inquiry</mat-option>
+                  <mat-option value="Technical Support">Technical Support</mat-option>
+                  <mat-option value="Billing Issue">Billing Issue</mat-option>
+                  <mat-option value="Feature Request">Feature Request</mat-option>
+                  <mat-option value="Partnership">Partnership</mat-option>
+                  <mat-option value="Other">Other</mat-option>
                 </mat-select>
                 <mat-error *ngIf="contactForm.get('subject')?.hasError('required')">
                   Please select a subject
@@ -258,7 +261,7 @@
       <!-- Sidebar -->
       <div class="contact-sidebar">
         <!-- WhatsApp Chat Widget -->
-        <mat-card class="whatsapp-widget" *ngIf="!whatsappChatOpen">
+        <mat-card class="whatsapp-widget">
           <mat-card-content>
             <div class="widget-header">
               <div class="whatsapp-icon">
@@ -294,79 +297,6 @@
               <div class="feature">
                 <mat-icon>security</mat-icon>
                 <span>Secure & private</span>
-              </div>
-            </div>
-          </mat-card-content>
-        </mat-card>
-
-        <!-- WhatsApp Chat Window -->
-        <mat-card class="whatsapp-chat-window" *ngIf="whatsappChatOpen">
-          <mat-card-content>
-            <div class="chat-header">
-              <div class="chat-info">
-                <div class="chat-avatar">
-                  <mat-icon>support_agent</mat-icon>
-                </div>
-                <div class="chat-details">
-                  <h4>iKage Support</h4>
-                  <p class="status online">
-                    <span class="status-dot"></span>
-                    Typing...
-                  </p>
-                </div>
-              </div>
-              <button mat-icon-button class="close-chat" (click)="closeWhatsAppChat()">
-                <mat-icon>close</mat-icon>
-              </button>
-            </div>
-
-            <div class="chat-messages">
-              <div class="message received">
-                <div class="message-content">
-                  <p>Hello! 👋 Welcome to iKage support. How can we help you today?</p>
-                  <span class="message-time">10:30 AM</span>
-                </div>
-              </div>
-
-              <div class="message sent">
-                <div class="message-content">
-                  <p>Hi, I need help with creating my first stokvel.</p>
-                  <span class="message-time">10:31 AM</span>
-                </div>
-              </div>
-
-              <div class="message received">
-                <div class="message-content">
-                  <p>I'd be happy to help you set up your first stokvel! Let me guide you through the process.</p>
-                  <span class="message-time">10:31 AM</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="chat-input">
-              <mat-form-field appearance="outline" class="full-width">
-                <input matInput [(ngModel)]="chatMessage" placeholder="Type your message..."
-                       (keyup.enter)="sendChatMessage()">
-                <mat-icon matSuffix>sentiment_satisfied_alt</mat-icon>
-              </mat-form-field>
-              <button mat-icon-button color="primary" (click)="sendChatMessage()"
-                      [disabled]="!chatMessage.trim()">
-                <mat-icon>send</mat-icon>
-              </button>
-            </div>
-
-            <div class="quick-replies">
-              <p>Quick questions:</p>
-              <div class="quick-buttons">
-                <button mat-stroked-button (click)="sendQuickMessage('How do I create a stokvel?')">
-                  Create stokvel
-                </button>
-                <button mat-stroked-button (click)="sendQuickMessage('How do I invite members?')">
-                  Invite members
-                </button>
-                <button mat-stroked-button (click)="sendQuickMessage('What are the fees?')">
-                  Pricing
-                </button>
               </div>
             </div>
           </mat-card-content>

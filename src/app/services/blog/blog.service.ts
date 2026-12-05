@@ -12,7 +12,6 @@ export class BlogService {
   constructor(private http: HttpClient) {}
 
   getBlogs(): Observable<BlogPost[]> {
-    //return this.http.get<BlogPost[]>(`${environment.apiUrl}/blogs`);
     return of([
       {
         id: '1',
@@ -98,7 +97,7 @@ export class BlogService {
   }
 
   createBlog(blog: BlogPost): Observable<BlogPost> {
-    return this.http.post<BlogPost>(`${environment.apiUrl}/blogs`, blog);
+    return this.http.post<BlogPost>(`${environment.apiUrl}blogs`, blog);
   }
 
   // Repeat for activities, referrals, FAQs, team members

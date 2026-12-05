@@ -1,10 +1,13 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
-import {FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormsModule} from '@angular/forms';
+import {FormBuilder, FormGroup, Validators, ReactiveFormsModule} from '@angular/forms';
 
 import { MatSnackBar } from '@angular/material/snack-bar';
 import {MaterialModule} from "../../material.module";
+import { HttpErrorResponse } from '@angular/common/http';
+import { finalize } from 'rxjs/operators';
+import { EnquiryService } from '../../services/enquiries/enquiry.service';
 @Component({
   selector: 'app-contact',
   standalone: true,
@@ -12,22 +15,18 @@ import {MaterialModule} from "../../material.module";
     CommonModule,
     RouterModule,
     ReactiveFormsModule,
-    MaterialModule,
-    FormsModule
+    MaterialModule
   ],
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.scss']
 })
 export class ContactComponent {
-  // WhatsApp chat state
-  whatsappChatOpen: boolean = false;
-  chatMessage: string = '';
-
   // Contact form
   contactForm: FormGroup;
   isSubmitting: boolean = false;
 
-  readonly whatsappNumber: string = '0788778174';
+  /** International format, no + or leading 0: wa.me needs it so. */
+  readonly whatsappNumber: string = '27788778174';
   readonly supportEmail: string = 'support@ikage.co.za';
   readonly supportPhone: string = '0788778174';
   readonly emergencyPhone: string = '0788778174';
@@ -35,7 +34,8 @@ export class ContactComponent {
   constructor(
     private fb: FormBuilder,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
+    private enquiries: EnquiryService
   ) {
     this.contactForm = this.createContactForm();
   }
@@ -48,7 +48,8 @@ export class ContactComponent {
       email: ['', [Validators.required, Validators.email]],
       phone: [''],
       subject: ['', Validators.required],
-      message: ['', [Validators.required, Validators.minLength(10)]]
+      message: ['', [Validators.required, Validators.minLength(10)]],
+      website: ['']
     });
   }
 
@@ -60,42 +61,6 @@ export class ContactComponent {
     this.snackBar.open('Opening WhatsApp...', 'Close', {
       duration: 3000
     });
-  }
-
-  // Open simulated WhatsApp chat window
-  openWhatsAppChatWindow(): void {
-    this.whatsappChatOpen = true;
-  }
-
-  // Close WhatsApp chat window
-  closeWhatsAppChat(): void {
-    this.whatsappChatOpen = false;
-    this.chatMessage = '';
-  }
-
-  // Send chat message
-  sendChatMessage(): void {
-    if (this.chatMessage.trim()) {
-      // In a real app, this would send the message to your backend/WhatsApp API
-      this.snackBar.open('Message sent! We\'ll reply shortly.', 'Close', {
-        duration: 3000
-      });
-
-      // Simulate auto-reply after 2 seconds
-      setTimeout(() => {
-        this.snackBar.open('New message received in WhatsApp!', 'Close', {
-          duration: 3000
-        });
-      }, 2000);
-
-      this.chatMessage = '';
-    }
-  }
-
-  // Send quick message
-  sendQuickMessage(message: string): void {
-    this.chatMessage = message;
-    this.sendChatMessage();
   }
 
   // Open email client
@@ -121,29 +86,39 @@ export class ContactComponent {
     this.router.navigate(['/help-center']);
   }
 
-  // Submit contact form
+  // Submit contact form: the backend emails it to the support inbox
   onSubmit(): void {
-    if (this.contactForm.valid) {
-      this.isSubmitting = true;
-
-      // Simulate API call
-      setTimeout(() => {
-        console.log('Form submitted:', this.contactForm.value);
-
-        this.snackBar.open('Thank you for your message! We\'ll get back to you within 24 hours.', 'Close', {
-          duration: 5000,
-          panelClass: ['success-snackbar']
-        });
-
-        this.contactForm.reset();
-        this.isSubmitting = false;
-      }, 2000);
-    } else {
+    if (this.contactForm.invalid) {
       this.snackBar.open('Please fill in all required fields correctly', 'Close', {
         duration: 3000,
         panelClass: ['error-snackbar']
       });
+      return;
     }
+    const f = this.contactForm.value;
+    this.isSubmitting = true;
+    this.enquiries.send({
+      kind: 'CONTACT',
+      name: `${f.firstName} ${f.lastName}`.trim(),
+      email: f.email,
+      phone: f.phone || undefined,
+      subject: f.subject,
+      message: f.message,
+      website: f.website || undefined
+    }).pipe(finalize(() => this.isSubmitting = false)).subscribe({
+      next: () => {
+        this.snackBar.open("Thank you for your message! We'll get back to you within 24 hours.", 'Close', {
+          duration: 5000,
+          panelClass: ['success-snackbar']
+        });
+        this.contactForm.reset({ website: '' });
+      },
+      error: (err: HttpErrorResponse) => {
+        this.snackBar.open(
+          EnquiryService.errorText(err, `We could not send that. Please email us at ${this.supportEmail}.`),
+          'Close', { duration: 6000, panelClass: ['error-snackbar'] });
+      }
+    });
   }
 
   // Get current year for footer

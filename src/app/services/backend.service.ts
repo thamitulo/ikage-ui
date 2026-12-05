@@ -282,8 +282,4 @@ export class BackendService {
       }
     ];
   }
-
-  getProtectedData(): Observable<any> {
-    return this.http.get(`${this.apiUrl}/api/protected`);
-  }
 }
