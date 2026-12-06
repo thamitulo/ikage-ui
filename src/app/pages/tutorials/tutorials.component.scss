@@ -1,11 +1,11 @@
-$navy: #0d47a1; $teal: #00796b; $gold: #f59e0b;
+$navy: #234b87; $teal: #15305a; $gold: #ca8a04;
 $bg: #f8fafc; $text: #1e293b; $muted: #64748b; $border: #e2e8f0;
 
 .tut-page { font-family: 'Inter', sans-serif; color: $text; }
 
 .tut-hero {
-  background: linear-gradient(135deg, $navy, #1565c0 60%, $teal);
-  color: #fff; padding: 72px 24px 56px; text-align: center;
+  background: $navy;
+  color: #ffffff; padding: 72px 24px 56px; text-align: center;
   .tut-hero-inner { max-width: 680px; margin: 0 auto; }
   .tut-eyebrow { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.15); border-radius: 20px; padding: 4px 14px; font-size: .82rem; font-weight: 600; margin-bottom: 16px; }
   h1 { font-size: 2.6rem; font-weight: 800; margin: 0 0 12px; }
@@ -20,16 +20,16 @@ h2 { font-size: 1.6rem; font-weight: 700; color: $navy; margin: 0 0 28px; }
 
 .tut-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
 .tut-card {
-  background: #fff; border: 1px solid $border; border-radius: 12px;
+  background: #ffffff; border: 1px solid $border; border-radius: 12px;
   padding: 24px; display: flex; flex-direction: column; gap: 16px;
   transition: box-shadow .2s;
   &:hover { box-shadow: 0 6px 24px rgba(0,0,0,.09); }
 }
 .tut-card-icon {
   width: 52px; height: 52px; border-radius: 12px;
-  background: linear-gradient(135deg, $navy, #1565c0);
+  background: $navy;
   display: flex; align-items: center; justify-content: center;
-  mat-icon { color: #fff; font-size: 1.6rem; width: 1.6rem; height: 1.6rem; }
+  mat-icon { color: #ffffff; font-size: 1.6rem; width: 1.6rem; height: 1.6rem; }
 }
 .tut-card-body { flex: 1;
   h3 { font-size: 1rem; font-weight: 700; margin: 8px 0 6px; }
@@ -37,8 +37,8 @@ h2 { font-size: 1.6rem; font-weight: 700; color: $navy; margin: 0 0 28px; }
 }
 .tut-meta { display: flex; align-items: center; gap: 10px; }
 .tut-level { font-size: .75rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: .05em;
-  &.level-beginner { background: #dcfce7; color: #16a34a; }
-  &.level-intermediate { background: #fef3c7; color: #b45309; }
+  &.level-beginner { background: var(--gray-200); color: var(--success-600); }
+  &.level-intermediate { background: var(--warning-100); color: var(--gray-600); }
 }
 .tut-duration { display: flex; align-items: center; gap: 4px; font-size: .8rem; color: $muted;
   mat-icon { font-size: 1rem; width: 1rem; height: 1rem; }
@@ -48,7 +48,7 @@ h2 { font-size: 1.6rem; font-weight: 700; color: $navy; margin: 0 0 28px; }
 /* Resources */
 .tut-res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
 .tut-res-card {
-  background: #fff; border: 1px solid $border; border-radius: 12px;
+  background: #ffffff; border: 1px solid $border; border-radius: 12px;
   padding: 24px; text-align: center; cursor: pointer; transition: all .2s;
   mat-icon { color: $navy; font-size: 2rem; width: 2rem; height: 2rem; margin-bottom: 12px; }
   h4 { font-size: .95rem; font-weight: 700; margin: 0 0 6px; }

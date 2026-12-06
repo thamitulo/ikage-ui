@@ -3,7 +3,7 @@
     <div class="dialog-icon"><mat-icon>lock</mat-icon></div>
     <div>
       <h2 mat-dialog-title>{{ data.title }}</h2>
-      <p class="dialog-subtitle">Secure payment through Stitch</p>
+      <p class="dialog-subtitle">Secure payment</p>
     </div>
   </div>
 
@@ -19,14 +19,14 @@
     <!-- Waiting to be paid -->
     <ng-container *ngIf="awaiting">
       <p class="hint" *ngIf="!following">
-        You'll pay on Stitch's secure page (card, Instant EFT or your banking app), then come back here.
+        You'll pay on a secure payment page (card, Instant EFT or your banking app), then come back here.
         <span *ngIf="checkout.expiresAt">This payment link works until {{ checkout.expiresAt | date:'d MMM, HH:mm' }}.</span>
       </p>
       <div class="waiting" *ngIf="following">
         <mat-spinner diameter="28"></mat-spinner>
         <div>
           <strong>Waiting for your payment…</strong>
-          <p>Finish paying on the Stitch page. This updates by itself once Stitch confirms it.</p>
+          <p>Finish paying on the payment page. This updates by itself once the payment is confirmed.</p>
         </div>
       </div>
     </ng-container>

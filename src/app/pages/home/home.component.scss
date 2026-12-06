@@ -1,19 +1,19 @@
 // ─── Variables ───────────────────────────────────────────────────────────────
-$navy:       #0d47a1;
-$navy-dark:  #061d4a;
-$navy-mid:   #1565c0;
-$teal:       #059669;
-$teal-light: #10b981;
-$gold:       #d97706;
-$gold-dark:  #b45309;
+$navy:       var(--brand-600);
+$navy-dark:  #0f2547;
+$navy-mid:   #2f5d9e;
+$teal:       #234b87;
+$teal-light: #2f5d9e;
+$gold:       #92a9cf;
+$gold-dark:  #475569;
 $text:       #0f172a;
 $muted:      #64748b;
 $border:     #e2e8f0;
-$bg:         #f0f5fb;
+$bg:         #f1f5f9;
 
 @keyframes float {
   0%, 100% { transform: translateY(0) scale(1); }
-  50%       { transform: translateY(-22px) scale(1.04); }
+  50%       { transform: none; }
 }
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
@@ -42,9 +42,9 @@ $bg:         #f0f5fb;
     color: $muted;
     line-height: 1.6;
   }
-  &.light h2 { color: #fff; }
+  &.light h2 { color: #ffffff; }
   &.light p  { color: rgba(255,255,255,.75); }
-  &.light .section-eyebrow { background: rgba(255,255,255,.15); color: #fff; border-color: rgba(255,255,255,.25); }
+  &.light .section-eyebrow { background: rgba(255,255,255,.15); color: #ffffff; border-color: rgba(255,255,255,.25); }
 }
 
 .section-eyebrow {
@@ -66,8 +66,8 @@ $bg:         #f0f5fb;
 // ─── HERO ────────────────────────────────────────────────────────────────────
 .hero {
   position: relative;
-  background: linear-gradient(135deg, $navy-dark 0%, $navy 55%, $navy-mid 100%);
-  color: #fff;
+  background: $navy-dark;
+  color: #ffffff;
   overflow: hidden;
   padding: 120px 24px 0;
 }
@@ -75,8 +75,8 @@ $bg:         #f0f5fb;
 .hero-mesh {
   position: absolute; inset: 0; pointer-events: none;
   background-image:
-    radial-gradient(circle at 15% 25%, rgba(255,255,255,.04) 0%, transparent 50%),
-    radial-gradient(circle at 85% 70%, rgba(255,255,255,.04) 0%, transparent 50%);
+    none,
+    none;
 }
 
 .hero-orbs {
@@ -124,9 +124,7 @@ $bg:         #f0f5fb;
 }
 
 .hero-h1-accent {
-  background: linear-gradient(90deg, $gold, #fbbf24);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #c3d1e6;
 }
 
 .hero-sub {
@@ -144,12 +142,12 @@ $bg:         #f0f5fb;
 .btn-hero-primary {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 14px 28px; border-radius: 12px; border: none; cursor: pointer;
-  background: linear-gradient(135deg, $gold-dark, $gold);
-  color: #fff; font-size: 15px; font-weight: 700; font-family: inherit;
-  box-shadow: 0 8px 24px rgba($gold-dark, .45);
+  background: #ffffff;
+  color: $navy-dark; font-size: 15px; font-weight: 600; font-family: inherit;
+  box-shadow: none;
   transition: all .25s;
   mat-icon { font-size: 20px; width: 20px; height: 20px; }
-  &:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba($gold-dark, .55); }
+  &:hover { background: #f1f4f9; }
 }
 
 .btn-hero-ghost {
@@ -157,16 +155,16 @@ $bg:         #f0f5fb;
   padding: 14px 28px; border-radius: 12px; cursor: pointer;
   background: rgba(255,255,255,.12); backdrop-filter: blur(8px);
   border: 1.5px solid rgba(255,255,255,.3);
-  color: #fff; font-size: 15px; font-weight: 600; font-family: inherit;
+  color: #ffffff; font-size: 15px; font-weight: 600; font-family: inherit;
   transition: all .25s;
   mat-icon { font-size: 20px; width: 20px; height: 20px; }
-  &:hover { background: rgba(255,255,255,.2); transform: translateY(-3px); }
+  &:hover { background: rgba(255,255,255,.2); transform: none; }
 }
 
 .hero-social-proof {
   display: flex; align-items: center; gap: 14px;
   font-size: 14px; color: rgba(255,255,255,.8);
-  strong { color: #fff; }
+  strong { color: #ffffff; }
 }
 
 .avatars {
@@ -175,7 +173,7 @@ $bg:         #f0f5fb;
     width: 36px; height: 36px; border-radius: 50%;
     border: 2.5px solid rgba(255,255,255,.5);
     display: flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 700; color: #fff;
+    font-size: 13px; font-weight: 700; color: #ffffff;
     margin-left: -10px;
     &:first-child { margin-left: 0; }
   }
@@ -205,7 +203,7 @@ $bg:         #f0f5fb;
     display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;
   }
   .hsc-val {
-    font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -.03em;
+    font-size: 22px; font-weight: 800; color: #ffffff; letter-spacing: -.03em;
   }
   .hsc-lbl {
     font-size: 12px; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .5px;
@@ -216,7 +214,7 @@ $bg:         #f0f5fb;
   height: 6px; background: rgba(255,255,255,.15); border-radius: 99px; overflow: hidden;
   .hsc-fill {
     height: 100%; border-radius: 99px;
-    background: linear-gradient(90deg, $navy-mid, $teal-light);
+    background: $navy-mid;
     transition: width .8s ease;
   }
 }
@@ -253,7 +251,7 @@ $bg:         #f0f5fb;
 // ─── FEATURES ────────────────────────────────────────────────────────────────
 .features-section {
   padding: 96px 24px;
-  background: #fff;
+  background: #ffffff;
   max-width: 1280px;
   margin: 0 auto;
 }
@@ -273,13 +271,13 @@ $bg:         #f0f5fb;
   transition: transform .3s ease, box-shadow .3s ease, border-color .3s;
 
   &:hover {
-    transform: translateY(-6px);
+    transform: none;
     box-shadow: 0 20px 48px rgba($navy, .10);
     border-color: rgba($navy, .25);
   }
 
   &.featured {
-    background: linear-gradient(145deg, #f0f7ff 0%, #e8f4fe 100%);
+    background: var(--gray-50);
     border-color: rgba($navy, .2);
     box-shadow: 0 8px 32px rgba($navy, .10);
 
@@ -287,8 +285,8 @@ $bg:         #f0f5fb;
       content: '⭐ Most Popular';
       position: absolute;
       top: -14px; left: 50%; transform: translateX(-50%);
-      background: linear-gradient(135deg, $navy, $navy-mid);
-      color: #fff;
+      background: $navy;
+      color: #ffffff;
       font-size: 11px; font-weight: 700;
       padding: 4px 14px; border-radius: 999px;
       white-space: nowrap; letter-spacing: .5px;
@@ -309,11 +307,11 @@ $bg:         #f0f5fb;
 .feat-icon-wrap {
   width: 60px; height: 60px; border-radius: 16px;
   display: flex; align-items: center; justify-content: center;
-  mat-icon { font-size: 28px; width: 28px; height: 28px; color: #fff; }
+  mat-icon { font-size: 28px; width: 28px; height: 28px; color: #ffffff; }
 
-  &.navy  { background: linear-gradient(135deg, $navy-dark, $navy-mid); }
-  &.teal  { background: linear-gradient(135deg, $teal,       $teal-light); }
-  &.gold  { background: linear-gradient(135deg, $gold-dark,  $gold); }
+  &.navy  { background: $navy-dark; }
+  &.teal  { background: $teal; }
+  &.gold  { background: $gold-dark; }
 }
 
 .feat-list {
@@ -322,7 +320,7 @@ $bg:         #f0f5fb;
 
   li {
     display: flex; align-items: center; gap: 10px;
-    font-size: 13px; font-weight: 500; color: #374151;
+    font-size: 13px; font-weight: 500; color: var(--gray-700);
 
     mat-icon {
       font-size: 16px; width: 16px; height: 16px;
@@ -333,7 +331,7 @@ $bg:         #f0f5fb;
 
 // ─── HOW IT WORKS ────────────────────────────────────────────────────────────
 .hiw-section {
-  background: linear-gradient(135deg, $navy-dark 0%, $navy 60%, $navy-mid 100%);
+  background: $navy-dark;
   padding: 96px 24px;
   position: relative;
   overflow: hidden;
@@ -341,7 +339,7 @@ $bg:         #f0f5fb;
   &::before {
     content: '';
     position: absolute; inset: 0;
-    background: radial-gradient(circle at 80% 20%, rgba(255,255,255,.04), transparent 55%);
+    background: none;
     pointer-events: none;
   }
 }
@@ -362,7 +360,7 @@ $bg:         #f0f5fb;
 
   h4 {
     font-size: 17px; font-weight: 700;
-    color: #fff; margin: 12px 0 8px;
+    color: #ffffff; margin: 12px 0 8px;
   }
   p {
     font-size: 13px; color: rgba(255,255,255,.65);
@@ -380,7 +378,7 @@ $bg:         #f0f5fb;
   transition: background .25s;
 
   mat-icon {
-    font-size: 28px; width: 28px; height: 28px; color: #fff;
+    font-size: 28px; width: 28px; height: 28px; color: #ffffff;
   }
 
   .hiw-step:hover & {
@@ -399,7 +397,7 @@ $bg:         #f0f5fb;
   position: absolute;
   top: 32px; right: -50%;
   width: 100%; height: 1.5px;
-  background: linear-gradient(90deg, rgba(255,255,255,.25), rgba(255,255,255,.06));
+  background: rgba(255,255,255,.25);
   pointer-events: none;
   z-index: 0;
 }
@@ -422,7 +420,7 @@ $bg:         #f0f5fb;
   position: relative;
   border-radius: 20px;
   padding: 32px 24px 28px;
-  color: #fff;
+  color: #ffffff;
   overflow: hidden;
   cursor: pointer;
   transition: transform .3s ease, box-shadow .3s ease;
@@ -430,7 +428,7 @@ $bg:         #f0f5fb;
   display: flex; flex-direction: column;
 
   &:hover {
-    transform: translateY(-6px);
+    transform: none;
     box-shadow: 0 20px 48px rgba(0,0,0,.22);
 
     .tile-arrow { opacity: 1; transform: translateX(0); }
@@ -448,7 +446,7 @@ $bg:         #f0f5fb;
 
 .tile-bg-pattern {
   position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(circle at 85% 15%, rgba(255,255,255,.12) 0%, transparent 55%);
+  background-image: none;
 }
 
 .tile-arrow {
@@ -463,20 +461,20 @@ $bg:         #f0f5fb;
 }
 
 // Type banner colours
-.banner-investment { background: linear-gradient(135deg, #1565c0, #0d47a1); }
-.banner-property   { background: linear-gradient(135deg, #388e3c, #1b5e20); }
-.banner-family     { background: linear-gradient(135deg, #f57c00, #e65100); }
-.banner-burial     { background: linear-gradient(135deg, #795548, #3e2723); }
-.banner-rotational { background: linear-gradient(135deg, #00897b, #004d40); }
-.banner-contribution { background: linear-gradient(135deg, #1976d2, #0288d1); }
-.banner-livestock  { background: linear-gradient(135deg, #558b2f, #33691e); }
-.banner-party      { background: linear-gradient(135deg, #6a1b9a, #4a148c); }
-.banner-default    { background: linear-gradient(135deg, $navy,   $navy-dark); }
+.banner-investment { background: var(--brand-500); }
+.banner-property   { background: var(--success-600); }
+.banner-family     { background: var(--warning-600); }
+.banner-burial     { background: var(--gray-600); }
+.banner-rotational { background: var(--brand-700); }
+.banner-contribution { background: var(--brand-500); }
+.banner-livestock  { background: var(--success-600); }
+.banner-party      { background: var(--brand-600); }
+.banner-default    { background: $navy; }
 
 // ─── SPLIT SECTION ───────────────────────────────────────────────────────────
 .split-section {
   padding: 96px 24px;
-  background: #fff;
+  background: #ffffff;
 }
 
 .split-inner {
@@ -533,12 +531,12 @@ $bg:         #f0f5fb;
   font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit;
   transition: all .25s;
   mat-icon { font-size: 18px; width: 18px; height: 18px; }
-  &:hover { background: $navy; color: #fff; }
+  &:hover { background: $navy; color: #ffffff; }
 }
 
 // ── Right: Trending Stokvels ──────────────────────────────────────────────────
 .split-right {
-  background: #fff;
+  background: #ffffff;
   border-radius: 24px;
   border: 1.5px solid $border;
   box-shadow: 0 8px 40px rgba($navy, .07);
@@ -551,7 +549,7 @@ $bg:         #f0f5fb;
 .trending-header {
   display: flex; align-items: center; justify-content: space-between;
   padding: 20px 20px 18px;
-  background: linear-gradient(135deg, $navy-dark 0%, $navy 100%);
+  background: $navy-dark;
   gap: 12px;
 }
 
@@ -569,7 +567,7 @@ $bg:         #f0f5fb;
 }
 
 .trending-header h3 {
-  font-size: 16px; font-weight: 700; color: #fff; margin: 0 0 2px;
+  font-size: 16px; font-weight: 700; color: #ffffff; margin: 0 0 2px;
 }
 
 .trending-sub {
@@ -581,7 +579,7 @@ $bg:         #f0f5fb;
   padding: 7px 14px; border-radius: 8px;
   border: 1.5px solid rgba(255,255,255,.3);
   background: rgba(255,255,255,.1);
-  color: #fff;
+  color: #ffffff;
   font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
   white-space: nowrap; flex-shrink: 0;
   transition: all .2s;
@@ -596,8 +594,8 @@ $bg:         #f0f5fb;
 .popia-badge {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 4px 10px; border-radius: 999px;
-  background: rgba(16,185,129,.2); border: 1px solid rgba(16,185,129,.4);
-  color: #6ee7b7; font-size: 10px; font-weight: 800;
+  background: rgba(47, 93, 158, .2); border: 1px solid rgba(47, 93, 158, .4);
+  color: var(--success-100); font-size: 10px; font-weight: 800;
   letter-spacing: .5px; text-transform: uppercase; cursor: default;
   mat-icon { font-size: 11px; width: 11px; height: 11px; }
 }
@@ -620,14 +618,14 @@ $bg:         #f0f5fb;
   width: 64px; height: 64px; border-radius: 20px;
   background: $bg; border: 1.5px solid $border;
   display: flex; align-items: center; justify-content: center;
-  mat-icon { font-size: 30px; width: 30px; height: 30px; color: #94a3b8; }
+  mat-icon { font-size: 30px; width: 30px; height: 30px; color: var(--gray-400); }
 }
 
 .btn-create-first {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 10px 20px; border-radius: 10px; border: none;
-  background: linear-gradient(135deg, $navy, $navy-mid);
-  color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  background: $navy;
+  color: #ffffff; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
   mat-icon { font-size: 16px; width: 16px; height: 16px; }
 }
 
@@ -650,7 +648,7 @@ $bg:         #f0f5fb;
   transition: background .18s;
 
   &:last-child { border-bottom: none; }
-  &:hover { background: #f5f8ff; }
+  &:hover { background: var(--gray-50); }
 }
 
 // ── Left: coloured icon badge (vertical — icon + label)
@@ -664,7 +662,7 @@ $bg:         #f0f5fb;
   flex-shrink: 0;
 
   mat-icon {
-    font-size: 20px; width: 20px; height: 20px; color: #fff;
+    font-size: 20px; width: 20px; height: 20px; color: #ffffff;
   }
 }
 
@@ -693,8 +691,8 @@ $bg:         #f0f5fb;
 .tc-pill {
   font-size: 10px; font-weight: 700; letter-spacing: .4px;
   text-transform: uppercase; padding: 2px 7px; border-radius: 999px;
-  background: #f1f5f9; color: $muted; flex-shrink: 0;
-  &.pill-active { background: #dcfce7; color: #16a34a; }
+  background: var(--gray-100); color: $muted; flex-shrink: 0;
+  &.pill-active { background: var(--gray-200); color: var(--success-600); }
 }
 
 // Privacy + created-by meta row
@@ -710,8 +708,8 @@ $bg:         #f0f5fb;
   mat-icon { font-size: 11px; width: 11px; height: 11px; }
 
   &.privacy-public {
-    color: #0369a1;
-    mat-icon { color: #0369a1; }
+    color: var(--brand-600);
+    mat-icon { color: var(--brand-600); }
   }
 }
 
@@ -745,7 +743,7 @@ $bg:         #f0f5fb;
   mat-icon { font-size: 11px; width: 11px; height: 11px; color: $navy; }
 
   &.tc-chip-gold {
-    background: #fffbeb; border-color: #fde68a; color: $gold-dark;
+    background: var(--gray-100); border-color: var(--warning-100); color: $gold-dark;
     mat-icon { color: $gold-dark; }
   }
 }
@@ -757,20 +755,20 @@ $bg:         #f0f5fb;
 
 .tc-seats-track {
   flex: 1; height: 4px; border-radius: 99px;
-  background: #e2e8f0; overflow: hidden;
+  background: var(--gray-200); overflow: hidden;
 }
 
 .tc-seats-fill {
   height: 100%; border-radius: 99px;
-  background: linear-gradient(90deg, $navy, $navy-mid);
+  background: $navy;
   transition: width .4s ease;
 
-  &.seats-full { background: linear-gradient(90deg, #dc2626, #ef4444); }
+  &.seats-full { background: var(--danger-600); }
 }
 
 .tc-seats-label {
   font-size: 10px; font-weight: 700; color: $teal; white-space: nowrap;
-  &.seats-full-label { color: #dc2626; }
+  &.seats-full-label { color: var(--danger-600); }
 }
 
 // ── Right: action column
@@ -780,8 +778,8 @@ $bg:         #f0f5fb;
 
 .tc-btn-primary {
   width: 34px; height: 34px; border-radius: 10px; border: none;
-  background: linear-gradient(135deg, $navy, $navy-mid);
-  color: #fff; cursor: pointer;
+  background: $navy;
+  color: #ffffff; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 3px 10px rgba($navy, .3);
   transition: all .2s;
@@ -792,7 +790,7 @@ $bg:         #f0f5fb;
 .tc-btn-secondary {
   width: 34px; height: 34px; border-radius: 10px;
   border: 1.5px solid $border;
-  background: #fff; color: $muted; cursor: pointer;
+  background: #ffffff; color: $muted; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   transition: all .2s;
   mat-icon { font-size: 17px; width: 17px; height: 17px; }
@@ -829,7 +827,7 @@ $bg:         #f0f5fb;
 }
 
 .testi-card {
-  background: #fff;
+  background: #ffffff;
   border: 1.5px solid $border;
   border-radius: 20px;
   padding: 32px;
@@ -837,7 +835,7 @@ $bg:         #f0f5fb;
   transition: transform .3s, box-shadow .3s;
 
   &:hover {
-    transform: translateY(-4px);
+    transform: none;
     box-shadow: 0 16px 40px rgba($navy, .08);
     border-color: rgba($navy, .18);
   }
@@ -860,7 +858,7 @@ $bg:         #f0f5fb;
 .testi-avatar {
   width: 44px; height: 44px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 16px; font-weight: 700; color: #fff;
+  font-size: 16px; font-weight: 700; color: #ffffff;
   flex-shrink: 0;
 }
 
@@ -870,11 +868,11 @@ $bg:         #f0f5fb;
 // ─── CTA BANNER ──────────────────────────────────────────────────────────────
 .cta-banner {
   position: relative;
-  background: linear-gradient(135deg, $navy-dark 0%, $navy 55%, $navy-mid 100%);
+  background: $navy-dark;
   padding: 96px 24px;
   text-align: center;
   overflow: hidden;
-  color: #fff;
+  color: #ffffff;
 }
 
 .cta-bg {
@@ -925,12 +923,12 @@ $bg:         #f0f5fb;
 .btn-cta-primary {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 16px 32px; border-radius: 12px; border: none; cursor: pointer;
-  background: linear-gradient(135deg, $gold-dark, $gold);
-  color: #fff; font-size: 16px; font-weight: 700; font-family: inherit;
-  box-shadow: 0 8px 28px rgba($gold-dark, .5);
+  background: #ffffff;
+  color: $navy-dark; font-size: 16px; font-weight: 600; font-family: inherit;
+  box-shadow: none;
   transition: all .25s;
   mat-icon { font-size: 22px; width: 22px; height: 22px; }
-  &:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba($gold-dark, .6); }
+  &:hover { background: #f1f4f9; }
 }
 
 .btn-cta-ghost {
@@ -938,10 +936,10 @@ $bg:         #f0f5fb;
   padding: 16px 32px; border-radius: 12px; cursor: pointer;
   background: rgba(255,255,255,.12);
   border: 1.5px solid rgba(255,255,255,.3);
-  color: #fff; font-size: 16px; font-weight: 600; font-family: inherit;
+  color: #ffffff; font-size: 16px; font-weight: 600; font-family: inherit;
   transition: all .25s;
   mat-icon { font-size: 22px; width: 22px; height: 22px; }
-  &:hover { background: rgba(255,255,255,.2); transform: translateY(-3px); }
+  &:hover { background: rgba(255,255,255,.2); transform: none; }
 }
 
 .cta-footnote {
@@ -984,6 +982,6 @@ $bg:         #f0f5fb;
 
 // ─── Features section full-bleed wrapper ─────────────────────────────────────
 .features-wrapper {
-  background: #fff;
+  background: #ffffff;
   .features-section { padding: 96px 24px; max-width: 1280px; margin: 0 auto; }
 }

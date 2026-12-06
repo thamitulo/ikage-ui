@@ -5,6 +5,7 @@ import { AuthService } from '@auth0/auth0-angular';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { PhoneStatus } from '../../models/wallet';
+import { ReferralLinkService } from '../referrals/referral-link.service';
 
 export interface AppUser {
   id?: string;
@@ -23,7 +24,7 @@ export class UserService {
     map(user => user?.name || user?.email || null)
   );
 
-  constructor(private auth: AuthService, private http: HttpClient) {
+  constructor(private auth: AuthService, private http: HttpClient, private referralLinks: ReferralLinkService) {
     // Subscribe to Auth0 user$ and update local BehaviorSubject.
     // Merge with backend profile to get phone_number.
     this.auth.user$.pipe(
@@ -51,10 +52,15 @@ export class UserService {
       })
     ).subscribe();
 
-    // Claim any pending email-based invitations once authenticated
+    // Once authenticated: first a referral link the member came in on (it's only for people not yet in a
+    // stokvel, which claiming invitations can change), then any pending email-based stokvel invitations.
     this.auth.isAuthenticated$.pipe(
       filter(isAuth => isAuth),
       take(1),
+      switchMap(() => this.referralLinks.claimPending()),
+      tap(claim => {
+        if (claim) console.info('Referral link:', claim.outcome);
+      }),
       switchMap(() =>
         this.http.post(`${environment.apiUrl}stokvel-members/claim-invitations`, {})
           .pipe(catchError(() => of(null)))

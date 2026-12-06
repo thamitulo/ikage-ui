@@ -1,15 +1,15 @@
 .info-card {
   display: flex; align-items: flex-start; gap: 14px;
-  padding: 14px 18px; background: #f8fafc;
-  border: 1px solid #e2e8f0; border-radius: 10px;
-  > mat-icon { color: #2563eb; margin-top: 2px; }
+  padding: 14px 18px; background: var(--gray-50);
+  border: 1px solid var(--gray-200); border-radius: 10px;
+  > mat-icon { color: var(--brand-400); margin-top: 2px; }
 }
 .phone-inner { display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.info-label { display: block; font-size: 0.78rem; color: #94a3b8; }
-.info-value { font-weight: 600; color: #1e293b; }
+.info-label { display: block; font-size: 0.78rem; color: var(--gray-400); }
+.info-value { font-weight: 600; color: var(--gray-800); }
 .tag {
   margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
-  background: #ecfdf5; color: #047857;
+  background: var(--gray-100); color: var(--brand-800);
 }
 .actions { display: flex; gap: 8px; }
 .inline {

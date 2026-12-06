@@ -58,10 +58,10 @@ export class ResourcesComponent {
   ];
 
   tagColors: Record<string, string> = {
-    'Guide': '#0d47a1', 'Tutorial': '#7c3aed', 'Reference': '#0891b2',
-    'Legal': '#dc2626', 'Compliance': '#059669', 'Regulatory': '#b45309',
-    'FAQ': '#0d47a1', 'Support': '#00796b', 'Media': '#9333ea',
-    'Blog': '#f59e0b', 'Company': '#1d4ed8', 'Security': '#16a34a',
+    'Guide': 'var(--brand-600)', 'Tutorial': 'var(--brand-600)', 'Reference': 'var(--brand-600)',
+    'Legal': 'var(--gray-600)', 'Compliance': 'var(--gray-600)', 'Regulatory': 'var(--gray-600)',
+    'FAQ': 'var(--brand-600)', 'Support': 'var(--brand-600)', 'Media': 'var(--brand-600)',
+    'Blog': 'var(--brand-600)', 'Company': 'var(--brand-600)', 'Security': 'var(--gray-600)',
   };
 }
 

@@ -14,20 +14,20 @@
   padding-bottom: 16px;
   margin-bottom: 4px;
 
-  h2 { margin: 0; font-size: 20px; font-weight: 700; color: #1a202c; }
+  h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--gray-900); }
 }
 
 .dialog-icon {
   width: 48px; height: 48px; border-radius: 12px;
-  background: linear-gradient(135deg, #0d47a1, #1565c0);
+  background: var(--brand-600);
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
   mat-icon { color: white; font-size: 24px; width: 24px; height: 24px; }
 }
 
-.dialog-subtitle { font-size: 13px; color: #718096; margin: 2px 0 0; }
+.dialog-subtitle { font-size: 13px; color: var(--gray-500); margin: 2px 0 0; }
 
-.close-btn { margin-left: auto; color: #718096; }
+.close-btn { margin-left: auto; color: var(--gray-500); }
 
 mat-dialog-content {
   padding: 16px 24px;
@@ -40,13 +40,13 @@ mat-dialog-content {
 .stokvel-option {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
   .option-name { font-weight: 600; }
-  .option-meta { font-size: 12px; color: #059669; font-weight: 600; }
+  .option-meta { font-size: 12px; color: var(--brand-600); font-weight: 600; }
 }
 
 .stokvel-info-chip {
   display: flex; align-items: center; gap: 8px;
-  background: rgba(13,71,161,.06); border: 1px solid rgba(13,71,161,.15);
-  border-radius: 8px; padding: 8px 12px; margin-bottom: 16px; font-size: 13px; color: #1565c0;
+  background: rgba(35, 75, 135, .06); border: 1px solid rgba(35, 75, 135, .15);
+  border-radius: 8px; padding: 8px 12px; margin-bottom: 16px; font-size: 13px; color: var(--brand-500);
   mat-icon { font-size: 18px; width: 18px; height: 18px; }
   strong { font-weight: 700; }
 }
@@ -64,10 +64,10 @@ mat-dialog-actions { padding: 8px 24px 20px; }
 .success-state {
   text-align: center; padding: 24px 16px;
   .success-icon mat-icon {
-    font-size: 64px; width: 64px; height: 64px; color: #059669;
+    font-size: 64px; width: 64px; height: 64px; color: var(--brand-600);
   }
-  h3 { font-size: 20px; font-weight: 700; color: #1a202c; margin: 16px 0 8px; }
-  p { color: #718096; margin: 0; }
+  h3 { font-size: 20px; font-weight: 700; color: var(--gray-900); margin: 16px 0 8px; }
+  p { color: var(--gray-500); margin: 0; }
 }
 
 @media (max-width: 480px) {
@@ -76,22 +76,22 @@ mat-dialog-actions { padding: 8px 24px 20px; }
 
 .no-stokvels {
   display: flex; flex-direction: column; align-items: center; gap: 8px;
-  padding: 24px 16px; text-align: center; color: #718096;
-  mat-icon { font-size: 48px; width: 48px; height: 48px; color: #cbd5e0; margin-bottom: 8px; }
-  h4 { margin: 0; font-size: 16px; font-weight: 700; color: #4a5568; }
+  padding: 24px 16px; text-align: center; color: var(--gray-500);
+  mat-icon { font-size: 48px; width: 48px; height: 48px; color: var(--gray-300); margin-bottom: 8px; }
+  h4 { margin: 0; font-size: 16px; font-weight: 700; color: var(--gray-600); }
   p { margin: 0; font-size: 13px; }
 }
 
-.balance-warn { color: #dc2626; font-weight: 600; margin-left: 8px; }
+.balance-warn { color: var(--danger-600); font-weight: 600; margin-left: 8px; }
 
 
 /* What the contribution costs */
 .quote {
   border: 1px solid rgba(0, 0, 0, .08); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px;
   .quote-row {
-    display: flex; justify-content: space-between; padding: 3px 0; color: #4a5568; font-variant-numeric: tabular-nums;
-    &.credit { color: #059669; }
-    &.total { color: #1a202c; font-weight: 700; border-top: 1px solid rgba(0, 0, 0, .08); margin-top: 6px; padding-top: 8px; }
+    display: flex; justify-content: space-between; padding: 3px 0; color: var(--gray-600); font-variant-numeric: tabular-nums;
+    &.credit { color: var(--brand-600); }
+    &.total { color: var(--gray-900); font-weight: 700; border-top: 1px solid rgba(0, 0, 0, .08); margin-top: 6px; padding-top: 8px; }
   }
-  .quote-note { margin: 8px 0 0; font-size: 13px; color: #718096; }
+  .quote-note { margin: 8px 0 0; font-size: 13px; color: var(--gray-500); }
 }

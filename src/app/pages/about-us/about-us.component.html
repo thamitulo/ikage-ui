@@ -19,18 +19,19 @@
         <h1 class="hero-title">Building Trust Through Technology</h1>
         <p class="hero-subtitle">Transforming traditional stokvels into modern, secure financial communities</p>
       </div>
-      <div class="hero-stats">
+      <!-- Real figures from GET /api/public/stats, never estimates -->
+      <div class="hero-stats" *ngIf="stats$ | async as stats">
         <div class="stat-item">
-          <div class="stat-number">10K+</div>
-          <div class="stat-label">Trusted Members</div>
+          <div class="stat-number">{{ stats.members | number }}</div>
+          <div class="stat-label">Members</div>
         </div>
         <div class="stat-item">
-          <div class="stat-number">R50M+</div>
-          <div class="stat-label">Managed Safely</div>
+          <div class="stat-number">R{{ stats.contributed | number:'1.0-0' }}</div>
+          <div class="stat-label">Paid into pools</div>
         </div>
         <div class="stat-item">
-          <div class="stat-number">99.9%</div>
-          <div class="stat-label">Uptime</div>
+          <div class="stat-number">{{ stats.stokvels | number }}</div>
+          <div class="stat-label">Active stokvels</div>
         </div>
       </div>
     </div>
@@ -145,7 +146,7 @@
             </div>
             <div class="badge">
               <mat-icon>support_agent</mat-icon>
-              <span>24/7 Support</span>
+              <span>Help by WhatsApp and email</span>
             </div>
           </div>
         </mat-card-content>
@@ -173,26 +174,26 @@
           <div class="legal-documents">
             <h4>Important Documents</h4>
             <div class="document-list">
-              <a href="/assets/docs/terms.pdf" target="_blank" class="document-item">
+              <a routerLink="/terms" class="document-item">
                 <div class="doc-icon">
                   <mat-icon>description</mat-icon>
                 </div>
                 <div class="doc-content">
                   <span class="doc-title">Product Terms and Conditions</span>
-                  <span class="doc-size">PDF • 245 KB</span>
+                  <span class="doc-size">Read online</span>
                 </div>
-                <mat-icon class="doc-download">download</mat-icon>
+                <mat-icon class="doc-download">chevron_right</mat-icon>
               </a>
 
-              <a href="/assets/docs/privacy-policy.pdf" target="_blank" class="document-item">
+              <a routerLink="/privacy-policy" class="document-item">
                 <div class="doc-icon">
                   <mat-icon>privacy_tip</mat-icon>
                 </div>
                 <div class="doc-content">
                   <span class="doc-title">Privacy Policy</span>
-                  <span class="doc-size">PDF • 180 KB</span>
+                  <span class="doc-size">Read online</span>
                 </div>
-                <mat-icon class="doc-download">download</mat-icon>
+                <mat-icon class="doc-download">chevron_right</mat-icon>
               </a>
             </div>
           </div>
@@ -232,7 +233,7 @@
               <mat-icon>speed</mat-icon>
             </div>
             <h3>Fast & Reliable</h3>
-            <p>Instant contributions and real-time tracking with 99.9% uptime guarantee</p>
+            <p>Contributions show in your stokvel's pool as soon as they're paid, for every member to see</p>
           </div>
           <div class="trust-item">
             <div class="trust-icon">
@@ -245,8 +246,8 @@
             <div class="trust-icon">
               <mat-icon>support_agent</mat-icon>
             </div>
-            <h3>Always Here</h3>
-            <p>24/7 customer support to help you with any questions or concerns</p>
+            <h3>Here to Help</h3>
+            <p>Message us on WhatsApp or email us with any questions or concerns</p>
           </div>
           <div class="trust-item">
             <div class="trust-icon">

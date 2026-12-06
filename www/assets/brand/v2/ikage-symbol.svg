@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 56 400 400">
+  <title>iKage</title>
+  <path d="M225.00 144.22 A116 116 0 0 1 287.00 144.22" fill="none" stroke="#f4b63f" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="256.00" cy="78.00" r="31" fill="#f4b63f"/>
+  <path d="M337.31 173.26 A116 116 0 0 1 368.31 226.96" fill="none" stroke="#1c3d70" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="410.15" cy="167.00" r="31" fill="#1c3d70"/>
+  <path d="M368.31 285.04 A116 116 0 0 1 337.31 338.74" fill="none" stroke="#1c3d70" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="410.15" cy="345.00" r="31" fill="#1c3d70"/>
+  <path d="M287.00 367.78 A116 116 0 0 1 225.00 367.78" fill="none" stroke="#1c3d70" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="256.00" cy="434.00" r="31" fill="#1c3d70"/>
+  <path d="M174.69 338.74 A116 116 0 0 1 143.69 285.04" fill="none" stroke="#1c3d70" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="101.85" cy="345.00" r="31" fill="#1c3d70"/>
+  <path d="M143.69 226.96 A116 116 0 0 1 174.69 173.26" fill="none" stroke="#1c3d70" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="101.85" cy="167.00" r="31" fill="#1c3d70"/>
+  <circle cx="256" cy="256" r="50" fill="#f4b63f"/>
+</svg>

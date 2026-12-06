@@ -1,0 +1,52 @@
+<div class="ref-landing">
+  <mat-card class="ref-card">
+    <mat-card-content>
+
+      <div class="ref-state" *ngIf="state === 'checking' || state === 'claiming'">
+        <mat-spinner diameter="36"></mat-spinner>
+        <p>{{ state === 'checking' ? 'Checking your invitation…' : 'Recording your referral…' }}</p>
+      </div>
+
+      <ng-container *ngIf="state === 'invited'">
+        <div class="ref-icon"><mat-icon>card_giftcard</mat-icon></div>
+        <h1>You've been invited to iKage</h1>
+        <p class="lead">
+          A friend invited you to run your stokvel on iKage: contributions, payouts and records in one place.
+        </p>
+        <ul class="ref-benefits">
+          <li><mat-icon>check_circle</mat-icon> Create or join a stokvel in minutes</li>
+          <li><mat-icon>check_circle</mat-icon> Pay contributions from your wallet or by debit order</li>
+          <li><mat-icon>check_circle</mat-icon> A R25 bonus for you once your referral is completed</li>
+        </ul>
+        <div class="ref-code">Referral code <strong>{{ code }}</strong></div>
+        <button mat-raised-button color="primary" class="ref-primary" (click)="signUp()">
+          <mat-icon>person_add</mat-icon> Create your account
+        </button>
+        <button mat-button class="ref-secondary" (click)="logIn()">I already have an account</button>
+      </ng-container>
+
+      <ng-container *ngIf="state === 'claimed'">
+        <div class="ref-icon ok"><mat-icon>celebration</mat-icon></div>
+        <h1>Welcome to iKage</h1>
+        <p class="lead">{{ message }}</p>
+        <button mat-raised-button color="primary" class="ref-primary" (click)="goToDashboard()">Go to your dashboard</button>
+      </ng-container>
+
+      <ng-container *ngIf="state === 'refused' || state === 'error'">
+        <div class="ref-icon muted"><mat-icon>info</mat-icon></div>
+        <h1>{{ state === 'refused' ? 'This referral can’t be used' : 'Something went wrong' }}</h1>
+        <p class="lead">{{ message }}</p>
+        <button mat-raised-button color="primary" class="ref-primary" (click)="goToDashboard()">Go to your dashboard</button>
+      </ng-container>
+
+      <ng-container *ngIf="state === 'invalid'">
+        <div class="ref-icon muted"><mat-icon>link_off</mat-icon></div>
+        <h1>This invitation link doesn't work</h1>
+        <p class="lead">The referral code is missing or doesn't exist. Ask your friend to send their link again, or join without one.</p>
+        <button mat-raised-button color="primary" class="ref-primary" (click)="signUp()">Create your account</button>
+        <a mat-button class="ref-secondary" routerLink="/home">Find out about iKage</a>
+      </ng-container>
+
+    </mat-card-content>
+  </mat-card>
+</div>

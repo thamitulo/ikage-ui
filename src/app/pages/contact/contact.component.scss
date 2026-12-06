@@ -6,7 +6,7 @@
 
 /* Hero Section */
 .contact-hero {
-  background: linear-gradient(135deg, #092e6b 0%, #0d47a1 100%);
+  background: var(--brand-800);
   color: white;
   padding: 80px 20px 60px;
   position: relative;
@@ -29,8 +29,8 @@
     right: 0;
     bottom: 0;
     background:
-      radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+      none,
+      none;
   }
 }
 
@@ -242,7 +242,7 @@ mat-card {
 
 .section-description {
   font-size: 16px;
-  color: #666;
+  color: var(--gray-600);
   margin: 0 0 30px;
   line-height: 1.5;
 }
@@ -257,36 +257,36 @@ mat-card {
   align-items: center;
   gap: 20px;
   padding: 24px;
-  border: 2px solid #f0f0f0;
+  border: 2px solid var(--gray-100);
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.3s ease;
-  background: #fafafa;
+  background: var(--gray-50);
 
   &:hover {
-    border-color: #0d47a1;
-    transform: translateY(-2px);
+    border-color: var(--brand-600);
+    transform: none;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
   }
 
   &.whatsapp:hover {
-    border-color: #25D366;
-    background: rgba(37, 211, 102, 0.05);
+    border-color: var(--success-600);
+    background: rgba(22, 163, 74, 0.05);
   }
 
   &.email:hover {
-    border-color: #EA4335;
-    background: rgba(234, 67, 53, 0.05);
+    border-color: var(--danger-600);
+    background: rgba(220, 38, 38, 0.05);
   }
 
   &.phone:hover {
-    border-color: #34B7F1;
-    background: rgba(52, 183, 241, 0.05);
+    border-color: var(--brand-400);
+    background: rgba(90, 127, 184, 0.05);
   }
 
   &.help:hover {
-    border-color: #FF9800;
-    background: rgba(255, 152, 0, 0.05);
+    border-color: var(--warning-600);
+    background: rgba(202, 138, 4, 0.05);
   }
 }
 
@@ -300,23 +300,23 @@ mat-card {
   flex-shrink: 0;
 
   .whatsapp & {
-    background: rgba(37, 211, 102, 0.1);
-    color: #25D366;
+    background: rgba(22, 163, 74, 0.1);
+    color: var(--success-600);
   }
 
   .email & {
-    background: rgba(234, 67, 53, 0.1);
-    color: #EA4335;
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--danger-600);
   }
 
   .phone & {
-    background: rgba(52, 183, 241, 0.1);
-    color: #34B7F1;
+    background: rgba(90, 127, 184, 0.1);
+    color: var(--brand-400);
   }
 
   .help & {
-    background: rgba(255, 152, 0, 0.1);
-    color: #FF9800;
+    background: rgba(202, 138, 4, 0.1);
+    color: var(--warning-600);
   }
 
   mat-icon {
@@ -333,12 +333,12 @@ mat-card {
     font-size: 18px;
     font-weight: 600;
     margin: 0 0 8px;
-    color: #333;
+    color: var(--gray-800);
   }
 
   p {
     font-size: 14px;
-    color: #666;
+    color: var(--gray-600);
     margin: 0 0 12px;
     line-height: 1.5;
   }
@@ -354,13 +354,13 @@ mat-card {
     align-items: center;
     gap: 6px;
     font-size: 12px;
-    color: #666;
+    color: var(--gray-600);
 
     mat-icon {
       font-size: 14px;
       height: 14px;
       width: 14px;
-      color: #4caf50;
+      color: var(--success-600);
     }
   }
 }
@@ -375,7 +375,7 @@ mat-card {
     align-items: center;
     gap: 8px;
     font-size: 14px;
-    color: #666;
+    color: var(--gray-600);
 
     mat-icon {
       font-size: 16px;
@@ -392,38 +392,38 @@ mat-card {
     font-weight: 600;
 
     &.whatsapp-btn {
-      background: #25D366;
+      background: var(--success-600);
       color: white;
 
       &:hover {
-        background: #128C7E;
+        background: var(--brand-600);
       }
     }
 
     &.email-btn {
-      background: #EA4335;
+      background: var(--danger-600);
       color: white;
 
       &:hover {
-        background: #D14836;
+        background: var(--danger-600);
       }
     }
 
     &.phone-btn {
-      background: #34B7F1;
+      background: var(--brand-400);
       color: white;
 
       &:hover {
-        background: #0A8ED9;
+        background: var(--brand-500);
       }
     }
 
     &.help-btn {
-      background: #FF9800;
+      background: var(--warning-600);
       color: white;
 
       &:hover {
-        background: #F57C00;
+        background: var(--warning-600);
       }
     }
 
@@ -498,7 +498,7 @@ mat-card {
 .whatsapp-icon {
   width: 50px;
   height: 50px;
-  background: rgba(37, 211, 102, 0.1);
+  background: rgba(22, 163, 74, 0.1);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -508,7 +508,7 @@ mat-card {
     font-size: 24px;
     height: 24px;
     width: 24px;
-    color: #25D366;
+    color: var(--success-600);
   }
 }
 
@@ -520,7 +520,7 @@ mat-card {
     font-size: 18px;
     font-weight: 600;
     margin: 0 0 4px;
-    color: #333;
+    color: var(--gray-800);
   }
 }
 
@@ -529,17 +529,17 @@ mat-card {
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #666;
+  color: var(--gray-600);
 
   &.online {
-    color: #4caf50;
+    color: var(--success-600);
   }
 }
 
 .status-dot {
   width: 8px;
   height: 8px;
-  background: #4caf50;
+  background: var(--success-600);
   border-radius: 50%;
   animation: pulse 2s infinite;
 }
@@ -552,20 +552,20 @@ mat-card {
 
 .widget-description {
   font-size: 14px;
-  color: #666;
+  color: var(--gray-600);
   margin: 0 0 20px;
   line-height: 1.5;
 }
 
 .whatsapp-chat-btn {
-  background: #25D366;
+  background: var(--success-600);
   color: white;
   font-weight: 600;
   width: 100%;
   margin-bottom: 20px;
 
   &:hover {
-    background: #128C7E;
+    background: var(--brand-600);
   }
 
   mat-icon {
@@ -583,13 +583,13 @@ mat-card {
     align-items: center;
     gap: 8px;
     font-size: 12px;
-    color: #666;
+    color: var(--gray-600);
 
     mat-icon {
       font-size: 14px;
       height: 14px;
       width: 14px;
-      color: #25D366;
+      color: var(--success-600);
     }
   }
 }
@@ -609,7 +609,7 @@ mat-card {
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  background: #25D366;
+  background: var(--success-600);
   color: white;
 }
 
@@ -653,7 +653,7 @@ mat-card {
   flex: 1;
   padding: 20px;
   overflow-y: auto;
-  background: #f0f0f0;
+  background: var(--gray-100);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -683,7 +683,7 @@ mat-card {
   }
 
   .sent & {
-    background: #dcf8c6;
+    background: var(--success-100);
     border-bottom-right-radius: 4px;
   }
 
@@ -696,7 +696,7 @@ mat-card {
 
 .message-time {
   font-size: 11px;
-  color: #999;
+  color: var(--gray-400);
   text-align: right;
 }
 
@@ -705,18 +705,18 @@ mat-card {
   gap: 8px;
   padding: 16px 20px;
   background: white;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--gray-100);
 }
 
 .quick-replies {
   padding: 16px 20px;
-  background: #f8f9fa;
-  border-top: 1px solid #f0f0f0;
+  background: var(--gray-50);
+  border-top: 1px solid var(--gray-100);
 
   p {
     margin: 0 0 8px;
     font-size: 12px;
-    color: #666;
+    color: var(--gray-600);
   }
 }
 
@@ -742,7 +742,7 @@ mat-card {
     font-size: 18px;
     font-weight: 600;
     margin: 0 0 16px;
-    color: #333;
+    color: var(--gray-800);
   }
 }
 
@@ -757,7 +757,7 @@ mat-card {
   gap: 12px;
 
   mat-icon {
-    color: #0d47a1;
+    color: var(--brand-600);
     margin-top: 2px;
     flex-shrink: 0;
   }
@@ -767,14 +767,14 @@ mat-card {
   strong {
     display: block;
     font-size: 14px;
-    color: #333;
+    color: var(--gray-800);
     margin-bottom: 4px;
   }
 
   p {
     margin: 0;
     font-size: 13px;
-    color: #666;
+    color: var(--gray-600);
     line-height: 1.4;
   }
 }
@@ -795,32 +795,32 @@ mat-card {
   margin-bottom: 12px;
 
   mat-icon {
-    color: #f44336;
+    color: var(--danger-600);
   }
 
   h3 {
     font-size: 18px;
     font-weight: 600;
     margin: 0;
-    color: #333;
+    color: var(--gray-800);
   }
 }
 
 .emergency-card p {
   font-size: 14px;
-  color: #666;
+  color: var(--gray-600);
   margin: 0 0 16px;
   line-height: 1.5;
 }
 
 .emergency-btn {
-  background: #f44336;
+  background: var(--danger-600);
   color: white;
   font-weight: 600;
   width: 100%;
 
   &:hover {
-    background: #d32f2f;
+    background: var(--danger-600);
   }
 
   mat-icon {
@@ -830,7 +830,7 @@ mat-card {
 
 /* FAQ Section */
 .faq-section {
-  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  background: var(--gray-50);
   padding: 60px 20px;
 }
 
@@ -842,7 +842,7 @@ mat-card {
     font-size: 32px;
     font-weight: 700;
     margin: 0 0 40px;
-    color: #333;
+    color: var(--gray-800);
     text-align: center;
 
     @media (max-width: 768px) {
@@ -863,7 +863,7 @@ mat-card {
 
   mat-panel-title {
     font-weight: 600;
-    color: #333;
+    color: var(--gray-800);
   }
 }
 

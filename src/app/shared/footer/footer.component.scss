@@ -1,6 +1,6 @@
 /* footer.component.scss */
 footer {
-  background: linear-gradient(160deg, #061d4a 0%, #0d47a1 50%, #1565c0 100%);
+  background: var(--brand-900);
   color: white;
   padding: 60px 20px 20px;
 }
@@ -29,7 +29,7 @@ footer {
   bottom: 0;
   width: 40px;
   height: 2px;
-  background: linear-gradient(90deg, #d97706, #f59e0b);
+  background: var(--warning-600);
 }
 
 .footer-column ul {
@@ -43,7 +43,7 @@ footer {
 }
 
 .footer-column a {
-  color: #e0e0e0;
+  color: var(--gray-200);
   text-decoration: none;
   transition: color 0.3s;
   font-size: 14px;
@@ -81,7 +81,7 @@ footer {
 
     &:hover {
       background-color: rgba(255, 255, 255, 0.2);
-      transform: translateY(-2px);
+      transform: none;
     }
   }
 
@@ -94,25 +94,25 @@ footer {
     align-items: center;
     gap: 12px;
     margin-bottom: 12px;
-    color: #e0e0e0;
+    color: var(--gray-200);
 
     .contact-icon {
       font-size: 18px;
-      color: #f59e0b;
+      color: var(--warning-600);
       width: 18px;
       height: 18px;
-      color: #ff9800;
+      color: var(--warning-600);
     }
 
     .contact-text {
       font-size: 14px;
-      color: #e0e0e0;
+      color: var(--gray-200);
     }
   }
 
   .app-download {
     .download-title {
-      color: #e0e0e0;
+      color: var(--gray-200);
       margin-bottom: 15px;
       font-size: 14px;
       font-weight: 500;
@@ -138,7 +138,7 @@ footer {
 
       &:hover {
         background-color: rgba(255, 255, 255, 0.15);
-        transform: translateY(-1px);
+        transform: none;
       }
 
       .store-icon {
@@ -155,7 +155,7 @@ footer {
 
         .get-text {
           font-size: 8px;
-          color: #e0e0e0;
+          color: var(--gray-200);
           text-transform: uppercase;
         }
 
@@ -168,18 +168,18 @@ footer {
 
       /* Specific styles for each store */
       &.play-store {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(76, 175, 80, 0.1) 100%);
+        background: rgba(255, 255, 255, 0.1);
 
         .store-icon {
-          color: #4caf50;
+          color: var(--success-600);
         }
       }
 
       &.app-store {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(33, 150, 243, 0.1) 100%);
+        background: rgba(255, 255, 255, 0.1);
 
         .store-icon {
-          color: #2196f3;
+          color: var(--brand-400);
         }
       }
     }
@@ -192,7 +192,7 @@ footer {
   padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   text-align: center;
-  color: #e0e0e0;
+  color: var(--gray-200);
   font-size: 14px;
 
   p {
@@ -211,7 +211,7 @@ footer {
     background-color: rgba(255, 255, 255, 0.1);
     border-radius: 20px;
     font-size: 12px;
-    color: #e0e0e0;
+    color: var(--gray-200);
     border: 1px solid rgba(255, 255, 255, 0.2);
   }
 }
@@ -285,7 +285,7 @@ footer {
 
 /* Modern refresh overrides – navy palette */
 footer {
-  background: linear-gradient(160deg, #061d4a 0%, #0a2e74 40%, #1565c0 100%);
+  background: var(--brand-900);
   position: relative;
   overflow: hidden;
 }
@@ -294,7 +294,7 @@ footer::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 90% 15%, rgba(212, 175, 55, 0.12), transparent 42%);
+  background: none;
   pointer-events: none;
 }
 

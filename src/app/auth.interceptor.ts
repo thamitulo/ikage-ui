@@ -45,6 +45,9 @@ export class AuthHttpInterceptor implements HttpInterceptor {
   }
 
   private requiresAuth(url: string): boolean {
+    // /api/public/* is for visitors without an account (contact form, sign-ups, referral links, stokvel
+    // types): it goes without a token rather than being refused for want of one.
+    if (url.includes('/api/public/')) return false;
     return url.includes(environment.apiUrl) || url.startsWith('/api/');
   }
 

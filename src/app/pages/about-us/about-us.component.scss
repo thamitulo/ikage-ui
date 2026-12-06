@@ -6,7 +6,7 @@
 
 /* Hero Section - Matching Your Theme */
 .about-hero {
-  background: linear-gradient(135deg, #092e6b 0%, #0d47a1 100%);
+  background: var(--brand-800);
   color: white;
   padding: 80px 20px 60px;
   position: relative;
@@ -29,8 +29,8 @@
     right: 0;
     bottom: 0;
     background:
-      radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+      none,
+      none;
   }
 }
 
@@ -151,13 +151,13 @@
   transition: transform 0.3s, box-shadow 0.3s;
 
   &:hover {
-    transform: translateY(-5px);
+    transform: none;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
   }
 }
 
 .card-header {
-  background: linear-gradient(135deg, #092e6b 0%, #0d47a1 100%);
+  background: var(--brand-800);
   color: white;
   padding: 30px;
   display: flex;
@@ -199,13 +199,13 @@ mat-card-content {
 .lead-text {
   font-size: 18px;
   line-height: 1.6;
-  color: #333;
+  color: var(--gray-800);
   margin-bottom: 20px;
   font-weight: 500;
 }
 
 .highlight-text {
-  color: #0d47a1;
+  color: var(--brand-600);
   font-weight: 600;
 }
 
@@ -218,12 +218,12 @@ mat-card-content {
     gap: 12px;
     margin-bottom: 12px;
     padding: 12px;
-    background: rgba(13, 71, 161, 0.05);
+    background: rgba(35, 75, 135, 0.05);
     border-radius: 8px;
-    border-left: 4px solid #0d47a1;
+    border-left: 4px solid var(--brand-600);
 
     mat-icon {
-      color: #4caf50;
+      color: var(--success-600);
       font-size: 20px;
       height: 20px;
       width: 20px;
@@ -231,7 +231,7 @@ mat-card-content {
 
     span {
       font-size: 14px;
-      color: #555;
+      color: var(--gray-600);
       font-weight: 500;
     }
   }
@@ -241,13 +241,13 @@ mat-card-content {
   display: flex;
   gap: 16px;
   padding: 20px;
-  background: rgba(255, 152, 0, 0.05);
+  background: rgba(202, 138, 4, 0.05);
   border-radius: 8px;
-  border-left: 4px solid #ff9800;
+  border-left: 4px solid var(--warning-600);
   margin-top: 24px;
 
   mat-icon {
-    color: #ff9800;
+    color: var(--warning-600);
     font-size: 24px;
     height: 24px;
     width: 24px;
@@ -256,11 +256,11 @@ mat-card-content {
 
   .story-content {
     font-size: 14px;
-    color: #555;
+    color: var(--gray-600);
     line-height: 1.5;
 
     strong {
-      color: #333;
+      color: var(--gray-800);
     }
   }
 }
@@ -276,13 +276,13 @@ mat-card-content {
   gap: 16px;
   margin-bottom: 20px;
   padding: 20px;
-  background: rgba(13, 71, 161, 0.05);
+  background: rgba(35, 75, 135, 0.05);
   border-radius: 8px;
 
   .logo-placeholder {
     width: 60px;
     height: 60px;
-    background: linear-gradient(135deg, #092e6b, #0d47a1);
+    background: var(--brand-800);
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -300,13 +300,13 @@ mat-card-content {
     h3 {
       margin: 0 0 4px;
       font-size: 18px;
-      color: #333;
+      color: var(--gray-800);
     }
 
     p {
       margin: 0;
       font-size: 14px;
-      color: #666;
+      color: var(--gray-600);
     }
   }
 }
@@ -314,12 +314,12 @@ mat-card-content {
 .company-description {
   font-size: 15px;
   line-height: 1.6;
-  color: #555;
+  color: var(--gray-600);
   margin-bottom: 0;
 }
 
 .company-link {
-  color: #0d47a1;
+  color: var(--brand-600);
   text-decoration: none;
   font-weight: 600;
 
@@ -339,7 +339,7 @@ mat-card-content {
     padding: 20px;
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.8);
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--gray-200);
 
     &:last-child {
       margin-bottom: 0;
@@ -356,13 +356,13 @@ mat-card-content {
     flex-shrink: 0;
 
     &.vision {
-      background: rgba(33, 150, 243, 0.1);
-      color: #2196f3;
+      background: rgba(90, 127, 184, 0.1);
+      color: var(--brand-400);
     }
 
     &.mission {
-      background: rgba(76, 175, 80, 0.1);
-      color: #4caf50;
+      background: rgba(22, 163, 74, 0.1);
+      color: var(--success-600);
     }
 
     mat-icon {
@@ -378,14 +378,14 @@ mat-card-content {
     h4 {
       margin: 0 0 8px;
       font-size: 16px;
-      color: #333;
+      color: var(--gray-800);
       font-weight: 600;
     }
 
     p {
       margin: 0;
       font-size: 14px;
-      color: #666;
+      color: var(--gray-600);
       line-height: 1.5;
     }
   }
@@ -402,21 +402,21 @@ mat-card-content {
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    background: rgba(76, 175, 80, 0.1);
+    background: rgba(22, 163, 74, 0.1);
     border-radius: 6px;
-    border: 1px solid rgba(76, 175, 80, 0.2);
+    border: 1px solid rgba(22, 163, 74, 0.2);
 
     mat-icon {
       font-size: 16px;
       height: 16px;
       width: 16px;
-      color: #4caf50;
+      color: var(--success-600);
     }
 
     span {
       font-size: 12px;
       font-weight: 600;
-      color: #388e3c;
+      color: var(--success-600);
     }
   }
 }
@@ -428,7 +428,7 @@ mat-card-content {
   p {
     font-size: 15px;
     line-height: 1.6;
-    color: #555;
+    color: var(--gray-600);
     margin-bottom: 16px;
 
     &:last-child {
@@ -442,7 +442,7 @@ mat-card-content {
 
   h4 {
     font-size: 18px;
-    color: #333;
+    color: var(--gray-800);
     margin-bottom: 16px;
     font-weight: 600;
   }
@@ -454,7 +454,7 @@ mat-card-content {
     align-items: center;
     gap: 16px;
     padding: 16px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--gray-200);
     border-radius: 8px;
     text-decoration: none;
     color: inherit;
@@ -466,8 +466,8 @@ mat-card-content {
     }
 
     &:hover {
-      background: rgba(13, 71, 161, 0.05);
-      border-color: #0d47a1;
+      background: rgba(35, 75, 135, 0.05);
+      border-color: var(--brand-600);
       transform: translateX(5px);
     }
   }
@@ -475,7 +475,7 @@ mat-card-content {
   .doc-icon {
     width: 40px;
     height: 40px;
-    background: rgba(13, 71, 161, 0.1);
+    background: rgba(35, 75, 135, 0.1);
     border-radius: 6px;
     display: flex;
     align-items: center;
@@ -485,7 +485,7 @@ mat-card-content {
       font-size: 20px;
       height: 20px;
       width: 20px;
-      color: #0d47a1;
+      color: var(--brand-600);
     }
   }
 
@@ -497,18 +497,18 @@ mat-card-content {
     .doc-title {
       font-size: 14px;
       font-weight: 600;
-      color: #333;
+      color: var(--gray-800);
       margin-bottom: 2px;
     }
 
     .doc-size {
       font-size: 12px;
-      color: #666;
+      color: var(--gray-600);
     }
   }
 
   .doc-download {
-    color: #666;
+    color: var(--gray-600);
     font-size: 20px;
     height: 20px;
     width: 20px;
@@ -518,7 +518,7 @@ mat-card-content {
 .security-features {
   h4 {
     font-size: 18px;
-    color: #333;
+    color: var(--gray-800);
     margin-bottom: 16px;
     font-weight: 600;
   }
@@ -535,29 +535,29 @@ mat-card-content {
     align-items: center;
     gap: 8px;
     padding: 16px;
-    background: rgba(33, 150, 243, 0.05);
+    background: rgba(90, 127, 184, 0.05);
     border-radius: 8px;
-    border: 1px solid rgba(33, 150, 243, 0.1);
+    border: 1px solid rgba(90, 127, 184, 0.1);
     text-align: center;
 
     mat-icon {
       font-size: 24px;
       height: 24px;
       width: 24px;
-      color: #2196f3;
+      color: var(--brand-400);
     }
 
     span {
       font-size: 12px;
       font-weight: 600;
-      color: #1976d2;
+      color: var(--brand-500);
     }
   }
 }
 
 /* Trust Section */
 .trust-section {
-  background: linear-gradient(135deg, #092e6b 0%, #0d47a1 100%);
+  background: var(--brand-800);
   color: white;
   padding: 60px 20px;
   border-radius: 10px;

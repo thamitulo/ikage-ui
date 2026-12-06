@@ -110,10 +110,10 @@ export class DashboardComponent implements OnInit {
 
   // ── Preview / demo data shown when user has no stokvels yet ─────────────
   readonly previewSegments = [
-    { name: 'Savings Stokvel',    pct: 36, color: '#3B82F6', amount: 18000 },
-    { name: 'Investment Club',    pct: 27, color: '#10B981', amount: 13500 },
-    { name: 'Family Fund',        pct: 22, color: '#F59E0B', amount: 11000 },
-    { name: 'Burial Society',     pct: 15, color: '#8B5CF6', amount:  7500 },
+    { name: 'Savings Stokvel',    pct: 36, color: 'var(--brand-700)', amount: 18000 },
+    { name: 'Investment Club',    pct: 27, color: 'var(--brand-500)', amount: 13500 },
+    { name: 'Family Fund',        pct: 22, color: 'var(--brand-300)', amount: 11000 },
+    { name: 'Burial Society',     pct: 15, color: 'var(--gray-300)', amount:  7500 },
   ];
 
   readonly previewHighlights = [

@@ -1,11 +1,11 @@
 @use 'sass:color';
 
-$brand: #2e7d32;
-$brand-light: #e8f5e9;
-$pro: #1565c0;
-$pro-light: #e3f2fd;
-$biz: #4a148c;
-$biz-light: #f3e5f5;
+$brand: #16a34a;
+$brand-light: #e2e8f0;
+$pro: #2f5d9e;
+$pro-light: #f1f5f9;
+$biz: #234b87;
+$biz-light: #e2e8f0;
 
 .pricing-page {
   max-width: 1100px;
@@ -35,11 +35,11 @@ $biz-light: #f3e5f5;
     font-size: 2.4rem;
     font-weight: 800;
     margin: 0 0 16px;
-    color: #1a1a1a;
+    color: var(--gray-900);
   }
 
   .hero-sub {
-    color: #555;
+    color: var(--gray-600);
     font-size: 1.1rem;
     max-width: 560px;
     margin: 0 auto 24px;
@@ -59,14 +59,14 @@ $biz-light: #f3e5f5;
 
     mat-icon { font-size: 18px; height: 18px; width: 18px; }
 
-    .credit-badge { color: #f57c00; }
+    .credit-badge { color: var(--warning-600); }
   }
 }
 
 .pricing-loading {
   text-align: center;
   padding: 60px;
-  p { color: #777; margin-top: 16px; }
+  p { color: var(--gray-500); margin-top: 16px; }
 }
 
 /* ── Tier grid ── */
@@ -79,19 +79,19 @@ $biz-light: #f3e5f5;
 
 .tier-card {
   position: relative;
-  background: #fff;
-  border: 2px solid #e0e0e0;
+  background: #ffffff;
+  border: 2px solid var(--gray-200);
   border-radius: 16px;
   padding: 32px 28px;
   display: flex;
   flex-direction: column;
   transition: box-shadow .2s, transform .2s;
 
-  &:hover { box-shadow: 0 8px 32px rgba(0,0,0,.12); transform: translateY(-2px); }
+  &:hover { box-shadow: 0 8px 32px rgba(0,0,0,.12); transform: none; }
 
   &.tier-popular {
     border-color: $pro;
-    box-shadow: 0 4px 24px rgba(21,101,192,.18);
+    box-shadow: 0 4px 24px rgba(47, 93, 158, .18);
   }
 
   &.tier-current {
@@ -105,7 +105,7 @@ $biz-light: #f3e5f5;
     left: 50%;
     transform: translateX(-50%);
     background: $pro;
-    color: #fff;
+    color: #ffffff;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: .5px;
@@ -158,9 +158,9 @@ $biz-light: #f3e5f5;
     gap: 2px;
     margin-bottom: 8px;
 
-    .price-currency { font-size: 1.2rem; font-weight: 600; color: #444; }
-    .price-amount { font-size: 2.4rem; font-weight: 800; color: #1a1a1a; }
-    .price-period { font-size: .9rem; color: #777; }
+    .price-currency { font-size: 1.2rem; font-weight: 600; color: var(--gray-700); }
+    .price-amount { font-size: 2.4rem; font-weight: 800; color: var(--gray-900); }
+    .price-period { font-size: .9rem; color: var(--gray-500); }
   }
 
   .tier-fee {
@@ -169,8 +169,8 @@ $biz-light: #f3e5f5;
     justify-content: center;
     gap: 4px;
     font-size: 13px;
-    color: #555;
-    background: #f5f5f5;
+    color: var(--gray-600);
+    background: var(--gray-100);
     padding: 4px 12px;
     border-radius: 12px;
 
@@ -179,8 +179,8 @@ $biz-light: #f3e5f5;
 }
 
 .tier-limits {
-  border-top: 1px solid #eee;
-  border-bottom: 1px solid #eee;
+  border-top: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--gray-200);
   padding: 12px 0;
   margin-bottom: 16px;
 
@@ -189,9 +189,9 @@ $biz-light: #f3e5f5;
     align-items: center;
     gap: 8px;
     font-size: 13px;
-    color: #555;
+    color: var(--gray-600);
     padding: 4px 0;
-    mat-icon { font-size: 18px; height: 18px; width: 18px; color: #888; }
+    mat-icon { font-size: 18px; height: 18px; width: 18px; color: var(--gray-500); }
   }
 }
 
@@ -206,7 +206,7 @@ $biz-light: #f3e5f5;
     align-items: flex-start;
     gap: 8px;
     font-size: 14px;
-    color: #444;
+    color: var(--gray-700);
     padding: 5px 0;
 
     .check-icon { font-size: 17px; height: 17px; width: 17px; color: $brand; flex-shrink: 0; margin-top: 1px; }
@@ -229,27 +229,27 @@ $biz-light: #f3e5f5;
   justify-content: center;
   gap: 8px;
 
-  &:hover:not(:disabled) { background: $brand; color: #fff; }
+  &:hover:not(:disabled) { background: $brand; color: #ffffff; }
   &:disabled { opacity: .5; cursor: default; }
 
   &.cta-primary {
     background: $pro;
     border-color: $pro;
-    color: #fff;
+    color: #ffffff;
     &:hover:not(:disabled) { background: color.adjust($pro, $lightness: -8%); }
   }
 
   &.cta-current {
     border-color: $brand;
     background: $brand;
-    color: #fff;
+    color: #ffffff;
     cursor: default;
   }
 }
 
 /* ── Fee explainer ── */
 .fee-explainer {
-  background: #f8f9fa;
+  background: var(--gray-50);
   border-radius: 16px;
   padding: 48px 40px;
   margin-bottom: 48px;
@@ -263,20 +263,20 @@ $biz-light: #f3e5f5;
   }
 
   .explainer-card {
-    background: #fff;
+    background: #ffffff;
     border-radius: 12px;
     padding: 24px;
 
     mat-icon { font-size: 32px; height: 32px; width: 32px; color: $brand; margin-bottom: 12px; }
     h3 { font-size: 1rem; font-weight: 700; margin: 0 0 8px; }
-    p { font-size: 14px; color: #555; line-height: 1.6; margin: 0; }
+    p { font-size: 14px; color: var(--gray-600); line-height: 1.6; margin: 0; }
   }
 }
 
 /* ── FAQ ── */
 .pricing-faq {
   h2 { font-size: 1.6rem; font-weight: 700; margin: 0 0 24px; }
-  p { margin: 0; font-size: 14px; color: #555; line-height: 1.6; }
+  p { margin: 0; font-size: 14px; color: var(--gray-600); line-height: 1.6; }
 }
 
 @media (max-width: 600px) {

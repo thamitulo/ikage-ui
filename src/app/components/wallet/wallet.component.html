@@ -176,7 +176,7 @@
       <mat-card-header>
         <div class="form-header-icon green"><mat-icon>add_circle</mat-icon></div>
         <mat-card-title>Top up your wallet</mat-card-title>
-        <mat-card-subtitle>Pay by card, Instant EFT or your banking app through Stitch</mat-card-subtitle>
+        <mat-card-subtitle>Pay by card, Instant EFT or your banking app</mat-card-subtitle>
       </mat-card-header>
       <mat-card-content>
         <form [formGroup]="topUpForm" (ngSubmit)="topUp()" class="wallet-form">
@@ -196,7 +196,7 @@
 
           <div class="wallet-info-chip">
             <mat-icon>info_outline</mat-icon>
-            <span>Your wallet is credited as soon as Stitch confirms the payment. There's no fee to top up.</span>
+            <span>Your wallet is credited as soon as the payment is confirmed. There's no fee to top up.</span>
           </div>
 
           <div class="form-actions">
@@ -384,7 +384,7 @@
                   <p *ngIf="bankAccount.verification === 'FAILED'" class="error-text">
                     Your bank couldn't confirm this account is open and in your name. Check the details, or add an account in your own name.
                   </p>
-                  <p>A one-off R{{ (bankCheck?.price ?? 21) | number:'1.2-2' }} check, paid through Stitch, so that payouts only go to your own account.</p>
+                  <p>A one-off R{{ (bankCheck?.price ?? 21) | number:'1.2-2' }} check, paid by card or Instant EFT, so that payouts only go to your own account.</p>
                   <button mat-flat-button color="primary" (click)="startBankCheck()"
                           [disabled]="has('KYC_REQUIRED') || busy['bankCheck']">Verify bank account</button>
                   <span class="muted" *ngIf="has('KYC_REQUIRED')"> Verify your identity first.</span>

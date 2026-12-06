@@ -46,6 +46,26 @@ jobs:
           github-token: ${{ github.token }}
           path: www
 
+      - name: Auth0 settings for this environment
+        # /auth-config.json tells the shared build which Auth0 tenant to sign in with (src/app/auth-config.ts).
+        # GitHub environment variables AUTH0_DOMAIN, AUTH0_CLIENT_ID and AUTH0_AUDIENCE (bluetank-infra's
+        # ikage_github_variables output); unset, the file is left out and the built-in tenant is used.
+        env:
+          AUTH0_DOMAIN: ${{ vars.AUTH0_DOMAIN }}
+          AUTH0_CLIENT_ID: ${{ vars.AUTH0_CLIENT_ID }}
+          AUTH0_AUDIENCE: ${{ vars.AUTH0_AUDIENCE }}
+        run: |
+          rm -f www/auth-config.json
+          if [ -z "$AUTH0_DOMAIN$AUTH0_CLIENT_ID$AUTH0_AUDIENCE" ]; then
+            echo "No Auth0 variables: the build's own tenant is used."
+          elif [ -z "$AUTH0_DOMAIN" ] || [ -z "$AUTH0_CLIENT_ID" ] || [ -z "$AUTH0_AUDIENCE" ]; then
+            echo "::error::Set all three of AUTH0_DOMAIN, AUTH0_CLIENT_ID and AUTH0_AUDIENCE, or none."; exit 1
+          else
+            jq -n --arg domain "$AUTH0_DOMAIN" --arg clientId "$AUTH0_CLIENT_ID" --arg audience "$AUTH0_AUDIENCE" \
+              '{domain: $domain, clientId: $clientId, audience: $audience}' > www/auth-config.json
+            cat www/auth-config.json
+          fi
+
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
@@ -54,12 +74,12 @@ jobs:
       - name: Upload to S3
         run: |
           out=www
-          # index.html and the service-worker files must never be cached; everything else for a day.
+          # index.html, auth-config.json and the service-worker files must never be cached; everything else for a day.
           aws s3 sync "$out" "s3://${{ vars.UI_BUCKET }}" --delete \
-            --exclude index.html --exclude 'ngsw*' --exclude '*.webmanifest' \
+            --exclude index.html --exclude 'ngsw*' --exclude '*.webmanifest' --exclude auth-config.json \
             --cache-control 'public,max-age=86400'
           aws s3 sync "$out" "s3://${{ vars.UI_BUCKET }}" \
-            --exclude '*' --include index.html --include 'ngsw*' --include '*.webmanifest' \
+            --exclude '*' --include index.html --include 'ngsw*' --include '*.webmanifest' --include auth-config.json \
             --cache-control 'no-cache'
 
       - name: Refresh CloudFront

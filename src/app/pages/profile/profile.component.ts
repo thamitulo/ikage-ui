@@ -63,7 +63,7 @@ export class ProfileComponent {
   }
 
   getTxColor(type: string): string {
-    return type === 'CREDIT' ? '#10b981' : '#ef4444';
+    return type === 'CREDIT' ? 'var(--success-600)' : 'var(--danger-600)';
   }
 
   navigateTo(path: string): void {

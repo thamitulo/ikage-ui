@@ -238,10 +238,10 @@
                 <div class="chart-wrapper">
                   <!-- Static demo segments -->
                   <div class="pie-chart preview-chart">
-                    <div class="chart-segment" style="background:#3B82F6;transform:rotate(0deg)"></div>
-                    <div class="chart-segment" style="background:#10B981;transform:rotate(130deg)"></div>
-                    <div class="chart-segment" style="background:#F59E0B;transform:rotate(230deg)"></div>
-                    <div class="chart-segment" style="background:#8B5CF6;transform:rotate(300deg)"></div>
+                    <div class="chart-segment" style="background:var(--brand-700);transform:rotate(0deg)"></div>
+                    <div class="chart-segment" style="background:var(--brand-500);transform:rotate(130deg)"></div>
+                    <div class="chart-segment" style="background:var(--brand-300);transform:rotate(230deg)"></div>
+                    <div class="chart-segment" style="background:var(--gray-300);transform:rotate(300deg)"></div>
                   </div>
                   <div class="chart-center preview-center">
                     <div class="center-content">
@@ -563,7 +563,7 @@
                 </div>
               </div>
               <div class="activity-amount" *ngIf="activity.amount"
-                   [style.color]="activity.type === 'payout' ? '#10b981' : '#ef4444'">
+                   [style.color]="activity.type === 'payout' ? 'var(--success-600)' : 'var(--danger-600)'">
                 {{ activity.type === 'payout' ? '+' : '-' }}R{{ activity.amount | number }}
               </div>
             </div>

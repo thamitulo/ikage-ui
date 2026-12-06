@@ -3,33 +3,33 @@
 .dialog-header {
   display: flex; align-items: center; gap: 16px;
   padding: 24px 24px 16px; border-bottom: 1px solid rgba(0, 0, 0, .08);
-  h2 { margin: 0; padding: 0; font-size: 20px; font-weight: 700; color: #1a202c; }
+  h2 { margin: 0; padding: 0; font-size: 20px; font-weight: 700; color: var(--gray-900); }
 }
 .dialog-icon {
   width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
-  background: linear-gradient(135deg, #0d47a1, #1565c0);
+  background: var(--brand-600);
   display: flex; align-items: center; justify-content: center;
-  mat-icon { color: #fff; }
+  mat-icon { color: #ffffff; }
 }
-.dialog-subtitle { font-size: 13px; color: #718096; margin: 2px 0 0; }
+.dialog-subtitle { font-size: 13px; color: var(--gray-500); margin: 2px 0 0; }
 
 .amounts {
   display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 16px 0;
-  dt { color: #4a5568; } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-  .total { font-weight: 700; color: #1a202c; font-size: 17px; }
+  dt { color: var(--gray-600); } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .total { font-weight: 700; color: var(--gray-900); font-size: 17px; }
 }
 
-.hint { color: #4a5568; font-size: 14px; line-height: 1.5; }
+.hint { color: var(--gray-600); font-size: 14px; line-height: 1.5; }
 
 .waiting, .outcome {
   display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 10px;
-  p { margin: 4px 0 0; font-size: 14px; color: #4a5568; }
+  p { margin: 4px 0 0; font-size: 14px; color: var(--gray-600); }
 }
-.waiting { background: #eff6ff; }
-.outcome.success { background: #ecfdf5; mat-icon { color: #059669; } }
-.outcome.info { background: #eff6ff; mat-icon { color: #2563eb; } }
-.outcome.neutral { background: #f7fafc; mat-icon { color: #718096; } }
+.waiting { background: var(--gray-100); }
+.outcome.success { background: var(--gray-100); mat-icon { color: var(--brand-600); } }
+.outcome.info { background: var(--gray-100); mat-icon { color: var(--brand-400); } }
+.outcome.neutral { background: var(--gray-50); mat-icon { color: var(--gray-500); } }
 
-.error { display: flex; align-items: center; gap: 6px; color: #c53030; font-size: 14px; }
+.error { display: flex; align-items: center; gap: 6px; color: var(--danger-600); font-size: 14px; }
 
 mat-dialog-actions { padding: 8px 24px 20px; flex-wrap: wrap; gap: 4px; }

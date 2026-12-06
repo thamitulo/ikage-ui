@@ -79,24 +79,24 @@ export interface ChurnDefenceData {
   styles: [`
     .cd-dialog { padding: 8px; }
     .cd-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-    .cd-warn-icon { font-size: 32px; height: 32px; width: 32px; color: #f57c00; }
+    .cd-warn-icon { font-size: 32px; height: 32px; width: 32px; color: var(--warning-600); }
     h2 { margin: 0; font-size: 1.2rem; }
-    .cd-intro { margin: 0 0 16px; color: #555; }
+    .cd-intro { margin: 0 0 16px; color: var(--gray-600); }
     .cd-cost-card {
-      background: #fff3e0;
-      border: 1px solid #ffe0b2;
+      background: var(--gray-100);
+      border: 1px solid var(--warning-100);
       border-radius: 8px;
       padding: 16px;
       margin-bottom: 16px;
     }
     .cd-cost-row {
       display: flex; align-items: center; gap: 10px;
-      font-size: 14px; color: #333; padding: 4px 0;
-      mat-icon { font-size: 18px; height: 18px; width: 18px; color: #f57c00; }
+      font-size: 14px; color: var(--gray-800); padding: 4px 0;
+      mat-icon { font-size: 18px; height: 18px; width: 18px; color: var(--warning-600); }
     }
     .cd-consequence {
       display: flex; align-items: flex-start; gap: 8px;
-      font-size: 13px; color: #555; margin: 0;
+      font-size: 13px; color: var(--gray-600); margin: 0;
       .inline-icon { font-size: 18px; height: 18px; width: 18px; flex-shrink: 0; margin-top: 1px; }
     }
   `]

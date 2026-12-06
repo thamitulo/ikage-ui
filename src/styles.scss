@@ -34,33 +34,87 @@ $app-theme: mat.define-theme((
   @include mat.system-level-colors($app-theme);
   @include mat.system-level-typography($app-theme);
 
-  // ── Brand: Deep Navy Blue ──────────────────────────────────────────────
-  --brand-500: #1565c0;
-  --brand-600: #0d47a1;
-  --brand-700: #092e6b;
-  // ── Accent: Emerald Green (growth) ────────────────────────────────────
-  --green-500: #10b981;
-  --green-600: #059669;
-  --green-700: #047857;
-  // ── Gold (premium CTAs) ───────────────────────────────────────────────
-  --gold:      #d97706;
-  --gold-dark: #b45309;
-  // ── Surfaces ──────────────────────────────────────────────────────────
-  --bg:           #f0f5fb;
+  // ── One brand colour, neutral greys, and status colours used only for status ──
+  --brand-950: #0a1a33;
+  --brand-900: #0f2547;
+  --brand-800: #15305a;
+  --brand-700: #1c3d70;
+  --brand-600: #234b87;
+  --brand-500: #2f5d9e;
+  --brand-400: #5a7fb8;
+  --brand-300: #92a9cf;
+  --brand-200: #c3d1e6;
+  --brand-100: #e1e8f3;
+  --brand-50:  #f1f4f9;
+
+  --gray-900: #0f172a;
+  --gray-800: #1e293b;
+  --gray-700: #334155;
+  --gray-600: #475569;
+  --gray-500: #64748b;
+  --gray-400: #94a3b8;
+  --gray-300: #cbd5e1;
+  --gray-200: #e2e8f0;
+  --gray-100: #f1f5f9;
+  --gray-50:  #f8fafc;
+
+  --success-800: #14532d;
+  --success-700: #166534;
+  --success-600: #15803d;
+  --success-100: #dcfce7;
+  --success-50:  #f0fdf4;
+  --warning-800: #78350f;
+  --warning-700: #92400e;
+  --warning-600: #a16207;
+  --warning-100: #fef3c7;
+  --warning-50:  #fffbeb;
+  --danger-800: #7f1d1d;
+  --danger-700: #991b1b;
+  --danger-600: #b91c1c;
+  --danger-100: #fee2e2;
+  --danger-50:  #fef2f2;
+
+  // Older names, kept so every page follows the same palette
+  --green-500: var(--success-600);
+  --green-600: var(--success-600);
+  --green-700: var(--success-700);
+  --gold:      var(--brand-600);
+  --gold-dark: var(--brand-700);
+
+  // ── Surfaces and text ─────────────────────────────────────────────────────
+  --bg:           #f6f7f9;
   --surface:      #ffffff;
-  --surface-soft: #f4f8ff;
-  // ── Text ──────────────────────────────────────────────────────────────
-  --text:  #0f172a;
-  --muted: #64748b;
-  // ── Misc ──────────────────────────────────────────────────────────────
+  --surface-soft: var(--gray-50);
+  --border:       var(--gray-200);
+  --text:  var(--gray-900);
+  --muted: var(--gray-500);
+
   --on-brand:   #ffffff;
-  --focus-ring: rgba(21, 101, 192, 0.38);
-  --radius-sm:  10px;
-  --radius-md:  14px;
-  --radius-lg:  20px;
-  --shadow-sm:  0 4px 16px rgba(13, 71, 161, 0.08);
-  --shadow-md:  0 10px 28px rgba(13, 71, 161, 0.14);
-  --shadow-lg:  0 20px 48px rgba(13, 71, 161, 0.18);
+  --focus-ring: rgba(35, 75, 135, 0.35);
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --shadow-sm:  0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md:  0 2px 8px rgba(15, 23, 42, 0.08);
+  --shadow-lg:  0 8px 24px rgba(15, 23, 42, 0.10);
+
+  // Angular Material follows the brand
+  --mat-sys-primary: var(--brand-600);
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: var(--brand-100);
+  --mat-sys-on-primary-container: var(--brand-900);
+  --mat-sys-secondary-container: var(--brand-100);
+  --mat-sys-on-secondary-container: var(--brand-900);
+  --mat-sys-tertiary: var(--brand-500);
+  --mat-sys-surface: #ffffff;
+  --mat-sys-surface-container-lowest: #ffffff;
+  --mat-sys-surface-container-low: var(--gray-50);
+  --mat-sys-surface-container: var(--gray-50);
+  --mat-sys-surface-container-high: var(--gray-100);
+  --mat-sys-surface-container-highest: var(--gray-100);
+  --mat-sys-outline: var(--gray-300);
+  --mat-sys-outline-variant: var(--gray-200);
+  --mat-sys-error: var(--danger-600);
 }
 
 * { box-sizing: border-box; }
@@ -76,7 +130,7 @@ html {
 body {
   font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
-  background: radial-gradient(circle at 0 0, #e8f0fe 0%, transparent 42%), var(--bg);
+  background: var(--bg);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -106,6 +160,9 @@ mat-icon {
 }
 
 h1, h2, h3, h4, h5, h6 { margin: 0; letter-spacing: -0.02em; }
+
+// Sections reached by an in-page link stop below the fixed header
+[id] { scroll-margin-top: 120px; }
 p { margin: 0; }
 a { color: var(--brand-600); }
 
@@ -126,49 +183,51 @@ a { color: var(--brand-600); }
 .mat-mdc-form-field .mat-mdc-form-field-required-marker,
 .mat-mdc-form-field .mdc-floating-label { color: var(--muted) !important; }
 
-// ── Action buttons ────────────────────────────────────────────────────────────
+// ── Action buttons: flat, one colour; "accent" and "secondary" are quieter variants ───
 .action-btn {
-  height: 48px;
-  border-radius: 999px;
-  min-width: 180px;
-  padding: 0 1.35rem;
-  font-weight: 700;
-  font-size: 0.86rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border: none;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  min-width: 160px;
+  padding: 0 1.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+  border: 1px solid transparent;
   cursor: pointer;
-  color: #fff;
+  color: var(--on-brand);
   --mdc-protected-button-label-text-color: var(--on-brand);
   --mdc-filled-button-label-text-color: var(--on-brand);
   --mdc-text-button-label-text-color: var(--on-brand);
   --mdc-protected-button-container-color: transparent;
   --mat-mdc-button-persistent-ripple-color: rgba(255, 255, 255, 0.3);
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-    filter: saturate(1.06);
+  &.primary, &.accent { background: var(--brand-600); }
+  &.primary:hover, &.accent:hover { background: var(--brand-700); }
+  &.secondary {
+    background: #fff;
+    border-color: var(--gray-300);
+    color: var(--brand-700);
+    --mdc-protected-button-label-text-color: var(--brand-700);
   }
-  &:active { transform: translateY(0); }
-
-  &.primary  { background: linear-gradient(135deg, var(--brand-600) 0%, var(--brand-500) 100%); }
-  &.accent   { background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%); }
-  &.secondary{ background: linear-gradient(135deg, var(--green-700) 0%, var(--green-500) 100%); }
+  &.secondary:hover { background: var(--gray-50); }
 }
 
 .action-btn .mdc-button__label,
-.action-btn .mat-icon { color: var(--on-brand) !important; }
+.action-btn .mat-icon { color: inherit !important; }
 
 .mat-mdc-raised-button.action-btn.primary,
-.mat-mdc-raised-button.action-btn.accent,
-.mat-mdc-raised-button.action-btn.secondary {
+.mat-mdc-raised-button.action-btn.accent {
   color: var(--on-brand) !important;
-  background-color: transparent !important;
+  background-color: var(--brand-600) !important;
   --mdc-protected-button-label-text-color: var(--on-brand);
-  --mdc-protected-button-container-color: transparent;
+  --mdc-protected-button-container-color: var(--brand-600);
+}
+.mat-mdc-raised-button.action-btn.secondary {
+  color: var(--brand-700) !important;
+  background-color: #fff !important;
 }
 
 // ── Focus rings ───────────────────────────────────────────────────────────────
@@ -184,15 +243,19 @@ a:focus-visible {
 }
 
 // ── Material overrides ────────────────────────────────────────────────────────
-mat-card { border-radius: var(--radius-md) !important; }
+mat-card, .mat-mdc-card {
+  border-radius: var(--radius-md) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--border);
+}
 
 .mat-mdc-raised-button,
-.mat-mdc-unelevated-button { border-radius: 999px !important; font-weight: 700 !important; }
+.mat-mdc-unelevated-button { border-radius: var(--radius-sm) !important; font-weight: 600 !important; box-shadow: none !important; }
 
 .mat-mdc-raised-button.mat-unthemed:not(:disabled),
 .mat-mdc-unelevated-button.mat-unthemed:not(:disabled) { color: var(--text); }
 
-.mat-mdc-outlined-button { border-radius: 999px !important; }
+.mat-mdc-outlined-button { border-radius: var(--radius-sm) !important; }
 .mat-mdc-form-field { width: 100%; }
 .mat-mdc-form-field-subscript-wrapper { margin-top: 2px; }
 
@@ -203,11 +266,11 @@ mat-card { border-radius: var(--radius-md) !important; }
 
 // ── Snackbars ─────────────────────────────────────────────────────────────────
 .success-snackbar {
-  background: #059669 !important; color: white !important;
+  background: var(--success-700) !important; color: white !important;
   .mat-simple-snackbar-action { color: white !important; }
 }
 .error-snackbar {
-  background: #dc2626 !important; color: white !important;
+  background: var(--danger-600) !important; color: white !important;
   .mat-simple-snackbar-action { color: white !important; }
 }
 

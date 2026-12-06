@@ -34,7 +34,6 @@ export class BlogService {
         views: 1250,
         likes: 89,
         featured: true,
-        imageUrl: '/assets/images/blog/welcome-post.jpg',
         author: 'Thami Tulo'
       },
       {

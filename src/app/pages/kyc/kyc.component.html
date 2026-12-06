@@ -15,7 +15,7 @@
           <span>{{ status?.rejectionReason || 'We couldn\'t verify your identity.' }} You can try again.</span>
         </div>
         <ol class="how">
-          <li>Pay R{{ price | number:'1.2-2' }} for the check through Stitch (card or Instant EFT).</li>
+          <li>Pay R{{ price | number:'1.2-2' }} for the check (card or Instant EFT).</li>
           <li>Enter your ID number and take a selfie.</li>
           <li>We check the selfie against your Home Affairs photo, usually within a minute.</li>
         </ol>
@@ -30,7 +30,7 @@
       <div *ngSwitchCase="'pay'" class="kyc-step">
         <div class="status-banner pending">
           <mat-spinner diameter="20"></mat-spinner>
-          <span>Waiting for your R{{ price | number:'1.2-2' }} payment. This page updates once Stitch confirms it.</span>
+          <span>Waiting for your R{{ price | number:'1.2-2' }} payment. This page updates once the payment is confirmed.</span>
         </div>
         <div class="actions">
           <button mat-stroked-button (click)="checkNow()" [disabled]="busy">I've paid, check now</button>
@@ -57,7 +57,7 @@
           <img *ngIf="selfiePreview" [src]="selfiePreview" alt="Your selfie">
           <span *ngIf="!selfiePreview"><mat-icon>photo_camera</mat-icon> Take a selfie</span>
         </label>
-        <p class="hint">Face the camera in good light, without glasses or a hat. The photo is sent to VerifyNow for the check and isn't stored by iKage.</p>
+        <p class="hint">Face the camera in good light, without glasses or a hat. The photo is sent to our identity verification partner for the check and isn't stored by iKage.</p>
         <p class="error" *ngIf="selfieError">{{ selfieError }}</p>
 
         <button type="submit" class="btn-submit" [disabled]="form.invalid || !selfie || busy">
