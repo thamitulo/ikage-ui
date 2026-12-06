@@ -5,7 +5,7 @@
 
 /* Header Section */
 .create-header-section {
-  background: linear-gradient(135deg, rgba(13, 71, 161, 0.85) 0%, rgba(21, 101, 192, 0.85) 100%);
+  background: rgba(35, 75, 135, 0.85);
   color: white;
   padding: 120px 20px 60px;
   text-align: center;
@@ -61,7 +61,7 @@
 }
 
 .progress-section {
-  background: #fff;
+  background: #ffffff;
   border-radius: 12px;
   padding: 40px;
   width: 90%;
@@ -80,17 +80,17 @@
 }
 
 ::ng-deep .mat-step-header .mat-step-icon {
-  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+  background: var(--brand-600);
   color: white;
 }
 
 ::ng-deep .mat-step-header .mat-step-label {
   font-weight: 500;
-  color: #333;
+  color: var(--gray-800);
 }
 
 ::ng-deep .mat-step-header .mat-step-label-active {
-  color: #0d47a1;
+  color: var(--brand-600);
 }
 
 /* Form Styling */
@@ -105,7 +105,7 @@
 .form-section-title {
   font-size: 28px;
   margin-bottom: 10px;
-  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+  background: var(--brand-600);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   font-weight: 500;
@@ -113,7 +113,7 @@
 
 .form-section-subtitle {
   font-size: 16px;
-  color: #666;
+  color: var(--gray-600);
   margin-bottom: 30px;
   font-weight: 300;
 }
@@ -139,15 +139,15 @@
 
 /* Material Form Field Customization */
 ::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
-  color: #e0e0e0;
+  color: var(--gray-200);
 }
 
 ::ng-deep .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
-  color: #0d47a1;
+  color: var(--brand-600);
 }
 
 ::ng-deep .mat-form-field.mat-focused .mat-form-field-label {
-  color: #0d47a1;
+  color: var(--brand-600);
 }
 
 ::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix {
@@ -186,13 +186,13 @@
 }
 
 .financial-card:hover {
-  transform: translateY(-3px);
+  transform: none;
 }
 
 .financial-icon {
   width: 60px;
   height: 60px;
-  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+  background: var(--brand-600);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -210,12 +210,12 @@
 .financial-card h3 {
   font-size: 20px;
   margin-bottom: 10px;
-  color: #333;
+  color: var(--gray-800);
   font-weight: 600;
 }
 
 .financial-card p {
-  color: #666;
+  color: var(--gray-600);
   margin-bottom: 20px;
   line-height: 1.5;
 }
@@ -228,12 +228,12 @@
 .rules-title {
   font-size: 22px;
   margin-bottom: 20px;
-  color: #333;
+  color: var(--gray-800);
   font-weight: 600;
 }
 
 .rules-subtitle {
-  color: #666;
+  color: var(--gray-600);
   margin-bottom: 20px;
   font-size: 14px;
 }
@@ -249,7 +249,7 @@
 }
 
 .rule-card:hover {
-  transform: translateY(-2px);
+  transform: none;
 }
 
 .rule-header {
@@ -257,7 +257,7 @@
 }
 
 .rule-description {
-  color: #666;
+  color: var(--gray-600);
   font-size: 14px;
   line-height: 1.5;
   margin: 0;
@@ -288,13 +288,13 @@
 /* Agreement Card */
 .agreement-card {
   margin-top: 30px;
-  border-left: 4px solid #0d47a1;
+  border-left: 4px solid var(--brand-600);
 }
 
 .agreement-title {
   font-size: 20px;
   margin-bottom: 15px;
-  color: #333;
+  color: var(--gray-800);
   font-weight: 600;
 }
 
@@ -304,7 +304,7 @@
 
 .agreement-terms {
   padding-left: 20px;
-  color: #666;
+  color: var(--gray-600);
   line-height: 1.6;
 }
 
@@ -319,18 +319,18 @@
   align-items: center;
   margin-top: 40px;
   padding-top: 20px;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--gray-100);
 }
 
 .back-button {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #666;
+  color: var(--gray-600);
 }
 
 .back-button:hover {
-  color: #0d47a1;
+  color: var(--brand-600);
 }
 
 /* Stokvel Types Reference */
@@ -354,13 +354,13 @@
 }
 
 .type-card:hover {
-  transform: translateY(-5px);
-  border-color: #1565c0;
+  transform: none;
+  border-color: var(--brand-500);
 }
 
 .type-card.selected {
-  border-color: #0d47a1;
-  background: rgba(13, 71, 161, 0.05);
+  border-color: var(--brand-600);
+  background: rgba(35, 75, 135, 0.05);
 }
 
 .type-image {
@@ -398,7 +398,7 @@
   font-size: 32px;
   height: 32px;
   width: 32px;
-  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+  background: var(--brand-600);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   margin: 15px 0 10px;
@@ -407,12 +407,12 @@
 .type-card h3 {
   font-size: 18px;
   margin-bottom: 10px;
-  color: #333;
+  color: var(--gray-800);
   font-weight: 600;
 }
 
 .type-card p {
-  color: #666;
+  color: var(--gray-600);
   margin-bottom: 15px;
   line-height: 1.5;
   font-size: 14px;
@@ -427,7 +427,7 @@
 .type-features li {
   padding: 5px 0;
   font-size: 13px;
-  color: #666;
+  color: var(--gray-600);
   position: relative;
   padding-left: 20px;
 }
@@ -436,7 +436,7 @@
   content: '✓';
   position: absolute;
   left: 0;
-  color: #0d47a1;
+  color: var(--brand-600);
   font-weight: bold;
 }
 
@@ -448,8 +448,8 @@
 }
 
 .help-card {
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  border-left: 4px solid #0d47a1;
+  background: var(--gray-50);
+  border-left: 4px solid var(--brand-600);
 }
 
 .help-content {
@@ -462,7 +462,7 @@
 .help-icon {
   width: 60px;
   height: 60px;
-  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+  background: var(--brand-600);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -484,12 +484,12 @@
 .help-text h3 {
   font-size: 22px;
   margin-bottom: 10px;
-  color: #333;
+  color: var(--gray-800);
   font-weight: 600;
 }
 
 .help-text p {
-  color: #666;
+  color: var(--gray-600);
   line-height: 1.5;
   margin: 0;
 }
@@ -508,7 +508,7 @@
 
 .section-title h2 {
   font-size: 36px;
-  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+  background: var(--brand-600);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 15px;
@@ -517,7 +517,7 @@
 
 .section-title p {
   font-size: 18px;
-  color: #666;
+  color: var(--gray-600);
   max-width: 600px;
   margin: 0 auto;
   font-weight: 300;
@@ -668,7 +668,7 @@
 
 .creating-text {
   font-size: 18px;
-  color: #333;
+  color: var(--gray-800);
   font-weight: 500;
 }
 .create-button {
@@ -693,4 +693,4 @@ mat-spinner {
 }
 
 .kyc-choice { flex-direction: column; align-items: flex-start; }
-.kyc-hint { margin: 4px 0 0 32px; font-size: 0.85rem; color: #64748b; }
+.kyc-hint { margin: 4px 0 0 32px; font-size: 0.85rem; color: var(--gray-500); }

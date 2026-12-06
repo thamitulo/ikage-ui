@@ -1,11 +1,11 @@
-$navy: #0d47a1; $teal: #00796b; $gold: #f59e0b;
+$navy: #234b87; $teal: #15305a; $gold: #ca8a04;
 $bg: #f8fafc; $text: #1e293b; $muted: #64748b; $border: #e2e8f0;
 
 .fsca-page { font-family: 'Inter', sans-serif; color: $text; }
 
 .fsca-hero {
-  background: linear-gradient(135deg, #01579b, $navy, #283593);
-  color: #fff; padding: 72px 24px 56px; text-align: center;
+  background: var(--brand-600);
+  color: #ffffff; padding: 72px 24px 56px; text-align: center;
   .fsca-hero-inner { max-width: 720px; margin: 0 auto; }
   .fsca-eyebrow { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.15); border-radius: 20px; padding: 4px 14px; font-size: .82rem; font-weight: 600; margin-bottom: 16px; }
   h1 { font-size: 2.6rem; font-weight: 800; margin: 0 0 12px; }
@@ -20,12 +20,12 @@ $bg: #f8fafc; $text: #1e293b; $muted: #64748b; $border: #e2e8f0;
   mat-icon { font-size: 2rem; width: 2rem; height: 2rem; color: $navy; }
   h2 { font-size: 1.5rem; font-weight: 700; color: $navy; margin: 0; }
 }
-p { font-size: .95rem; line-height: 1.7; color: #475569; margin-bottom: 12px; }
+p { font-size: .95rem; line-height: 1.7; color: var(--gray-600); margin-bottom: 12px; }
 
 .fsca-badge-row { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 28px; }
 .fsca-badge {
   display: flex; align-items: center; gap: 14px;
-  background: #e3f2fd; border: 1px solid #90caf9; border-radius: 12px; padding: 16px 24px;
+  background: var(--gray-100); border: 1px solid var(--brand-200); border-radius: 12px; padding: 16px 24px;
   mat-icon { color: $navy; font-size: 2rem; width: 2rem; height: 2rem; }
   div { display: flex; flex-direction: column;
     strong { font-size: .95rem; color: $navy; }
@@ -40,14 +40,14 @@ p { font-size: .95rem; line-height: 1.7; color: #475569; margin-bottom: 12px; }
   }
 }
 
-.fsca-info-box { display: flex; gap: 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 16px 20px; margin-top: 20px;
+.fsca-info-box { display: flex; gap: 14px; background: var(--gray-100); border: 1px solid var(--success-100); border-radius: 10px; padding: 16px 20px; margin-top: 20px;
   mat-icon { color: $teal; flex-shrink: 0; }
   p { margin: 0; font-size: .9rem; }
 }
 
 .fsca-contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin: 20px 0; }
 .fsca-contact-card {
-  background: #fff; border: 1px solid $border; border-radius: 12px; padding: 24px; text-align: center;
+  background: #ffffff; border: 1px solid $border; border-radius: 12px; padding: 24px; text-align: center;
   mat-icon { color: $navy; font-size: 1.8rem; width: 1.8rem; height: 1.8rem; margin-bottom: 8px; }
   h4 { font-weight: 700; margin: 0 0 6px; }
   p  { margin: 0; font-size: .88rem; a { color: $teal; text-decoration: none; &:hover { text-decoration: underline; } } }

@@ -1,0 +1,47 @@
+.ref-landing {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  background: var(--brand-800);
+}
+
+.ref-card {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 16px;
+  text-align: center;
+  padding: 24px 8px;
+
+  h1 { font-size: 1.6rem; margin: 12px 0 8px; color: var(--brand-800); }
+  .lead { color: var(--brand-600); line-height: 1.5; margin-bottom: 20px; }
+}
+
+.ref-state {
+  display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 0; color: var(--brand-600);
+}
+
+.ref-icon {
+  width: 64px; height: 64px; margin: 0 auto; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--brand-50); color: var(--brand-600);
+  mat-icon { font-size: 32px; width: 32px; height: 32px; }
+  &.ok { background: var(--success-100); color: var(--success-700); }
+  &.muted { background: var(--brand-50); color: var(--brand-500); }
+}
+
+.ref-benefits {
+  list-style: none; padding: 0; margin: 0 0 20px; text-align: left;
+  li { display: flex; align-items: center; gap: 8px; padding: 6px 0; color: var(--brand-900); }
+  mat-icon { color: var(--success-700); font-size: 20px; width: 20px; height: 20px; }
+}
+
+.ref-code {
+  display: inline-block; margin-bottom: 20px; padding: 8px 14px; border-radius: 8px;
+  background: var(--gray-50); border: 1px dashed var(--brand-300); color: var(--brand-600);
+  strong { color: var(--brand-800); letter-spacing: 1px; margin-left: 6px; }
+}
+
+.ref-primary { width: 100%; height: 48px; font-size: 1rem; mat-icon { margin-right: 6px; } }
+.ref-secondary { width: 100%; margin-top: 8px; }

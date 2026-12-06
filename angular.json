@@ -87,6 +87,14 @@
                   "with": "src/app/environments/environment.aws.ts"
                 }
               ]
+            },
+            "mobile": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/environments/environment.ts",
+                  "with": "src/app/environments/environment.mobile.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"

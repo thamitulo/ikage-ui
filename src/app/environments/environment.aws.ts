@@ -5,6 +5,8 @@
 export const environment = {
   production: true,
   apiUrl: '/api/',
+  /** The web app's address, for links people share (referral links): the site the member is on. */
+  appUrl: window.location.origin,
   auth0: {
     domain: 'dev-5vp2r4v7ipexzaw3.us.auth0.com',
     clientId: 'kHhnITUZ6Wt4nyG1ipf6sPNSHZ2q8JGT',

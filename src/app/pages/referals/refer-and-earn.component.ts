@@ -6,6 +6,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Subscription } from 'rxjs';
 import { MaterialModule } from "../../material.module";
 import {ReferralService} from "../../services/referrals/referral.service";
+import { ReferralLinkService } from '../../services/referrals/referral-link.service';
 import {AuthService} from "@auth0/auth0-angular";
 import { SubscriptionService } from '../../services/subscription/subscription.service';
 
@@ -33,7 +34,7 @@ export class ReferAndEarnComponent implements OnInit, OnDestroy {
   referralCreditBalance: number = 0;
 
   // Referral code (for logged in users)
-  referralCode: string = 'IKAGE50';
+  referralCode: string = '';
   copyIcon: string = 'content_copy';
   copyTooltip: string = 'Copy referral code';
 
@@ -57,7 +58,8 @@ export class ReferAndEarnComponent implements OnInit, OnDestroy {
     private referralService: ReferralService,
     private authService: AuthService,
     private router: Router,
-    private subscriptionService: SubscriptionService
+    private subscriptionService: SubscriptionService,
+    private referralLinks: ReferralLinkService
   ) {}
 
   ngOnInit(): void {
@@ -100,7 +102,7 @@ export class ReferAndEarnComponent implements OnInit, OnDestroy {
           this.referredCount = stats.referredCount || 0;
           this.totalEarnings = stats.totalEarnings || 0;
           this.pendingReferrals = stats.pendingReferrals || 0;
-          this.referralCode = stats.referralCode || 'IKAGE50';
+          this.referralCode = stats.referralCode || '';
         } else {
           // Use default values if stats is null/undefined
           this.setDefaultStats();
@@ -165,7 +167,7 @@ export class ReferAndEarnComponent implements OnInit, OnDestroy {
     this.referredCount = 0;
     this.totalEarnings = 0;
     this.pendingReferrals = 0;
-    this.referralCode = 'IKAGE50';
+    this.referralCode = '';
   }
 
   resetUserData(): void {
@@ -188,7 +190,7 @@ export class ReferAndEarnComponent implements OnInit, OnDestroy {
   }
 
   getSafeReferralCode(): string {
-    return this.referralCode || 'IKAGE50';
+    return this.referralCode || '';
   }
 
   getSafeReferralHistory(): any[] {
@@ -203,6 +205,10 @@ export class ReferAndEarnComponent implements OnInit, OnDestroy {
     }
 
     const code = this.getSafeReferralCode();
+    if (!code) {
+      this.snackBar.open('Your referral code is still loading. Try again in a moment.', 'Close', { duration: 3000 });
+      return;
+    }
     this.clipboard.copy(code);
     this.copyIcon = 'check';
     this.copyTooltip = 'Copied!';
@@ -225,7 +231,11 @@ export class ReferAndEarnComponent implements OnInit, OnDestroy {
     }
 
     const code = this.getSafeReferralCode();
-    const referralLink = `https://ikage.co.za/signup?ref=${code}`;
+    if (!code) {
+      this.snackBar.open('Your referral code is still loading. Try again in a moment.', 'Close', { duration: 3000 });
+      return;
+    }
+    const referralLink = this.referralLinks.linkFor(code);
 
     this.clipboard.copy(referralLink);
     this.snackBar.open('Referral link copied to clipboard!', 'Close', {
@@ -242,7 +252,11 @@ export class ReferAndEarnComponent implements OnInit, OnDestroy {
     }
 
     const code = this.getSafeReferralCode();
-    const message = `Join iKage - the modern way to manage your stokvels! Use my referral code ${code} to get R25 bonus when you create your first stokvel. Sign up here: https://ikage.co.za/signup?ref=${code}`;
+    if (!code) {
+      this.snackBar.open('Your referral code is still loading. Try again in a moment.', 'Close', { duration: 3000 });
+      return;
+    }
+    const message = `Join iKage - the modern way to manage your stokvels! Use my referral code ${code} to get R25 bonus when you create your first stokvel. Sign up here: ${this.referralLinks.linkFor(code)}`;
     const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
   }
@@ -255,8 +269,12 @@ export class ReferAndEarnComponent implements OnInit, OnDestroy {
     }
 
     const code = this.getSafeReferralCode();
+    if (!code) {
+      this.snackBar.open('Your referral code is still loading. Try again in a moment.', 'Close', { duration: 3000 });
+      return;
+    }
     const subject = 'Join iKage with my referral code!';
-    const body = `Hi there!\n\nI'm using iKage to manage my stokvels and thought you might be interested too!\n\nUse my referral code ${code} when you sign up and we'll both get rewards:\n- You get R25 bonus when you create your first stokvel\n- I get R50 when you join\n\nSign up here: https://ikage.co.za/signup?ref=${code}\n\nLet's grow our savings together!`;
+    const body = `Hi there!\n\nI'm using iKage to manage my stokvels and thought you might be interested too!\n\nUse my referral code ${code} when you sign up and we'll both get rewards:\n- You get R25 bonus when you create your first stokvel\n- I get R50 when you join\n\nSign up here: ${this.referralLinks.linkFor(code)}\n\nLet's grow our savings together!`;
     const url = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.open(url, '_blank');
   }
@@ -269,7 +287,11 @@ export class ReferAndEarnComponent implements OnInit, OnDestroy {
     }
 
     const code = this.getSafeReferralCode();
-    const message = `Join iKage! Use my code ${code} for R25 bonus. Sign up: https://ikage.co.za/signup?ref=${code}`;
+    if (!code) {
+      this.snackBar.open('Your referral code is still loading. Try again in a moment.', 'Close', { duration: 3000 });
+      return;
+    }
+    const message = `Join iKage! Use my code ${code} for R25 bonus. Sign up: ${this.referralLinks.linkFor(code)}`;
     const url = `sms:?&body=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
   }
@@ -283,10 +305,14 @@ export class ReferAndEarnComponent implements OnInit, OnDestroy {
 
     if (navigator.share) {
       const code = this.getSafeReferralCode();
+      if (!code) {
+        this.snackBar.open('Your referral code is still loading. Try again in a moment.', 'Close', { duration: 3000 });
+        return;
+      }
       navigator.share({
         title: 'Join iKage',
         text: `Use my referral code ${code} to get R25 bonus when you join iKage!`,
-        url: `https://ikage.co.za/signup?ref=${code}`
+        url: this.referralLinks.linkFor(code)
       }).catch(error => {
         console.error('Error sharing:', error);
         // Fallback to copying link

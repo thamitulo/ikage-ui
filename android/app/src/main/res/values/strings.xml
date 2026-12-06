@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">iKage</string>
+    <string name="title_activity_main">iKage</string>
+    <string name="package_name">za.co.bluetank.ikageui</string>
+    <string name="custom_url_scheme">za.co.bluetank.ikageui</string>
+</resources>

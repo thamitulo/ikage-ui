@@ -1,6 +1,6 @@
 /* Top Bar – Deep Navy (trust / authority) */
 .top-bar {
-  background: linear-gradient(135deg, #092e6b 0%, #0d47a1 100%);
+  background: var(--brand-800);
   color: white;
   padding: 8px 0;
   font-size: 14px;
@@ -39,8 +39,8 @@
 /* Main Toolbar – White with navy shadow */
 .main-toolbar {
   background-color: white !important;
-  color: #0f172a !important;
-  box-shadow: 0 2px 12px rgba(13, 71, 161, 0.1);
+  color: var(--gray-900) !important;
+  box-shadow: 0 2px 12px rgba(35, 75, 135, 0.1);
   position: fixed;
   top: 40px; /* Height of top bar */
   padding: 0 !important;
@@ -49,7 +49,7 @@
   transition: transform 0.3s ease;
 
   &.scrolled {
-    transform: translateY(-40px); /* Hide main toolbar when scrolled */
+    transform: none; /* Hide main toolbar when scrolled */
   }
 }
 
@@ -81,13 +81,13 @@
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  box-shadow: 0 4px 12px rgba(13, 71, 161, .25);
+  box-shadow: 0 4px 12px rgba(35, 75, 135, .25);
 }
 
 .logo-text {
   font-size: 24px;
   font-weight: 800;
-  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 50%, #1976d2 100%);
+  background: var(--brand-600);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   white-space: nowrap;
@@ -108,14 +108,14 @@
 }
 
 .nav-button {
-  color: #334155 !important;
+  color: var(--gray-700) !important;
   font-weight: 500;
   white-space: nowrap;
   transition: all 0.3s ease;
 
   &:hover {
-    background-color: rgba(13, 71, 161, 0.05);
-    color: #0d47a1 !important;
+    background-color: rgba(35, 75, 135, 0.05);
+    color: var(--brand-600) !important;
   }
 }
 
@@ -168,21 +168,21 @@
   transition: all 0.3s ease;
 
   &.login-btn {
-    border-color: #0d47a1;
-    color: #0d47a1;
+    border-color: var(--brand-600);
+    color: var(--brand-600);
 
     &:hover {
-      background-color: rgba(13, 71, 161, 0.05);
+      background-color: rgba(35, 75, 135, 0.05);
     }
   }
 
   &.signup-btn {
-    background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+    background: var(--brand-600);
     color: white;
 
     &:hover {
       opacity: 0.9;
-      transform: translateY(-1px);
+      transform: none;
     }
   }
 }
@@ -192,17 +192,17 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #334155 !important;
+  color: var(--gray-700) !important;
   white-space: nowrap;
 
   &:hover {
-    color: #0d47a1 !important;
+    color: var(--brand-600) !important;
   }
 }
 
 .mobile-menu-button {
   display: none;
-  color: #333;
+  color: var(--gray-800);
 }
 
 .custom-profile-menu {
@@ -214,13 +214,13 @@
   align-items: center;
   padding: 12px 16px;
   gap: 12px;
-  background: linear-gradient(135deg, #f0f5fb 0%, #e8f0fe 100%);
+  background: var(--gray-100);
 
   mat-icon {
     font-size: 40px;
     width: 40px;
     height: 40px;
-    color: #0d47a1;
+    color: var(--brand-600);
   }
 }
 
@@ -230,20 +230,20 @@
 
   .greeting {
     font-size: 12px;
-    color: #666;
+    color: var(--gray-600);
   }
 
   .name {
     font-weight: 500;
-    color: #333;
+    color: var(--gray-800);
   }
 }
 
 .logout-item {
-  color: #f44336;
+  color: var(--danger-600);
 
   mat-icon {
-    color: #f44336;
+    color: var(--danger-600);
   }
 }
 
@@ -336,14 +336,14 @@ body {
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #1565c0;
+  border: 2px solid var(--brand-500);
 }
 
 .fallback-avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+  background: var(--brand-600);
   color: white;
   font-weight: bold;
   font-size: 18px;
@@ -351,8 +351,8 @@ body {
 }
 
 .desktop-menu button.active-link {
-  background-color: rgba(13, 71, 161, 0.10);
-  color: #0d47a1;
+  background-color: rgba(35, 75, 135, 0.10);
+  color: var(--brand-600);
   font-weight: 600;
 }
 
@@ -361,8 +361,8 @@ body {
   background: rgba(255,255,255,.97) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(13,71,161,.10);
-  box-shadow: 0 4px 20px rgba(13,71,161,.08);
+  border-bottom: 1px solid rgba(35, 75, 135, .10);
+  box-shadow: 0 4px 20px rgba(35, 75, 135, .08);
 }
 
 .toolbar-container, .fixed-menu-container { max-width: 1280px; }
@@ -370,22 +370,22 @@ body {
 .desktop-menu { gap: 4px; }
 .desktop-menu button, .nav-button { border-radius: 999px; padding: 0 14px; height: 38px; }
 .auth-button.login-btn { border-width: 1.5px; }
-.auth-button.signup-btn { box-shadow: 0 8px 18px rgba(13,71,161,.28); }
+.auth-button.signup-btn { box-shadow: 0 8px 18px rgba(35, 75, 135, .28); }
 .profile-button { border-radius: 999px; padding: 6px 10px; }
 .custom-profile-menu { border-radius: 14px; overflow: hidden; }
-.profile-avatar { border-color: #1565c0 !important; box-shadow: 0 4px 12px rgba(13,71,161,.2); }
+.profile-avatar { border-color: var(--brand-500) !important; box-shadow: 0 4px 12px rgba(35, 75, 135, .2); }
 @media (max-width: 992px) { .toolbar-container { height: 60px; } .logo-text { font-size: 1.32rem; } }
 
 /* active nav link */
 .active-link {
-  color: #0d47a1 !important;
+  color: var(--brand-600) !important;
   font-weight: 700 !important;
-  background: rgba(13,71,161,.10) !important;
+  background: rgba(35, 75, 135, .10) !important;
 }
 
 /* ── Undo the legacy pink override block ── */
-.profile-avatar { border-color: #1565c0 !important; box-shadow: 0 4px 12px rgba(13,71,161,.2) !important; }
-.fallback-avatar { background-color: #0d47a1 !important; }
-.desktop-menu button.active-link { background-color: rgba(13,71,161,.12) !important; color: #0d47a1 !important; }
+.profile-avatar { border-color: var(--brand-500) !important; box-shadow: 0 4px 12px rgba(35, 75, 135, .2) !important; }
+.fallback-avatar { background-color: var(--brand-600) !important; }
+.desktop-menu button.active-link { background-color: rgba(35, 75, 135, .12) !important; color: var(--brand-600) !important; }
 
 

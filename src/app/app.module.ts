@@ -3,7 +3,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { AuthModule } from '@auth0/auth0-angular';
+import { AuthConfigService, AuthModule } from '@auth0/auth0-angular';
+import { auth0Config } from './auth-config';
 import { AuthHttpInterceptor } from './auth.interceptor';
 import { environment } from './environments/environment';
 import { ToolbarComponent } from './shared/toolbar/toolbar.component';
@@ -33,33 +34,8 @@ import { MobileHeaderComponent } from './shared/mobile-header/mobile-header.comp
     BrowserModule,
     CommonModule,
     AppRoutingModule,
-    AuthModule.forRoot({
-      domain: environment.auth0.domain,
-      clientId: environment.auth0.clientId,
-      authorizationParams: {
-        // Dynamically resolve the redirect URI so it works for:
-        //   - Web:     http://localhost:4200
-        //   - Android: http://localhost  (Capacitor WebView)
-        //   - iOS:     capacitor://localhost
-        redirect_uri: window.location.origin,
-        audience: environment.auth0.audience,
-      },
-      // Use refresh tokens + localStorage for native mobile persistence
-      useRefreshTokens: true,
-      cacheLocation: 'localstorage',
-      httpInterceptor: {
-        allowedList: [
-          {
-            uri: `${environment.apiUrl}/*`,
-            tokenOptions: {
-              authorizationParams: {
-                audience: environment.auth0.audience
-              }
-            }
-          }
-        ]
-      }
-    }),
+    // The settings come from auth-config.ts (loaded before startup), through AuthConfigService below.
+    AuthModule.forRoot(),
     MaterialModule,
     BrowserAnimationsModule,
 
@@ -74,6 +50,8 @@ import { MobileHeaderComponent } from './shared/mobile-header/mobile-header.comp
     MobileHeaderComponent,
   ],
   providers: [
+    // This environment's Auth0 tenant (auth-config.ts); overrides the empty forRoot() above.
+    { provide: AuthConfigService, useFactory: auth0Config },
     { provide: HTTP_INTERCEPTORS, useClass: AuthHttpInterceptor, multi: true },
     provideHttpClient(withInterceptorsFromDi())
   ],

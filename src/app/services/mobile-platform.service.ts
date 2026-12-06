@@ -41,7 +41,7 @@ export class MobilePlatformService {
       if (!StatusBar) return;
       await StatusBar.setStyle({ style: 'Dark' });
       if (this.isAndroid) {
-        await StatusBar.setBackgroundColor({ color: '#061d4a' });
+        await StatusBar.setBackgroundColor({ color: '#0f2547' });
         await StatusBar.setOverlaysWebView({ overlay: false });
       }
     } catch (e) {

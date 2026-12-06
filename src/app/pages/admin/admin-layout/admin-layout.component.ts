@@ -52,14 +52,14 @@ import { AdminService } from '../../../services/admin/admin.service';
     </div>
   `,
   styles: [`
-    .admin-shell { display: flex; min-height: 100vh; background: #f0f2f5; }
+    .admin-shell { display: flex; min-height: 100vh; background: var(--gray-100); }
 
     /* ── Sidebar ── */
     .admin-sidebar {
       width: 240px;
       min-height: 100vh;
-      background: #1a1a2e;
-      color: #fff;
+      background: var(--gray-900);
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       position: fixed;
@@ -72,7 +72,7 @@ import { AdminService } from '../../../services/admin/admin.service';
       padding: 24px 20px;
       border-bottom: 1px solid rgba(255,255,255,.1);
       font-size: 14px; line-height: 1.4;
-      .brand-icon { font-size: 28px; height: 28px; width: 28px; color: #4ade80; }
+      .brand-icon { font-size: 28px; height: 28px; width: 28px; color: var(--brand-200); }
       strong { font-size: 15px; }
     }
 
@@ -84,14 +84,14 @@ import { AdminService } from '../../../services/admin/admin.service';
 
     .admin-avatar {
       width: 36px; height: 36px; border-radius: 50%;
-      background: #16213e; color: #4ade80;
+      background: var(--brand-900); color: var(--brand-200);
       display: flex; align-items: center; justify-content: center;
       font-size: 13px; font-weight: 700; flex-shrink: 0;
     }
 
     .admin-user-info { display: flex; flex-direction: column; overflow: hidden; }
     .admin-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .admin-role { font-size: 11px; color: #4ade80; }
+    .admin-role { font-size: 11px; color: var(--brand-200); }
 
     .sidebar-nav {
       flex: 1;
@@ -107,12 +107,12 @@ import { AdminService } from '../../../services/admin/admin.service';
       border-left: 3px solid transparent;
       transition: all .15s;
 
-      &:hover { color: #fff; background: rgba(255,255,255,.06); }
+      &:hover { color: #ffffff; background: rgba(255,255,255,.06); }
 
       &.active {
-        color: #4ade80;
-        border-left-color: #4ade80;
-        background: rgba(74,222,128,.08);
+        color: var(--brand-200);
+        border-left-color: var(--brand-200);
+        background: rgba(255,255,255,.08);
       }
 
       mat-icon { font-size: 20px; height: 20px; width: 20px; }
@@ -131,7 +131,7 @@ import { AdminService } from '../../../services/admin/admin.service';
       padding: 8px 0; width: 100%;
       transition: color .15s;
 
-      &:hover { color: #ff6b6b; }
+      &:hover { color: var(--danger-600); }
       mat-icon { font-size: 20px; height: 20px; width: 20px; }
     }
 

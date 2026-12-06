@@ -15,6 +15,7 @@ import { StokvelResponse } from "../../models";
 import { JoinStokvelModalComponent } from "../../components/stokvel-join/join-stokvel-modal";
 import { AppUser, UserService } from "../../services/user/user-service.service";
 import {stokvelMemberCount} from "../../components/dashboard/stats.util";
+import { PlatformStats, PlatformStatsService } from "../../services/stats/platform-stats.service";
 
 @Component({
   selector: 'app-home',
@@ -83,11 +84,8 @@ export class HomeComponent implements OnInit {
     { icon: 'celebration', name: 'Party / Events',     desc: 'Fund celebrations and community events.',      bannerClass: 'banner-party' },
   ];
 
-  testimonials = [
-    { quote: 'iKage transformed how our family saves. Transparent, easy and no more chasing people for contributions!', name: 'Nomsa Dlamini', role: 'Family Fund Admin', initials: 'ND', color: 'linear-gradient(135deg,#0d47a1,#1565c0)' },
-    { quote: 'Our investment club has grown 18% this year. The dashboard makes it so easy to track everything in real time.', name: 'Sipho Mkhize', role: 'Investment Club Member', initials: 'SM', color: 'linear-gradient(135deg,#059669,#047857)' },
-    { quote: 'Setting up our burial society took minutes. The automated reminders alone are worth it.', name: 'Thandeka Mokoena', role: 'Group Secretary', initials: 'TM', color: 'linear-gradient(135deg,#d97706,#b45309)' },
-  ];
+  /** Real figures (members, money paid in and out); null hides them. */
+  stats$: Observable<PlatformStats | null>;
 
   typeImgClassMap: any = {
     'Savings': 'education-img',
@@ -103,8 +101,10 @@ export class HomeComponent implements OnInit {
     private stokvelService: StokvelService,
     private dialog: MatDialog,
     private snackBar: MatSnackBar,
-    private http: HttpClient
+    private http: HttpClient,
+    platformStats: PlatformStatsService
   ) {
+    this.stats$ = platformStats.stats$;
     this.currentUser$ = this.userService.user$;
     this.isAuthenticated$ = this.authService.isAuthenticated$;
   }

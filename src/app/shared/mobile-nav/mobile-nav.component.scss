@@ -32,7 +32,7 @@
   border: none;
   background: transparent;
   cursor: pointer;
-  color: #94a3b8;
+  color: var(--gray-400);
   transition: color 0.2s ease;
   position: relative;
   overflow: hidden;
@@ -40,11 +40,9 @@
   min-height: 64px;
 
   &.active {
-    color: #0d47a1;
+    color: var(--brand-600);
 
-    .tab-icon {
-      transform: scale(1.1);
-    }
+
   }
 
   &.auth-required:not(.active) {
@@ -52,18 +50,7 @@
   }
 
   &:hover {
-    color: #1565c0;
-  }
-
-  // Center tab (Create) styling
-  &:nth-child(3) {
-    .tab-icon {
-      color: #d97706;
-    }
-
-    &.active .tab-icon {
-      color: #d97706;
-    }
+    color: var(--brand-500);
   }
 }
 
@@ -88,7 +75,7 @@
   transform: translateX(-50%);
   width: 4px;
   height: 4px;
-  background: #0d47a1;
+  background: var(--brand-600);
   border-radius: 50%;
 }
 
@@ -98,15 +85,3 @@
   letter-spacing: 0.02em;
   line-height: 1;
 }
-
-// Center FAB-style create button
-.nav-tab:nth-child(3) {
-  .tab-icon-wrap::before {
-    content: '';
-    position: absolute;
-    inset: -8px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, rgba(217, 119, 6, 0.1), rgba(245, 158, 11, 0.15));
-  }
-}
-

@@ -5,7 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "build:mobile": "ng build --configuration production",
+    "build:mobile": "ng build --configuration production,mobile",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "cap:sync": "npx cap sync",

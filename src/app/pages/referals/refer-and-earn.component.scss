@@ -6,7 +6,7 @@
 
 /* Hero Section */
 .refer-hero {
-  background: linear-gradient(135deg, #092e6b 0%, #0d47a1 100%);
+  background: var(--brand-800);
   color: white;
   padding: 80px 20px 60px;
   position: relative;
@@ -29,8 +29,8 @@
     right: 0;
     bottom: 0;
     background:
-      radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-      radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+      none,
+      none;
   }
 }
 
@@ -260,7 +260,7 @@
     transition: transform 0.3s, box-shadow 0.3s;
 
     &:hover {
-      transform: translateY(-2px);
+      transform: none;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
     }
 
@@ -270,7 +270,7 @@
 
     &:first-child {
       background: white;
-      color: #0d47a1;
+      color: var(--brand-600);
     }
 
     &:last-child {
@@ -312,7 +312,7 @@ mat-card {
   transition: transform 0.3s, box-shadow 0.3s;
 
   &:hover {
-    transform: translateY(-5px);
+    transform: none;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
   }
 }
@@ -326,7 +326,7 @@ mat-card {
     font-size: 28px;
     font-weight: 700;
     margin: 0 0 12px;
-    color: #333;
+    color: var(--gray-800);
 
     @media (max-width: 768px) {
       font-size: 24px;
@@ -335,7 +335,7 @@ mat-card {
 
   p {
     font-size: 16px;
-    color: #666;
+    color: var(--gray-600);
     margin: 0;
     line-height: 1.5;
   }
@@ -350,15 +350,15 @@ mat-card {
   align-items: center;
   gap: 16px;
   padding: 20px 30px;
-  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
-  border: 2px dashed #0d47a1;
+  background: var(--gray-50);
+  border: 2px dashed var(--brand-600);
   border-radius: 12px;
   margin-bottom: 24px;
 
   .code-text {
     font-size: 28px;
     font-weight: 700;
-    color: #0d47a1;
+    color: var(--brand-600);
     letter-spacing: 2px;
     font-family: 'Courier New', monospace;
 
@@ -368,23 +368,23 @@ mat-card {
   }
 
   .copy-btn {
-    color: #0d47a1;
+    color: var(--brand-600);
 
     &:hover {
-      background: rgba(13, 71, 161, 0.1);
+      background: rgba(35, 75, 135, 0.1);
     }
   }
 }
 
 .code-actions {
   .share-btn {
-    background: linear-gradient(135deg, #092e6b, #0d47a1);
+    background: var(--brand-800);
     color: white;
     padding: 12px 24px;
     font-weight: 600;
 
     &:hover {
-      background: linear-gradient(135deg, #0d47a1, #1565c0);
+      background: var(--brand-600);
     }
 
     mat-icon {
@@ -401,7 +401,7 @@ mat-card {
     h2 {
       font-size: 24px;
       font-weight: 700;
-      color: #333;
+      color: var(--gray-800);
       margin: 0;
     }
   }
@@ -416,7 +416,7 @@ mat-card {
   align-items: flex-start;
   gap: 20px;
   padding: 24px 0;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--gray-100);
 
   &:last-child {
     border-bottom: none;
@@ -426,7 +426,7 @@ mat-card {
 .step-number {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, #092e6b, #0d47a1);
+  background: var(--brand-800);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -444,13 +444,13 @@ mat-card {
     font-size: 18px;
     font-weight: 600;
     margin: 0 0 8px;
-    color: #333;
+    color: var(--gray-800);
   }
 
   p {
     margin: 0;
     font-size: 14px;
-    color: #666;
+    color: var(--gray-600);
     line-height: 1.5;
   }
 }
@@ -469,7 +469,7 @@ mat-card {
       font-size: 24px;
       font-weight: 700;
       margin: 0 0 24px;
-      color: #333;
+      color: var(--gray-800);
     }
   }
 }
@@ -498,38 +498,38 @@ mat-card {
   transition: all 0.3s ease;
 
   &.whatsapp {
-    background: #25D366;
+    background: var(--success-600);
     color: white;
 
     &:hover {
-      background: #128C7E;
+      background: var(--brand-600);
     }
   }
 
   &.email {
-    background: #EA4335;
+    background: var(--danger-600);
     color: white;
 
     &:hover {
-      background: #D14836;
+      background: var(--danger-600);
     }
   }
 
   &.sms {
-    background: #34B7F1;
+    background: var(--brand-400);
     color: white;
 
     &:hover {
-      background: #0A8ED9;
+      background: var(--brand-500);
     }
   }
 
   &.link {
-    background: #666;
+    background: var(--gray-600);
     color: white;
 
     &:hover {
-      background: #555;
+      background: var(--gray-600);
     }
   }
 
@@ -546,8 +546,8 @@ mat-card {
 }
 
 .signup-cta-card {
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
-  border: 2px solid #e0e0e0 !important;
+  background: var(--gray-50) !important;
+  border: 2px solid var(--gray-200) !important;
 
   mat-card-content {
     padding: 40px;
@@ -567,7 +567,7 @@ mat-card {
       font-size: 64px;
       height: 64px;
       width: 64px;
-      color: #0d47a1;
+      color: var(--brand-600);
     }
   }
 
@@ -579,7 +579,7 @@ mat-card {
       font-size: 32px;
       font-weight: 700;
       margin: 0 0 16px;
-      color: #333;
+      color: var(--gray-800);
 
       @media (max-width: 768px) {
         font-size: 26px;
@@ -588,7 +588,7 @@ mat-card {
 
     p {
       font-size: 18px;
-      color: #666;
+      color: var(--gray-600);
       margin: 0 0 24px;
       line-height: 1.6;
 
@@ -610,14 +610,14 @@ mat-card {
       align-items: center;
       margin-bottom: 16px;
       font-size: 16px;
-      color: #333;
+      color: var(--gray-800);
 
       &:last-child {
         margin-bottom: 0;
       }
 
       mat-icon {
-        color: #4caf50;
+        color: var(--success-600);
         margin-right: 12px;
         flex-shrink: 0;
       }
@@ -626,7 +626,7 @@ mat-card {
 
   .signup-action {
     .signup-button {
-      background: linear-gradient(135deg, #092e6b, #0d47a1);
+      background: var(--brand-800);
       color: white;
       padding: 16px 40px;
       font-size: 18px;
@@ -636,8 +636,8 @@ mat-card {
       transition: transform 0.3s, box-shadow 0.3s;
 
       &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(13, 71, 161, 0.3);
+        transform: none;
+        box-shadow: 0 8px 25px rgba(35, 75, 135, 0.3);
       }
 
       mat-icon {
@@ -647,10 +647,10 @@ mat-card {
 
     .signup-note {
       font-size: 15px;
-      color: #666;
+      color: var(--gray-600);
 
       .login-link {
-        color: #0d47a1;
+        color: var(--brand-600);
         text-decoration: none;
         font-weight: 600;
         margin-left: 4px;
@@ -676,7 +676,7 @@ mat-card {
       font-size: 24px;
       font-weight: 700;
       margin: 0 0 30px;
-      color: #333;
+      color: var(--gray-800);
       text-align: center;
     }
   }
@@ -693,9 +693,9 @@ mat-card {
   align-items: flex-start;
   gap: 16px;
   padding: 20px;
-  background: #f8f9fa;
+  background: var(--gray-50);
   border-radius: 10px;
-  border-left: 4px solid #0d47a1;
+  border-left: 4px solid var(--brand-600);
 }
 
 .reward-icon {
@@ -708,23 +708,23 @@ mat-card {
   flex-shrink: 0;
 
   &.primary {
-    background: rgba(13, 71, 161, 0.1);
-    color: #0d47a1;
+    background: rgba(35, 75, 135, 0.1);
+    color: var(--brand-600);
   }
 
   &.accent {
-    background: rgba(255, 64, 129, 0.1);
-    color: #d97706;
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--warning-600);
   }
 
   &.success {
-    background: rgba(76, 175, 80, 0.1);
-    color: #4caf50;
+    background: rgba(22, 163, 74, 0.1);
+    color: var(--success-600);
   }
 
   &.warning {
-    background: rgba(255, 152, 0, 0.1);
-    color: #ff9800;
+    background: rgba(202, 138, 4, 0.1);
+    color: var(--warning-600);
   }
 
   mat-icon {
@@ -741,13 +741,13 @@ mat-card {
     font-size: 18px;
     font-weight: 600;
     margin: 0 0 8px;
-    color: #333;
+    color: var(--gray-800);
   }
 
   p {
     margin: 0;
     font-size: 14px;
-    color: #666;
+    color: var(--gray-600);
     line-height: 1.5;
   }
 }
@@ -773,7 +773,7 @@ mat-card {
     font-size: 24px;
     font-weight: 700;
     margin: 0;
-    color: #333;
+    color: var(--gray-800);
   }
 
   button {
@@ -789,7 +789,7 @@ mat-card {
     align-items: center;
     justify-content: space-between;
     padding: 16px 0;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--gray-100);
 
     &:last-child {
       border-bottom: none;
@@ -807,14 +807,14 @@ mat-card {
 .referral-avatar {
   width: 40px;
   height: 40px;
-  background: #f0f0f0;
+  background: var(--gray-100);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
 
   mat-icon {
-    color: #666;
+    color: var(--gray-600);
   }
 }
 
@@ -823,13 +823,13 @@ mat-card {
     font-size: 16px;
     font-weight: 600;
     margin: 0 0 4px;
-    color: #333;
+    color: var(--gray-800);
   }
 
   p {
     margin: 0;
     font-size: 12px;
-    color: #666;
+    color: var(--gray-600);
   }
 }
 
@@ -841,25 +841,25 @@ mat-card {
   text-transform: uppercase;
 
   &.completed {
-    background: rgba(76, 175, 80, 0.1);
-    color: #4caf50;
+    background: rgba(22, 163, 74, 0.1);
+    color: var(--success-600);
   }
 
   &.pending {
-    background: rgba(255, 152, 0, 0.1);
-    color: #ff9800;
+    background: rgba(202, 138, 4, 0.1);
+    color: var(--warning-600);
   }
 
   &.failed {
-    background: rgba(244, 67, 54, 0.1);
-    color: #f44336;
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--danger-600);
   }
 }
 
 .referral-amount {
   font-size: 16px;
   font-weight: 700;
-  color: #4caf50;
+  color: var(--success-600);
   margin-left: 16px;
 }
 
@@ -876,7 +876,7 @@ mat-card {
       font-size: 24px;
       font-weight: 700;
       margin: 0 0 24px;
-      color: #333;
+      color: var(--gray-800);
       text-align: center;
     }
   }
@@ -893,12 +893,12 @@ mat-expansion-panel {
 
 mat-panel-title {
   font-weight: 600;
-  color: #333;
+  color: var(--gray-800);
 }
 
 /* Final CTA Section */
 .final-cta-section {
-  background: linear-gradient(135deg, #092e6b 0%, #0d47a1 100%);
+  background: var(--brand-800);
   color: white;
   border-radius: 16px;
   padding: 50px 40px;
@@ -947,7 +947,7 @@ mat-panel-title {
 
   .cta-primary {
     background: white;
-    color: #0d47a1;
+    color: var(--brand-600);
     padding: 14px 32px;
     font-size: 16px;
     font-weight: 600;
@@ -956,7 +956,7 @@ mat-panel-title {
     transition: transform 0.3s, box-shadow 0.3s;
 
     &:hover {
-      transform: translateY(-2px);
+      transform: none;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
     }
 
@@ -978,7 +978,7 @@ mat-panel-title {
 
     &:hover {
       background: rgba(255, 255, 255, 0.1);
-      transform: translateY(-2px);
+      transform: none;
     }
 
     mat-icon {
@@ -1142,22 +1142,22 @@ mat-panel-title {
 /* Snackbar Styles */
 ::ng-deep {
   .success-snackbar {
-    background: #4caf50 !important;
+    background: var(--success-600) !important;
     color: white !important;
   }
 
   .error-snackbar {
-    background: #f44336 !important;
+    background: var(--danger-600) !important;
     color: white !important;
   }
 
   .info-snackbar {
-    background: #2196f3 !important;
+    background: var(--brand-400) !important;
     color: white !important;
   }
 
   .warning-snackbar {
-    background: #ff9800 !important;
+    background: var(--warning-600) !important;
     color: white !important;
   }
 }

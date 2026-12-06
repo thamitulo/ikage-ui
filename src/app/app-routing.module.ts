@@ -183,6 +183,12 @@ const routes: Routes = [
     title: 'My Profile - iKage'
   },
   {
+    path: 'signup',
+    loadComponent: () =>
+      import('./pages/referals/referral-landing.component').then(m => m.ReferralLandingComponent),
+    title: 'Join iKage'
+  },
+  {
     path: 'refer-earn',
     loadComponent: () =>
       import('./pages/referals/refer-and-earn.component').then(m => m.ReferAndEarnComponent),

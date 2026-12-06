@@ -57,8 +57,7 @@ export class BlogComponent {
       tags: ['welcome', 'introduction', 'founder'],
       views: 1250,
       likes: 89,
-      featured: true,
-      imageUrl: '/assets/images/blog/welcome-post.jpg'
+      featured: true
     },
     {
       id: '2',
@@ -71,8 +70,7 @@ export class BlogComponent {
       tags: ['digital transformation', 'technology', 'savings'],
       views: 890,
       likes: 67,
-      featured: true,
-      imageUrl: '/assets/images/blog/digital-transformation.jpg'
+      featured: true
     },
     {
       id: '3',

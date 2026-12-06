@@ -20,7 +20,7 @@ import { KycService, KycStatusResponse } from '../../services/kyc/kyc.service';
             <strong>Complete your KYC verification</strong>
             <span>Verify your identity to join or create stokvels and make contributions.</span>
           </div>
-          <button class="kyc-btn" routerLink="/kyc">Verify Now</button>
+          <button class="kyc-btn" routerLink="/kyc">Verify my identity</button>
         </div>
 
         <!-- PENDING -->
@@ -51,16 +51,16 @@ import { KycService, KycStatusResponse } from '../../services/kyc/kyc.service';
       display: flex; align-items: center; gap: 12px;
       padding: 12px 16px; border-radius: 8px; border-left: 4px solid;
     }
-    .kyc-banner-inner.warn   { background: #fffbe6; border-color: #f59e0b; color: #92400e; }
-    .kyc-banner-inner.info   { background: #eff6ff; border-color: #3b82f6; color: #1e40af; }
-    .kyc-banner-inner.error  { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    .kyc-banner-inner.warn   { background: var(--gray-100); border-color: var(--warning-600); color: var(--gray-600); }
+    .kyc-banner-inner.info   { background: var(--gray-100); border-color: var(--brand-400); color: var(--brand-500); }
+    .kyc-banner-inner.error  { background: var(--gray-50); border-color: var(--danger-600); color: var(--danger-800); }
     .kyc-text { flex: 1; display: flex; flex-direction: column; font-size: 14px; }
     .kyc-text strong { font-weight: 600; margin-bottom: 2px; }
     .kyc-btn {
       padding: 6px 14px; border-radius: 6px; border: none; cursor: pointer;
-      background: #059669; color: #fff; font-weight: 600;
+      background: var(--brand-600); color: #ffffff; font-weight: 600;
     }
-    .kyc-btn.danger { background: #dc2626; }
+    .kyc-btn.danger { background: var(--danger-600); }
   `]
 })
 export class KycBannerComponent implements OnInit {

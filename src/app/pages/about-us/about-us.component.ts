@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import {MaterialModule} from "../../material.module";
+import { Observable } from 'rxjs';
+import { PlatformStats, PlatformStatsService } from '../../services/stats/platform-stats.service';
 
 
 @Component({
@@ -16,6 +18,12 @@ import {MaterialModule} from "../../material.module";
   styleUrls: ['./about-us.component.scss']
 })
 export class AboutUsComponent {
+  /** Real figures; null hides them. */
+  readonly stats$: Observable<PlatformStats | null>;
+
+  constructor(platformStats: PlatformStatsService) {
+    this.stats$ = platformStats.stats$;
+  }
 
   onDocumentDownload(documentType: string): void {
     // Need to Track document downloads for analytics

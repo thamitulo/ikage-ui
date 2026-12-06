@@ -118,6 +118,7 @@ Also add to **Allowed Logout URLs**:
 ```
 http://localhost:4200,
 http://localhost,
+https://localhost,
 capacitor://localhost
 ```
 
@@ -125,11 +126,16 @@ And **Allowed Web Origins**:
 ```
 http://localhost:4200,
 http://localhost,
+https://localhost,
 capacitor://localhost
 ```
 
 > `capacitor://localhost` is used by Capacitor on **iOS**  
-> `http://localhost` is used by Capacitor on **Android**
+> `https://localhost` is used on **Android** (`androidScheme: 'https'` in capacitor.config.ts; `http://localhost` without it)
+
+The mobile build (`npm run build:mobile`, configuration `production,mobile`) calls the API at iKage prod's
+CloudFront address, set in `src/app/environments/environment.mobile.ts`. The backend allows these WebView
+origins through CORS (ikage `application.yml`, `auth0.cors.allowed-origins`).
 
 ---
 
@@ -137,7 +143,7 @@ capacitor://localhost
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│  ng build --configuration production                    │
+│  ng build --configuration production,mobile             │
 │         ↓                                               │
 │      www/  (web assets)                                 │
 │         ↓                                               │
@@ -191,7 +197,7 @@ Use [Capacitor Assets](https://capacitorjs.com/docs/v7/assets) or a tool like [A
 
 ```bash
 # After installing @capacitor/assets
-npx @capacitor/assets generate --iconBackgroundColor '#061d4a' --splashBackgroundColor '#061d4a'
+npx @capacitor/assets generate --android --ios --iconBackgroundColor '#1c3d70' --splashBackgroundColor '#0f2547'   # sources are in assets/
 ```
 
 Required icon sizes are automatically generated from a single 1024×1024 PNG.
