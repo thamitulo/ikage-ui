@@ -86,6 +86,8 @@ export class HomeComponent implements OnInit {
 
   /** Real figures (members, money paid in and out); null hides them. */
   stats$: Observable<PlatformStats | null>;
+  /** The stats card's figures: null until enough has been paid in to be worth showing. */
+  figures$: Observable<PlatformStats | null>;
 
   typeImgClassMap: any = {
     'Savings': 'education-img',
@@ -105,6 +107,7 @@ export class HomeComponent implements OnInit {
     platformStats: PlatformStatsService
   ) {
     this.stats$ = platformStats.stats$;
+    this.figures$ = platformStats.figures$;
     this.currentUser$ = this.userService.user$;
     this.isAuthenticated$ = this.authService.isAuthenticated$;
   }
