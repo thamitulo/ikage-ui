@@ -22,7 +22,7 @@ export class AboutUsComponent {
   readonly stats$: Observable<PlatformStats | null>;
 
   constructor(platformStats: PlatformStatsService) {
-    this.stats$ = platformStats.stats$;
+    this.stats$ = platformStats.figures$; // hidden until at least R500 has been paid in
   }
 
   onDocumentDownload(documentType: string): void {

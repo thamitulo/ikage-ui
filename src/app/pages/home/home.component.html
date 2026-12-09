@@ -56,8 +56,9 @@
       </ng-container>
     </div>
 
-    <!-- Right stats card: real figures from GET /api/public/stats, never estimates -->
-    <div class="hero-stats-card" *ngIf="stats$ | async as stats">
+    <!-- Right stats card: real figures from GET /api/public/stats, never estimates; hidden until at least
+         R500 has been paid into pools (MIN_CONTRIBUTED_SHOWN) -->
+    <div class="hero-stats-card" *ngIf="figures$ | async as stats">
       <div class="hsc-header">
         <mat-icon>show_chart</mat-icon>
         <span>iKage so far</span>
