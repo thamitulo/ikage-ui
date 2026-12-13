@@ -61,7 +61,7 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
           this.backendUnavailable = true;
           if (this.consecutiveFailures <= 1) {
             // Only log once to avoid console spam
-            console.warn('Notification service unavailable: backend not reachable at localhost:8080');
+            console.warn('Notification service unavailable: backend not reachable at localhost:8083');
           }
         } else if (error.status === 401) {
           // Not authenticated yet — expected during page load before token is ready, suppress noise
