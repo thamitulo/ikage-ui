@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:8080/api/',
+  apiUrl: 'http://localhost:8083/api/',
   /** The web app's address, for links people share (referral links). */
   appUrl: 'http://localhost:4200',
   auth0: {
